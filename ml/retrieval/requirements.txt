@@ -1,0 +1,5 @@
+# Retrieval module (task 2: BM25). Dense retrieval packages are added in task 3/4.
+rank-bm25
+nltk
+langdetect
+pytest

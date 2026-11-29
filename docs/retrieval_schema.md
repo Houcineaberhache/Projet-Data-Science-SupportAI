@@ -25,8 +25,8 @@
 | `title` | str | extraction record | Citation |
 | `section` | str / null | extraction record | Citation (DOCX) |
 | `page` | int / null | extraction record | Citation (PDF) |
-| `unit_type` | `page` / `section` / `qa` | extraction record | Granularity |
-| `unit_id` | str | extraction record | `p1`, `s3`, `q7` |
+| `unit_type` | `page` / `section` / `qa_pair` | extraction record | Granularity |
+| `unit_id` | str | extraction record | `p1`, `s3`, `FAQ-01-Q01` |
 | `format` | str | extraction record | Source format |
 | `source_path` | str | extraction record | Traceability |
 | `doc_type` | str | manifest | Filter (policy, faq...) |
@@ -41,7 +41,8 @@ Reference implementation: `ml/retrieval/models.py`.
 ## 3. Identifiers and language rules
 
 - `chunk_id = {doc_id}:{language}:{format}:{unit_id}:c{chunk_index}`,
-  for example `CAT-01:en:docx:s1:c1`. It extends the existing `record_id`.
+  for example `CAT-01:en:docx:s1:c1` or `FAQ-01:en:json:FAQ-01-Q01:c1`.
+  It extends the existing `record_id`.
 - `doc_id` is identical in both languages, so it is the translation group.
 - **Evaluation relevance is defined at `doc_id` level.** Retrieving the FR or the EN
   version of the right document counts as a hit.
@@ -123,3 +124,6 @@ Notes:
    English documents. Intentional?
 3. Full-Stack / RAG: can `backend/schemas/retrieval.py` get the optional fields above,
    and what should `doc_name` contain?
+4. Data Engineering: `docs/data_schema.md` documents `unit_type = qa` and unit ids like `q7`,
+   but `documents.jsonl` contains `qa_pair` and ids like `FAQ-01-Q01`. Which one is
+   the reference? (The loader accepts both `qa` and `qa_pair`.)
