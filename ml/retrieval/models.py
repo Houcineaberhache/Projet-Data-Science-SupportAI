@@ -14,7 +14,9 @@ from typing import Any, Optional
 
 LANGUAGES = ("fr", "en")
 FORMATS = ("pdf", "docx", "json", "jsonl", "csv")
-UNIT_TYPES = ("page", "section", "qa")
+# docs/data_schema.md says "qa", but the real extraction output uses "qa_pair".
+# Both are accepted.
+UNIT_TYPES = ("page", "section", "qa", "qa_pair")
 
 
 @dataclass(frozen=True)
@@ -29,8 +31,8 @@ class Chunk:
     title: str
     section: Optional[str]
     page: Optional[int]
-    unit_type: str         # "page" | "section" | "qa"
-    unit_id: str           # "p1", "s3", "q7"...
+    unit_type: str         # "page" | "section" | "qa_pair"
+    unit_id: str           # "p1", "s3", "FAQ-01-Q01"...
     format: str            # source format of the deliverable
     source_path: str
 
