@@ -1,5 +1,9 @@
-# Retrieval module (task 2: BM25). Dense retrieval packages are added in task 3/4.
+# Retrieval module. Install CPU-only PyTorch first (much smaller download):
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
 rank-bm25
 nltk
 langdetect
-pytest
+sentence-transformers
+chromadb
+numpy
+pytest<9

@@ -53,3 +53,6 @@ Thumbs.db
 !data/processed/extracted/
 !data/processed/extracted/**
 .ruff_cache/
+
+ml/retrieval/.cache/
+ml/retrieval/.chroma/
