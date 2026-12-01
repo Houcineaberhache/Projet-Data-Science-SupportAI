@@ -25,7 +25,7 @@ import numpy as np
 from .bm25_retriever import BM25Retriever
 from .config import ROOT
 from .data_loader import load_chunks
-from .evaluation.metrics import summarize
+from .evaluation.metrics import summarize, unique
 from .models import Chunk
 
 os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
@@ -137,7 +137,8 @@ def bench_bm25(chunks: list[Chunk], dev: list[dict[str, Any]]) -> dict[str, Any]
     for item in sample:
         retriever.search(item["question"], top_k=5, language=item["language"])
     ms = 1000.0 * (time.perf_counter() - start) / max(len(sample), 1)
-    return {"model": "bm25 (baseline)", "query_ms": ms, **score_rankings(dev, rankings)}
+    return {"model": "bm25 (baseline)", "query_ms": ms, **score_rankings(dev, rankings),
+            "_rankings": rankings}
 
 
 def bench_model(key: str, chunks: list[Chunk], dev: Optional[list[dict[str, Any]]]) -> dict[str, Any]:
@@ -166,6 +167,7 @@ def bench_model(key: str, chunks: list[Chunk], dev: Optional[list[dict[str, Any]
         rankings = [rank_dense(chunks, corpus_emb, q_emb[i], item["language"])
                     for i, item in enumerate(dev)]
         row.update(score_rankings(dev, rankings))
+        row["_rankings"] = rankings  # kept for --show-failures, not saved to the CSV
     return row
 
 
@@ -198,12 +200,31 @@ def print_table(rows: list[dict[str, Any]]) -> None:
         print("  ".join(cell.ljust(widths[i]) for i, cell in enumerate(row)))
 
 
+def print_failures(rows: list[dict[str, Any]], dev: list[dict[str, Any]], cutoff: int = 3) -> None:
+    """List the questions whose first relevant document is not in the top `cutoff`."""
+    for row in rows:
+        rankings = row.get("_rankings")
+        if not rankings:
+            continue
+        failed = []
+        for item, ranked in zip(dev, rankings):
+            docs = unique(ranked)
+            relevant = set(item["relevant_doc_ids"])
+            position = next((i for i, d in enumerate(docs, 1) if d in relevant), None)
+            if position is None or position > cutoff:
+                failed.append((item, position, docs[:3]))
+        print(f"\n== {row['model']}: {len(failed)} question(s) with no relevant document in the top {cutoff}")
+        for item, position, top in failed:
+            print(f"  {item['qid']:7} first relevant at: {position or '-'}  expected={item['relevant_doc_ids']}  got={top}")
+            print(f"          {item['question']}")
+
+
 def save_csv(rows: list[dict[str, Any]], path: Optional[Path] = None) -> None:
     path = path or RESULTS_CSV
     path.parent.mkdir(parents=True, exist_ok=True)
-    columns = sorted({c for r in rows for c in r}, key=lambda c: (c != "model", c))
+    columns = sorted({c for r in rows for c in r if not c.startswith("_")}, key=lambda c: (c != "model", c))
     with open(path, "w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=columns)
+        writer = csv.DictWriter(f, fieldnames=columns, extrasaction="ignore")
         writer.writeheader()
         writer.writerows(rows)
     print(f"\nsaved: {path}")
@@ -213,6 +234,8 @@ def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser()
     parser.add_argument("--models", nargs="+", default=DEFAULT_MODELS, choices=sorted(CANDIDATES))
+    parser.add_argument("--show-failures", action="store_true",
+                        help="list the questions each system gets wrong (error analysis)")
     parser.add_argument("--warmup", action="store_true",
                         help="only measure size/speed/truncation, no dev set needed")
     args = parser.parse_args()
@@ -229,6 +252,8 @@ def main() -> None:
 
     rows = run_benchmark(chunks, dev, args.models)
     print_table(rows)
+    if dev and args.show_failures:
+        print_failures(rows, dev)
     if dev:
         save_csv(rows)
 
