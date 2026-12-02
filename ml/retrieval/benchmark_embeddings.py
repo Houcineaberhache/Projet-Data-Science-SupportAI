@@ -4,7 +4,7 @@
         -> download the models and measure size, speed and truncation (no dev set needed)
     python -m ml.retrieval.benchmark_embeddings
         -> full comparison (needs ml/retrieval/evaluation/dev_set.jsonl)
-    python -m ml.retrieval.benchmark_embeddings --models minilm e5-base bge-m3
+    python -m ml.retrieval.benchmark_embeddings --models minilm e5-base bge-m3 --show-failures
 
 Relevance is judged at doc_id level (see evaluation/metrics.py).
 """
@@ -12,9 +12,7 @@ from __future__ import annotations
 
 import argparse
 import csv
-import hashlib
 import json
-import os
 import sys
 import time
 from pathlib import Path
@@ -25,27 +23,14 @@ import numpy as np
 from .bm25_retriever import BM25Retriever
 from .config import ROOT
 from .data_loader import load_chunks
+from .embedding_models import CANDIDATES, encode_passages, encode_queries, chunk_text, load_model
 from .evaluation.metrics import summarize, unique
 from .models import Chunk
 
-os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
-
 DEV_SET = ROOT / "ml" / "retrieval" / "evaluation" / "dev_set.jsonl"
-CACHE_DIR = ROOT / "ml" / "retrieval" / ".cache"
 RESULTS_CSV = ROOT / "experiments" / "retrieval" / "embedding_benchmark.csv"
 
-# e5 models were trained with these prefixes: forgetting them lowers quality.
-CANDIDATES: dict[str, dict[str, str]] = {
-    "minilm": {"name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-               "query_prefix": "", "passage_prefix": ""},
-    "e5-small": {"name": "intfloat/multilingual-e5-small",
-                 "query_prefix": "query: ", "passage_prefix": "passage: "},
-    "e5-base": {"name": "intfloat/multilingual-e5-base",
-                "query_prefix": "query: ", "passage_prefix": "passage: "},
-    "bge-m3": {"name": "BAAI/bge-m3", "query_prefix": "", "passage_prefix": ""},
-}
 DEFAULT_MODELS = ["minilm", "e5-small", "e5-base"]  # bge-m3 is large: ask for it explicitly
-MAX_SEQ_CAP = 512
 RETRIEVE_TOP = 30  # chunks retrieved per question before collapsing to documents
 
 SAMPLE_QUERIES = [
@@ -54,11 +39,6 @@ SAMPLE_QUERIES = [
     "How long is the warranty?",
     "Quels sont les modes de paiement ?",
 ]
-
-
-def chunk_text(chunk: Chunk) -> str:
-    """Text that is embedded: document title + chunk text."""
-    return f"{chunk.title}\n{chunk.text}"
 
 
 def load_dev_set(path: Path = DEV_SET) -> list[dict[str, Any]]:
@@ -73,21 +53,6 @@ def load_dev_set(path: Path = DEV_SET) -> list[dict[str, Any]]:
     return items
 
 
-def encode_corpus(model, spec: dict[str, str], chunks: list[Chunk]) -> tuple[np.ndarray, Optional[float]]:
-    """Embeddings of every chunk, cached on disk. Returns (embeddings, seconds or None if cached)."""
-    texts = [spec["passage_prefix"] + chunk_text(c) for c in chunks]
-    digest = hashlib.sha1((spec["name"] + "\n".join(texts)).encode("utf-8")).hexdigest()[:10]
-    CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    path = CACHE_DIR / f"{spec['name'].split('/')[-1]}-{digest}.npy"
-    if path.exists():
-        return np.load(path), None
-    start = time.perf_counter()
-    emb = model.encode(texts, batch_size=16, normalize_embeddings=True, show_progress_bar=True)
-    seconds = time.perf_counter() - start
-    np.save(path, emb)
-    return emb, seconds
-
-
 def truncated_share(model, spec: dict[str, str], chunks: list[Chunk]) -> float:
     """Percentage of chunks longer than the model's maximum sequence length."""
     texts = [spec["passage_prefix"] + chunk_text(c) for c in chunks]
@@ -98,10 +63,10 @@ def truncated_share(model, spec: dict[str, str], chunks: list[Chunk]) -> float:
 def query_latency_ms(model, spec: dict[str, str], questions: list[str], n: int = 15) -> float:
     """Average time to embed ONE query (what the API does for each request)."""
     sample = (questions or SAMPLE_QUERIES)[:n]
-    model.encode([spec["query_prefix"] + sample[0]], normalize_embeddings=True)  # warm-up
+    encode_queries(model, spec, sample[:1])  # warm-up
     start = time.perf_counter()
     for q in sample:
-        model.encode([spec["query_prefix"] + q], normalize_embeddings=True)
+        encode_queries(model, spec, [q])
     return 1000.0 * (time.perf_counter() - start) / len(sample)
 
 
@@ -142,14 +107,11 @@ def bench_bm25(chunks: list[Chunk], dev: list[dict[str, Any]]) -> dict[str, Any]
 
 
 def bench_model(key: str, chunks: list[Chunk], dev: Optional[list[dict[str, Any]]]) -> dict[str, Any]:
-    from sentence_transformers import SentenceTransformer
-
     spec = CANDIDATES[key]
     print(f"\n--- {key}: {spec['name']}")
-    model = SentenceTransformer(spec["name"])
-    model.max_seq_length = min(model.max_seq_length, MAX_SEQ_CAP)
+    model, spec = load_model(key)
 
-    corpus_emb, encode_seconds = encode_corpus(model, spec, chunks)
+    corpus_emb, encode_seconds = encode_passages(model, spec, chunks)
     row: dict[str, Any] = {
         "model": key,
         "params_m": round(sum(p.numel() for p in model.parameters()) / 1e6),
@@ -162,8 +124,7 @@ def bench_model(key: str, chunks: list[Chunk], dev: Optional[list[dict[str, Any]
     row["query_ms"] = round(query_latency_ms(model, spec, questions), 1)
 
     if dev:
-        q_emb = model.encode([spec["query_prefix"] + q for q in questions],
-                             batch_size=16, normalize_embeddings=True)
+        q_emb = encode_queries(model, spec, questions)
         rankings = [rank_dense(chunks, corpus_emb, q_emb[i], item["language"])
                     for i, item in enumerate(dev)]
         row.update(score_rankings(dev, rankings))
@@ -185,6 +146,7 @@ def print_table(rows: list[dict[str, Any]]) -> None:
     columns = ["model", "params_m", "dims", "max_seq", "truncated_pct", "encode_s", "query_ms",
                "mrr", "hit@1", "hit@3", "hit@5", "recall@5", "mrr_en", "mrr_fr"]
     columns = [c for c in columns if any(c in r for r in rows)]
+
     def fmt(col: str, v: Any) -> str:
         if v is None:
             return "-"
@@ -193,6 +155,7 @@ def print_table(rows: list[dict[str, Any]]) -> None:
         if isinstance(v, float):
             return f"{v:.1f}"
         return str(v)
+
     table = [columns] + [[fmt(c, r.get(c)) for c in columns] for r in rows]
     widths = [max(len(row[i]) for row in table) for i in range(len(columns))]
     print()
