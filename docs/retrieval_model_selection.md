@@ -42,7 +42,9 @@ Corpus encoding time (one-off): MiniLM 33 s, e5-small 73 s, e5-base 143 s.
 
 ## 5. Findings
 
-- Dense retrieval beats BM25, mostly in English. The e5 models are clearly better than MiniLM.
+- Dense retrieval ranks the right document first more often than BM25 (Hit@1 0.92 vs 0.84), but on this
+  50-question dev set the difference is within the noise. It is confirmed as clear on the independent
+  test set (see `retrieval_evaluation.md`). The e5 models are clearly better than MiniLM.
 - e5-small and e5-base cannot be separated on quality: with 50 questions one question is
   worth 2 points of Hit@K, and relabelling two questions was enough to change which one
   has the best MRR.

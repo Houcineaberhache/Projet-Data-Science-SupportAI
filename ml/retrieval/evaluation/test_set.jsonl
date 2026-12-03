@@ -1,0 +1,106 @@
+{"qid": "T001_fr", "language": "fr", "question": "Bonjour, j'aimerais savoir où se trouve mon colis", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking"}
+{"qid": "T002_fr", "language": "fr", "question": "Je n'ai pas reçu de mail de suivi après mon achat", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking"}
+{"qid": "T003_en", "language": "en", "question": "When does my laptop get delivered", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking"}
+{"qid": "T004_fr", "language": "fr", "question": "Où puis-je voir le suivi de mon colis ?", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking"}
+{"qid": "T005_en", "language": "en", "question": "How do I know where my package currently is", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking"}
+{"qid": "T006_fr", "language": "fr", "question": "Quand est-ce que mon casque sera expédié ?", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking"}
+{"qid": "T007_en", "language": "en", "question": "Please send me the tracking link for my order", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking"}
+{"qid": "T008_en", "language": "en", "question": "I placed the wrong order, please cancel it before it ships", "relevant_doc_ids": ["POL-08", "FAQ-01"], "intent": "order_change_cancel"}
+{"qid": "T009_fr", "language": "fr", "question": "Peut-on changer l'adresse de livraison avant l'expédition ?", "relevant_doc_ids": ["POL-08", "FAQ-01"], "intent": "order_change_cancel"}
+{"qid": "T010_fr", "language": "fr", "question": "Bghit nbddel numéro téléphone f commande dyali", "relevant_doc_ids": ["POL-08", "FAQ-01"], "intent": "order_change_cancel"}
+{"qid": "T011_fr", "language": "fr", "question": "Annulez ma commande s'il vous plaît, je l'ai passée en double", "relevant_doc_ids": ["POL-08", "FAQ-01"], "intent": "order_change_cancel"}
+{"qid": "T012_en", "language": "en", "question": "Can I switch the colour of the item I just ordered?", "relevant_doc_ids": ["POL-08", "FAQ-01"], "intent": "order_change_cancel"}
+{"qid": "T013_fr", "language": "fr", "question": "J'ai commandé deux fois par erreur, annulez la deuxième", "relevant_doc_ids": ["POL-08", "FAQ-01"], "intent": "order_change_cancel"}
+{"qid": "T014_en", "language": "en", "question": "How do I stop my order from being shipped", "relevant_doc_ids": ["POL-08", "FAQ-01"], "intent": "order_change_cancel"}
+{"qid": "T015_fr", "language": "fr", "question": "Je veux ajouter un câble à ma commande en cours", "relevant_doc_ids": ["POL-08", "FAQ-01"], "intent": "order_change_cancel"}
+{"qid": "T016_en", "language": "en", "question": "Is it too late to cancel? I ordered 10 minutes ago", "relevant_doc_ids": ["POL-08", "FAQ-01"], "intent": "order_change_cancel"}
+{"qid": "T017_fr", "language": "fr", "question": "Ma commande n'est toujours pas livrée, ça fait 8 jours", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue"}
+{"qid": "T018_en", "language": "en", "question": "Delivery delayed, what's going on with my order?", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue"}
+{"qid": "T019_fr", "language": "fr", "question": "Mon colis est bloqué à Casablanca depuis 3 jours", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue"}
+{"qid": "T020_en", "language": "en", "question": "The delivery guy left my parcel at the wrong building", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue"}
+{"qid": "T021_fr", "language": "fr", "question": "Le livreur m'a appelé mais personne n'a livré", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue"}
+{"qid": "T022_en", "language": "en", "question": "My package came with a broken screen", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue"}
+{"qid": "T023_fr", "language": "fr", "question": "Le colis est arrivé complètement écrasé", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue"}
+{"qid": "T024_en", "language": "en", "question": "Tracking says delivered but there's nothing at my door", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue"}
+{"qid": "T025_fr", "language": "fr", "question": "J'ai changé d'avis, je peux renvoyer l'article ?", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request"}
+{"qid": "T026_en", "language": "en", "question": "What's the procedure to send an item back", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request"}
+{"qid": "T027_fr", "language": "fr", "question": "Le produit reçu ne correspond pas à la description, je voudrais le rendre", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request"}
+{"qid": "T028_en", "language": "en", "question": "Is there a 14-day return window?", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request"}
+{"qid": "T029_en", "language": "en", "question": "Can I swap my headphones for a different colour?", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request"}
+{"qid": "T030_fr", "language": "fr", "question": "Quelles sont les conditions pour un retour ?", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request"}
+{"qid": "T031_en", "language": "en", "question": "Do I need the original box to return something?", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request"}
+{"qid": "T032_fr", "language": "fr", "question": "Peut-on retourner un téléphone déjà déballé ?", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request"}
+{"qid": "T033_en", "language": "en", "question": "I returned my keyboard two weeks ago, still waiting for my money back", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status"}
+{"qid": "T034_fr", "language": "fr", "question": "Mon remboursement a-t-il été validé ?", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status"}
+{"qid": "T035_fr", "language": "fr", "question": "Combien de jours faut-il pour que l'argent revienne sur ma carte ?", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status"}
+{"qid": "T036_fr", "language": "fr", "question": "Vous m'avez promis un remboursement mais rien n'est arrivé", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status"}
+{"qid": "T037_en", "language": "en", "question": "How many days until the money is back in my bank account?", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status"}
+{"qid": "T038_fr", "language": "fr", "question": "Je voudrais connaître l'état de mon remboursement", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status"}
+{"qid": "T039_en", "language": "en", "question": "Will the refund go to my original payment method?", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status"}
+{"qid": "T040_fr", "language": "fr", "question": "Vous acceptez PayPal ?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info"}
+{"qid": "T041_en", "language": "en", "question": "Can I use a CMI card to pay online", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info"}
+{"qid": "T042_fr", "language": "fr", "question": "Peut-on payer en cash au livreur ?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info"}
+{"qid": "T043_fr", "language": "fr", "question": "Wach kaynin facilités de paiement ?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info"}
+{"qid": "T044_en", "language": "en", "question": "Is it possible to split the payment into 3 installments?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info"}
+{"qid": "T045_en", "language": "en", "question": "Do you take Apple Pay?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info"}
+{"qid": "T046_fr", "language": "fr", "question": "Est-ce qu'on peut payer par virement ?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info"}
+{"qid": "T047_en", "language": "en", "question": "Is my credit card information safe on your site?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info"}
+{"qid": "T048_fr", "language": "fr", "question": "Où puis-je télécharger ma facture ?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info"}
+{"qid": "T049_fr", "language": "fr", "question": "Mon paiement par carte ne passe pas, que faire ?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue"}
+{"qid": "T050_en", "language": "en", "question": "I got a charge on my card but the order didn't go through", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue"}
+{"qid": "T051_fr", "language": "fr", "question": "Ma banque a débité deux fois le même montant", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue"}
+{"qid": "T052_en", "language": "en", "question": "The checkout keeps saying transaction failed", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue"}
+{"qid": "T053_fr", "language": "fr", "question": "Le montant prélevé ne correspond pas au prix affiché", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue"}
+{"qid": "T054_en", "language": "en", "question": "I see two payments for one order on my statement", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue"}
+{"qid": "T055_fr", "language": "fr", "question": "Erreur « paiement refusé » alors que ma carte est valide", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue"}
+{"qid": "T056_en", "language": "en", "question": "My bank blocked the payment to your site", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue"}
+{"qid": "T057_fr", "language": "fr", "question": "Mon casque fait un bruit étrange", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support"}
+{"qid": "T058_fr", "language": "fr", "question": "Mon PC portable ne démarre plus", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support"}
+{"qid": "T059_en", "language": "en", "question": "My phone keeps freezing since the update", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support"}
+{"qid": "T060_fr", "language": "fr", "question": "Comment connecter mes écouteurs en Bluetooth ?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support"}
+{"qid": "T061_en", "language": "en", "question": "How do I factory reset my smartwatch", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support"}
+{"qid": "T062_fr", "language": "fr", "question": "Mon écran clignote", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support"}
+{"qid": "T063_en", "language": "en", "question": "The keyboard doesn't type some keys", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support"}
+{"qid": "T064_en", "language": "en", "question": "Where can I download the manual for my tablet", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support"}
+{"qid": "T065_en", "language": "en", "question": "Do I need the receipt to claim warranty?", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim"}
+{"qid": "T066_fr", "language": "fr", "question": "L'écran de mon téléphone a des lignes vertes après 5 mois, c'est couvert ?", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim"}
+{"qid": "T067_fr", "language": "fr", "question": "Je peux envoyer mon casque défectueux en SAV ?", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim"}
+{"qid": "T068_en", "language": "en", "question": "The battery of my laptop drains in one hour, covered by warranty?", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim"}
+{"qid": "T069_fr", "language": "fr", "question": "Kifach ndir réclamation l garantie dyal laptop ?", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim"}
+{"qid": "T070_fr", "language": "fr", "question": "Combien de temps dure la garantie sur les smartphones ?", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim"}
+{"qid": "T071_en", "language": "en", "question": "My charger stopped charging after two weeks, can it be replaced under warranty?", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim"}
+{"qid": "T072_fr", "language": "fr", "question": "Mon PC portable a 8 mois, la batterie est morte, c'est sous garantie ?", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim"}
+{"qid": "T073_en", "language": "en", "question": "Is accidental damage covered?", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim"}
+{"qid": "T074_fr", "language": "fr", "question": "Ce laptop a combien de RAM ?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info"}
+{"qid": "T075_en", "language": "en", "question": "Does this phone support 5G", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info"}
+{"qid": "T076_fr", "language": "fr", "question": "Le casque a-t-il une réduction de bruit active ?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info"}
+{"qid": "T077_en", "language": "en", "question": "What colors does the smartwatch come in?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info"}
+{"qid": "T078_fr", "language": "fr", "question": "Je cherche un PC portable léger pour étudiant, que me conseillez-vous ?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info"}
+{"qid": "T079_fr", "language": "fr", "question": "Vous avez des iPhone en stock ?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info"}
+{"qid": "T080_en", "language": "en", "question": "Price of your cheapest laptop?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info"}
+{"qid": "T081_fr", "language": "fr", "question": "C'est combien le casque noir ?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info"}
+{"qid": "T082_fr", "language": "fr", "question": "Cet article est indisponible, il revient quand ?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info"}
+{"qid": "T083_fr", "language": "fr", "question": "Il y a un coupon pour ma première commande ?", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty"}
+{"qid": "T084_en", "language": "en", "question": "Any discount for buying two items", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty"}
+{"qid": "T085_fr", "language": "fr", "question": "Le code BLACK20 est refusé au paiement", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty"}
+{"qid": "T086_en", "language": "en", "question": "Are there Black Friday deals on laptops this year?", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty"}
+{"qid": "T087_en", "language": "en", "question": "Does the newsletter give a welcome voucher?", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty"}
+{"qid": "T088_fr", "language": "fr", "question": "Comment utiliser mes points de fidélité ?", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty"}
+{"qid": "T089_en", "language": "en", "question": "Can I redeem my loyalty points on this order?", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty"}
+{"qid": "T090_en", "language": "en", "question": "I can't apply my coupon at checkout", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty"}
+{"qid": "T091_fr", "language": "fr", "question": "J'ai oublié mon mot de passe, comment le réinitialiser ?", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy"}
+{"qid": "T092_en", "language": "en", "question": "Please delete all my personal data", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy"}
+{"qid": "T093_fr", "language": "fr", "question": "Comment me désinscrire de vos emails promotionnels ?", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy"}
+{"qid": "T094_en", "language": "en", "question": "How do I update my phone number in my account?", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy"}
+{"qid": "T095_fr", "language": "fr", "question": "Quelles informations personnelles conservez-vous sur moi ?", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy"}
+{"qid": "T096_en", "language": "en", "question": "I can't log in, it says wrong password", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy"}
+{"qid": "T097_en", "language": "en", "question": "Do you share my data with third parties?", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy"}
+{"qid": "T098_fr", "language": "fr", "question": "Je veux fermer mon compte définitivement", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy"}
+{"qid": "T099_fr", "language": "fr", "question": "Je souhaite joindre un vrai conseiller", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support"}
+{"qid": "T100_en", "language": "en", "question": "Can I get a call back from someone please", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support"}
+{"qid": "T101_en", "language": "en", "question": "Please escalate my case to a supervisor", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support"}
+{"qid": "T102_fr", "language": "fr", "question": "Personne ne me répond depuis trois jours, je veux un responsable", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support"}
+{"qid": "T103_fr", "language": "fr", "question": "Je veux un humain, pas un chatbot", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support"}
+{"qid": "T104_en", "language": "en", "question": "Transfer me to customer service, a real person", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support"}
+{"qid": "T105_fr", "language": "fr", "question": "Passez-moi votre service client s'il vous plaît", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support"}
+{"qid": "T106_en", "language": "en", "question": "Give me a human please", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support"}
