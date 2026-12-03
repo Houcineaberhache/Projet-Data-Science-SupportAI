@@ -1,0 +1,101 @@
+retriever,qid,language,question,relevant,first_relevant_rank,top3
+bm25,Q01_en,en,How many days do I have to send a product back?,FAQ-04 POL-01,2,FAQ-07 FAQ-04 PRO-02
+bm25,Q01_fr,fr,Combien de jours ai-je pour renvoyer un article ?,FAQ-04 POL-01,2,OPS-01 FAQ-04 PRO-02
+bm25,Q02_en,en,What are the steps to return my laptop?,PRO-02 POL-01,1,PRO-02 CAT-02 OPS-05
+bm25,Q02_fr,fr,Quelle est la marche à suivre pour retourner mon ordinateur portable ?,PRO-02 POL-01,11,CAT-02 FAQ-02 FAQ-05
+bm25,Q03_en,en,When will I get my money back after returning an item?,FAQ-04 POL-02,6,FAQ-05 PRO-02 FAQ-03
+bm25,Q03_fr,fr,Quand serai-je remboursé après avoir renvoyé un article ?,FAQ-04 POL-02,1,POL-02 FAQ-08 FAQ-04
+bm25,Q04_en,en,I would rather get store credit than a refund on my card.,FAQ-04 POL-02,1,FAQ-04 POL-02 FAQ-08
+bm25,Q04_fr,fr,Je préfère un avoir plutôt qu'un remboursement sur ma carte.,FAQ-04 POL-02,1,FAQ-04 POL-02 FAQ-08
+bm25,Q05_en,en,"My parcel arrived broken, what should I do?",FAQ-02 POL-09,1,FAQ-02 FAQ-04 POL-09
+bm25,Q05_fr,fr,"Mon colis est arrivé cassé, que dois-je faire ?",FAQ-02 POL-09,1,FAQ-02 FAQ-04 FAQ-07
+bm25,Q06_en,en,The shop sent me the wrong item.,POL-09,2,FAQ-04 POL-09 PRO-02
+bm25,Q06_fr,fr,On m'a envoyé le mauvais article.,POL-09,14,PRO-02 FAQ-04 FAQ-02
+bm25,Q07_en,en,Where is my package? The tracking has not moved for days.,PRO-01 FAQ-01 FAQ-02,1,FAQ-01 OPS-03 FAQ-08
+bm25,Q07_fr,fr,Où est mon colis ? Le suivi n'a pas bougé depuis plusieurs jours.,PRO-01 FAQ-01 FAQ-02,1,FAQ-01 PRO-01 POL-09
+bm25,Q08_en,en,How much does shipping to Marrakech cost?,FAQ-02 POL-03,1,FAQ-02 FAQ-04 POL-03
+bm25,Q08_fr,fr,Combien coûte la livraison à Marrakech ?,FAQ-02 POL-03,1,FAQ-02 FAQ-04 POL-03
+bm25,Q09_en,en,Can my order be delivered on a Sunday?,FAQ-02 POL-03,1,FAQ-02 PRO-01 OPS-03
+bm25,Q09_fr,fr,Peut-on être livré le dimanche ?,FAQ-02 POL-03,1,FAQ-02 CAT-02 FAQ-04
+bm25,Q10_en,en,"I typed the wrong address, can I still change it?",FAQ-02 PRO-01 POL-08,2,FAQ-01 FAQ-02 PRO-01
+bm25,Q10_fr,fr,"Je me suis trompé d'adresse, puis-je encore la modifier ?",FAQ-02 PRO-01 POL-08,1,FAQ-02 FAQ-01 PRO-01
+bm25,Q11_en,en,Is it possible to cancel my order after paying?,FAQ-01 POL-08,3,OPS-03 FAQ-03 FAQ-01
+bm25,Q11_fr,fr,Est-il possible d'annuler ma commande après le paiement ?,FAQ-01 POL-08,1,POL-08 FAQ-03 FAQ-01
+bm25,Q12_en,en,Can I collect my order at one of your stores?,OPS-04 FAQ-02,1,FAQ-02 OPS-04 FAQ-07
+bm25,Q12_fr,fr,Puis-je retirer ma commande dans l'une de vos boutiques ?,OPS-04 FAQ-02,1,FAQ-02 FAQ-07 FAQ-06
+bm25,Q13_en,en,Which ways of paying do you accept?,FAQ-03 POL-05,1,FAQ-03 POL-05 OPS-03
+bm25,Q13_fr,fr,Quels moyens de paiement acceptez-vous ?,FAQ-03 POL-05,1,FAQ-03 POL-05 FAQ-04
+bm25,Q14_en,en,My card was charged twice for one order.,FAQ-03 POL-05,1,FAQ-03 FAQ-01 FAQ-08
+bm25,Q14_fr,fr,J'ai ete debite deux fois pour la meme commande.,FAQ-03 POL-05,1,FAQ-03 FAQ-01 PRO-04
+bm25,Q15_en,en,I need an invoice in my company's name.,FAQ-03 POL-05,1,FAQ-03 POL-05 POL-06
+bm25,Q15_fr,fr,J'ai besoin d'une facture au nom de mon entreprise.,FAQ-03 POL-05,1,FAQ-03 FAQ-06 POL-05
+bm25,Q16_en,en,How long is the warranty on a smartphone?,FAQ-05 POL-04,1,FAQ-05 CAT-01 FAQ-04
+bm25,Q16_fr,fr,Quelle est la durée de la garantie d'un smartphone ?,FAQ-05 POL-04,1,FAQ-05 POL-04 PRO-03
+bm25,Q17_en,en,"I dropped my phone and the screen cracked, is that covered?",FAQ-05 POL-04,1,FAQ-05 CAT-06 CAT-01
+bm25,Q17_fr,fr,"Mon téléphone est tombé et l'écran est fissuré, est-ce couvert ?",FAQ-05 POL-04,1,FAQ-05 CAT-06 FAQ-01
+bm25,Q18_en,en,How do I send my product in for a warranty repair?,PRO-03 FAQ-05 POL-04,1,PRO-03 FAQ-05 REG-02
+bm25,Q18_fr,fr,Comment envoyer mon produit en réparation sous garantie ?,PRO-03 FAQ-05 POL-04,1,PRO-03 FAQ-05 REG-02
+bm25,Q19_en,en,How can I delete my account and my data?,FAQ-07 POL-06,1,FAQ-07 POL-06 REG-03
+bm25,Q19_fr,fr,Comment supprimer mon compte et mes données ?,FAQ-07 POL-06,1,FAQ-07 POL-06 REG-03
+bm25,Q20_en,en,How do I contact the CNDP about my personal data?,FAQ-07 REG-03,1,FAQ-07 REG-03 POL-06
+bm25,Q20_fr,fr,Comment contacter la CNDP au sujet de mes données personnelles ?,FAQ-07 REG-03,1,FAQ-07 REG-03 POL-06
+bm25,Q21_en,en,My promo code is refused at checkout.,FAQ-08 POL-10,1,FAQ-08 FAQ-03 POL-10
+bm25,Q21_fr,fr,Mon code promo est refuse au moment de payer.,FAQ-08 POL-10,1,FAQ-08 FAQ-03 POL-10
+bm25,Q22_en,en,How many loyalty points do I earn and what are they worth?,POL-10 FAQ-08,1,FAQ-08 POL-10 FAQ-01
+bm25,Q22_fr,fr,Combien de points de fidélité je gagne et que valent-ils ?,POL-10 FAQ-08,1,FAQ-08 POL-10 FAQ-01
+bm25,Q23_en,en,What is the price of the NovaPhone X5 Pro?,CAT-01,1,CAT-01 FAQ-06 FAQ-08
+bm25,Q23_fr,fr,Quel est le prix du NovaPhone X5 Pro ?,CAT-01,1,CAT-01 FAQ-06 FAQ-08
+bm25,Q24_en,en,Do your headphones have noise cancelling?,CAT-03,1,CAT-03 FAQ-01 POL-08
+bm25,Q24_fr,fr,Vos casques ont-ils la réduction de bruit ?,CAT-03,1,CAT-03 FAQ-08 POL-10
+bm25,Q25_en,en,"I want to speak to a real person, not a bot.",PRO-04 OPS-01 OPS-02,1,PRO-04 FAQ-07 FAQ-03
+bm25,Q25_fr,fr,"Je veux parler à un vrai conseiller, pas à un robot.",PRO-04 OPS-01 OPS-02,1,PRO-04 CAT-01 FAQ-06
+dense,Q01_en,en,How many days do I have to send a product back?,FAQ-04 POL-01,1,FAQ-04 PRO-02 OPS-02
+dense,Q01_fr,fr,Combien de jours ai-je pour renvoyer un article ?,FAQ-04 POL-01,1,FAQ-04 FAQ-07 OPS-02
+dense,Q02_en,en,What are the steps to return my laptop?,PRO-02 POL-01,1,PRO-02 CAT-02 FAQ-04
+dense,Q02_fr,fr,Quelle est la marche à suivre pour retourner mon ordinateur portable ?,PRO-02 POL-01,1,PRO-02 CAT-02 FAQ-04
+dense,Q03_en,en,When will I get my money back after returning an item?,FAQ-04 POL-02,1,FAQ-04 PRO-02 POL-02
+dense,Q03_fr,fr,Quand serai-je remboursé après avoir renvoyé un article ?,FAQ-04 POL-02,2,FAQ-02 FAQ-04 FAQ-03
+dense,Q04_en,en,I would rather get store credit than a refund on my card.,FAQ-04 POL-02,1,FAQ-04 FAQ-05 POL-02
+dense,Q04_fr,fr,Je préfère un avoir plutôt qu'un remboursement sur ma carte.,FAQ-04 POL-02,1,FAQ-04 FAQ-03 FAQ-08
+dense,Q05_en,en,"My parcel arrived broken, what should I do?",FAQ-02 POL-09,1,FAQ-02 FAQ-05 POL-09
+dense,Q05_fr,fr,"Mon colis est arrivé cassé, que dois-je faire ?",FAQ-02 POL-09,1,FAQ-02 FAQ-04 POL-09
+dense,Q06_en,en,The shop sent me the wrong item.,POL-09,,FAQ-06 FAQ-04 FAQ-07
+dense,Q06_fr,fr,On m'a envoyé le mauvais article.,POL-09,9,PRO-02 FAQ-07 FAQ-06
+dense,Q07_en,en,Where is my package? The tracking has not moved for days.,PRO-01 FAQ-01 FAQ-02,1,PRO-01 FAQ-01 FAQ-02
+dense,Q07_fr,fr,Où est mon colis ? Le suivi n'a pas bougé depuis plusieurs jours.,PRO-01 FAQ-01 FAQ-02,1,FAQ-02 FAQ-01 PRO-01
+dense,Q08_en,en,How much does shipping to Marrakech cost?,FAQ-02 POL-03,1,POL-03 FAQ-02 FAQ-03
+dense,Q08_fr,fr,Combien coûte la livraison à Marrakech ?,FAQ-02 POL-03,2,FAQ-03 FAQ-02 POL-03
+dense,Q09_en,en,Can my order be delivered on a Sunday?,FAQ-02 POL-03,1,FAQ-02 FAQ-01 FAQ-04
+dense,Q09_fr,fr,Peut-on être livré le dimanche ?,FAQ-02 POL-03,1,FAQ-02 FAQ-04 FAQ-07
+dense,Q10_en,en,"I typed the wrong address, can I still change it?",FAQ-02 PRO-01 POL-08,1,FAQ-02 PRO-01 FAQ-01
+dense,Q10_fr,fr,"Je me suis trompé d'adresse, puis-je encore la modifier ?",FAQ-02 PRO-01 POL-08,1,FAQ-02 FAQ-01 FAQ-07
+dense,Q11_en,en,Is it possible to cancel my order after paying?,FAQ-01 POL-08,1,FAQ-01 POL-08 FAQ-07
+dense,Q11_fr,fr,Est-il possible d'annuler ma commande après le paiement ?,FAQ-01 POL-08,1,FAQ-01 POL-08 FAQ-07
+dense,Q12_en,en,Can I collect my order at one of your stores?,OPS-04 FAQ-02,1,FAQ-02 OPS-04 FAQ-01
+dense,Q12_fr,fr,Puis-je retirer ma commande dans l'une de vos boutiques ?,OPS-04 FAQ-02,1,FAQ-02 OPS-04 FAQ-04
+dense,Q13_en,en,Which ways of paying do you accept?,FAQ-03 POL-05,1,FAQ-03 OPS-02 FAQ-04
+dense,Q13_fr,fr,Quels moyens de paiement acceptez-vous ?,FAQ-03 POL-05,1,FAQ-03 FAQ-04 POL-05
+dense,Q14_en,en,My card was charged twice for one order.,FAQ-03 POL-05,1,FAQ-03 FAQ-01 FAQ-05
+dense,Q14_fr,fr,J'ai ete debite deux fois pour la meme commande.,FAQ-03 POL-05,1,FAQ-03 FAQ-01 PRO-01
+dense,Q15_en,en,I need an invoice in my company's name.,FAQ-03 POL-05,1,FAQ-03 FAQ-05 PRO-03
+dense,Q15_fr,fr,J'ai besoin d'une facture au nom de mon entreprise.,FAQ-03 POL-05,1,FAQ-03 FAQ-07 FAQ-05
+dense,Q16_en,en,How long is the warranty on a smartphone?,FAQ-05 POL-04,1,FAQ-05 CAT-01 CAT-06
+dense,Q16_fr,fr,Quelle est la durée de la garantie d'un smartphone ?,FAQ-05 POL-04,1,FAQ-05 CAT-01 POL-04
+dense,Q17_en,en,"I dropped my phone and the screen cracked, is that covered?",FAQ-05 POL-04,1,FAQ-05 CAT-01 CAT-06
+dense,Q17_fr,fr,"Mon téléphone est tombé et l'écran est fissuré, est-ce couvert ?",FAQ-05 POL-04,1,FAQ-05 CAT-06 POL-04
+dense,Q18_en,en,How do I send my product in for a warranty repair?,PRO-03 FAQ-05 POL-04,1,PRO-03 FAQ-05 REG-02
+dense,Q18_fr,fr,Comment envoyer mon produit en réparation sous garantie ?,PRO-03 FAQ-05 POL-04,1,PRO-03 FAQ-05 REG-02
+dense,Q19_en,en,How can I delete my account and my data?,FAQ-07 POL-06,1,FAQ-07 FAQ-05 PRO-04
+dense,Q19_fr,fr,Comment supprimer mon compte et mes données ?,FAQ-07 POL-06,1,FAQ-07 REG-03 FAQ-03
+dense,Q20_en,en,How do I contact the CNDP about my personal data?,FAQ-07 REG-03,1,FAQ-07 REG-03 POL-06
+dense,Q20_fr,fr,Comment contacter la CNDP au sujet de mes données personnelles ?,FAQ-07 REG-03,1,FAQ-07 REG-03 POL-06
+dense,Q21_en,en,My promo code is refused at checkout.,FAQ-08 POL-10,1,FAQ-08 POL-10 FAQ-07
+dense,Q21_fr,fr,Mon code promo est refuse au moment de payer.,FAQ-08 POL-10,1,FAQ-08 POL-10 PRO-02
+dense,Q22_en,en,How many loyalty points do I earn and what are they worth?,POL-10 FAQ-08,1,FAQ-08 POL-10 OPS-01
+dense,Q22_fr,fr,Combien de points de fidélité je gagne et que valent-ils ?,POL-10 FAQ-08,1,FAQ-08 POL-10 OPS-05
+dense,Q23_en,en,What is the price of the NovaPhone X5 Pro?,CAT-01,1,CAT-01 POL-01 POL-10
+dense,Q23_fr,fr,Quel est le prix du NovaPhone X5 Pro ?,CAT-01,1,CAT-01 POL-10 CAT-02
+dense,Q24_en,en,Do your headphones have noise cancelling?,CAT-03,1,CAT-03 FAQ-06 FAQ-08
+dense,Q24_fr,fr,Vos casques ont-ils la réduction de bruit ?,CAT-03,1,CAT-03 POL-10 PRO-02
+dense,Q25_en,en,"I want to speak to a real person, not a bot.",PRO-04 OPS-01 OPS-02,1,PRO-04 OPS-01 OPS-02
+dense,Q25_fr,fr,"Je veux parler à un vrai conseiller, pas à un robot.",PRO-04 OPS-01 OPS-02,1,OPS-01 OPS-02 PRO-04

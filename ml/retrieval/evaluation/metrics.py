@@ -47,6 +47,19 @@ def reciprocal_rank(ranked: Sequence[str], relevant: set[str]) -> float:
     return 0.0
 
 
+def per_question_scores(
+    ranked: Sequence[str], relevant: set[str], ks: Sequence[int] = (1, 3, 5, 10)
+) -> dict[str, float]:
+    """Every metric for ONE question (needed for confidence intervals)."""
+    out: dict[str, float] = {}
+    for k in ks:
+        out[f"hit@{k}"] = hit_at_k(ranked, relevant, k)
+        out[f"precision@{k}"] = precision_at_k(ranked, relevant, k)
+        out[f"recall@{k}"] = recall_at_k(ranked, relevant, k)
+    out["rr"] = reciprocal_rank(ranked, relevant)
+    return out
+
+
 def summarize(
     rankings: Sequence[Sequence[str]],
     relevants: Sequence[set[str]],
