@@ -34,13 +34,15 @@ def search_documents(query: str) -> list[dict]:
     """Keyword search (ILIKE) in documents.content, returns up to 3 results with title and the matching text."""
     conn = get_conn()
     cur = conn.cursor()
-    cur.execute(
-        "SELECT title, content FROM documents WHERE content ILIKE %s LIMIT 3",
-        (f"%{query}%",),
-    )
-    rows = cur.fetchall()
-    cur.close()
-    conn.close()
+    try:
+        cur.execute(
+            "SELECT title, content FROM documents WHERE content ILIKE %s LIMIT 3",
+            (f"%{query}%",),
+        )
+        rows = cur.fetchall()
+    finally:
+        cur.close()
+        conn.close()
 
     results = []
     for title, content in rows:
@@ -67,13 +69,15 @@ def get_order_status(order_id: str) -> dict:
     clean_id = order_id.upper().strip()
     conn = get_conn()
     cur = conn.cursor()
-    cur.execute(
-        "SELECT order_id, customer_id, product_id, status, estimated_delivery FROM orders WHERE order_id = %s",
-        (clean_id,),
-    )
-    row = cur.fetchone()
-    cur.close()
-    conn.close()
+    try:
+        cur.execute(
+            "SELECT order_id, customer_id, product_id, status, estimated_delivery FROM orders WHERE order_id = %s",
+            (clean_id,),
+        )
+        row = cur.fetchone()
+    finally:
+        cur.close()
+        conn.close()
     if row is None:
         return {"status": "not found", "message": f"Order {clean_id} not found."}
     return {
@@ -91,13 +95,15 @@ def get_product(product_id: str) -> dict:
     clean_id = product_id.upper().strip()
     conn = get_conn()
     cur = conn.cursor()
-    cur.execute(
-        "SELECT product_id, name, category, price FROM products WHERE product_id = %s",
-        (clean_id,),
-    )
-    row = cur.fetchone()
-    cur.close()
-    conn.close()
+    try:
+        cur.execute(
+            "SELECT product_id, name, category, price FROM products WHERE product_id = %s",
+            (clean_id,),
+        )
+        row = cur.fetchone()
+    finally:
+        cur.close()
+        conn.close()
     if row is None:
         return {"status": "not found", "message": f"Product {clean_id} not found."}
     return {

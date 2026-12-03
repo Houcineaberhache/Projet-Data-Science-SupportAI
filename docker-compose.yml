@@ -37,10 +37,11 @@ services:
       NLP_SERVICE_URL: ${NLP_SERVICE_URL:-}
       RETRIEVAL_SERVICE_URL: ${RETRIEVAL_SERVICE_URL:-}
       RAG_SERVICE_URL: ${RAG_SERVICE_URL:-}
+      JWT_SECRET: ${JWT_SECRET:-dev-secret-change-in-production}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@supportai.local}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin1234}
     ports:
       - "${BACKEND_PORT:-8000}:8000"
-    volumes:
-      - backend_uploads:/app/uploads
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
       interval: 10s
@@ -96,7 +97,6 @@ services:
 
 volumes:
   pgdata:
-  backend_uploads:
 
 networks:
   supportai_network:

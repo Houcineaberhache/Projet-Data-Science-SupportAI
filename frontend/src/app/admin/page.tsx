@@ -1,32 +1,30 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+import { authFetch, getToken, getUser } from "@/lib/auth";
 
 export default function Admin() {
+  const router = useRouter();
+  const [authorized, setAuthorized] = useState(false);
   const [msg, setMsg] = useState("");
   const [uploading, setUploading] = useState(false);
   const [dragging, setDragging] = useState(false);
-  const [isDark, setIsDark] = useState(false);
 
   useEffect(() => {
-    setIsDark(document.documentElement.classList.contains("dark"));
-  }, []);
-
-  function toggleTheme() {
-    const isCurrentlyDark = document.documentElement.classList.contains("dark");
-    const nextDark = !isCurrentlyDark;
-    if (nextDark) {
-      document.documentElement.classList.add("dark");
-      localStorage.setItem("theme", "dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("theme", "light");
+    const token = getToken();
+    if (!token) {
+      router.replace("/login");
+      return;
     }
-    setIsDark(nextDark);
-  }
+    const user = getUser();
+    if (!user || user.role !== "admin") {
+      router.replace("/");
+      return;
+    }
+    setAuthorized(true);
+  }, [router]);
 
   async function upload(file: File) {
     setUploading(true);
@@ -34,15 +32,15 @@ export default function Admin() {
     const form = new FormData();
     form.append("file", file);
     try {
-      const res = await fetch(`${API_URL}/api/admin/upload`, {
+      const res = await authFetch("/api/admin/upload", {
         method: "POST",
         body: form,
       });
       if (res.ok) {
         const data = await res.json();
-        setMsg(`✅ Successfully indexed "${data.title}" (${data.chunks_count} chunks)`);
+        setMsg(`Document "${data.title}" saved.`);
       } else {
-        const err = await res.json();
+        const err = await res.json().catch(() => ({}));
         setMsg(`❌ ${err.detail || "Upload failed"}`);
       }
     } catch {
@@ -52,40 +50,34 @@ export default function Admin() {
     }
   }
 
+  if (!authorized) {
+    return null;
+  }
+
   return (
-    <main className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 p-4 sm:p-8 transition-colors">
+    <main className="min-h-screen p-4 sm:p-8 text-[var(--text-primary)]">
       <div className="max-w-3xl mx-auto space-y-6">
         {/* Navigation / Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-gray-200 dark:border-gray-800">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border-soft)]">
           <div>
             <Link
               href="/"
-              className="text-xs font-medium text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1 mb-1"
+              className="text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline inline-flex items-center gap-1 mb-2"
             >
               ← Back to Support Chat
             </Link>
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight flex items-center gap-2">
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight flex items-center gap-2 text-[var(--text-primary)]">
               🛠️ Document Administration
             </h1>
-            <p className="text-xs sm:text-sm text-gray-500 dark:text-gray-400">
+            <p className="text-xs sm:text-sm text-[var(--text-muted)]">
               Upload documents to index into the knowledge base
             </p>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <button
-              onClick={toggleTheme}
-              aria-label="Toggle theme"
-              className="w-8 h-8 rounded-lg flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 border border-gray-200 dark:border-gray-700 transition text-sm cursor-pointer"
-            >
-              {isDark ? "☀️" : "🌙"}
-            </button>
           </div>
         </div>
 
         {/* Document Ingestion Card */}
-        <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-6 sm:p-8 shadow-xs space-y-4">
-          <h2 className="text-base font-semibold flex items-center gap-2">
+        <div className="bg-[var(--bot-bubble-bg)] border border-[var(--border-soft)] rounded-3xl p-6 sm:p-8 shadow-[0_10px_32px_rgba(52,49,42,0.06)] space-y-4">
+          <h2 className="text-base font-semibold flex items-center gap-2 text-[var(--text-primary)]">
             <span>📥</span> Upload Document
           </h2>
           <div
@@ -100,20 +92,20 @@ export default function Admin() {
               const f = e.dataTransfer.files[0];
               if (f) upload(f);
             }}
-            className={`border-2 border-dashed rounded-xl p-8 sm:p-12 text-center transition-all ${
+            className={`border-2 border-dashed rounded-2xl p-8 sm:p-12 text-center transition-all ${
               dragging
-                ? "border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/30"
-                : "border-gray-200 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-800/20"
+                ? "border-[var(--send-btn-blue)] bg-[var(--bg-lavender)]"
+                : "border-[var(--border-soft)] bg-[var(--sidebar-active)]"
             }`}
           >
             <div className="text-4xl mb-3">📄</div>
-            <p className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+            <p className="text-sm font-medium text-[var(--text-primary)] mb-1">
               Drag and drop knowledge base documents here, or browse files
             </p>
-            <p className="text-xs text-gray-400 dark:text-gray-500 mb-5">
+            <p className="text-xs text-[var(--text-muted)] mb-5">
               Supported formats: .PDF, .DOCX, .TXT
             </p>
-            <label className="inline-flex items-center px-4 py-2 rounded-lg text-xs font-medium bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer transition shadow-xs">
+            <label className="inline-flex items-center px-5 py-2.5 rounded-full text-xs font-medium pastel-send-btn text-white cursor-pointer transition shadow-xs hover:opacity-95">
               {uploading ? "Uploading..." : "Choose File"}
               <input
                 type="file"
@@ -124,7 +116,7 @@ export default function Admin() {
               />
             </label>
             {msg && (
-              <p className="mt-4 text-xs sm:text-sm font-medium text-indigo-600 dark:text-indigo-400">
+              <p className="mt-4 text-xs sm:text-sm font-medium text-[var(--text-primary)]">
                 {msg}
               </p>
             )}
