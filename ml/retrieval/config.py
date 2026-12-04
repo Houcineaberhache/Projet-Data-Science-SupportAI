@@ -18,3 +18,8 @@ COLLECTION_NAME = "novashop_kb"
 
 # Key of the chosen model in embedding_models.CANDIDATES (see docs/retrieval_model_selection.md)
 EMBEDDING_MODEL = "e5-base"
+
+# How chunks are cut: "page" (as extracted) or "section" (PDF documents cut at their numbered
+# headings). "section" won the comparison on the dev set (see docs/retrieval_tuning.md).
+# Docker can override it.
+CHUNKING = os.getenv("RETRIEVAL_CHUNKING", "section")

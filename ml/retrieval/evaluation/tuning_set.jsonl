@@ -1,0 +1,448 @@
+{"language": "en", "question": "When are the sales?", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U001_en"}
+{"language": "fr", "question": "Quand vis-je être remboursé stp", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status", "qid": "U002_fr"}
+{"language": "en", "question": "When will Iget my refund 3afak", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status", "qid": "U003_en"}
+{"language": "fr", "question": "Le bluetooth de mon écouteurs sans fil ne se connecte plus", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U004_fr"}
+{"language": "en", "question": "My refund hasn't shown up on my card", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status", "qid": "U005_en"}
+{"language": "fr", "question": "Je veux un échange sous garantie pour mon écran 24 pouces svp", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U006_fr"}
+{"language": "fr", "question": "Mon remboursement n'est pas arrivé sur ma carte", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status", "qid": "U007_fr"}
+{"language": "fr", "question": "mon paiement a ete refuse, pourquoi ?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue", "qid": "U008_fr"}
+{"language": "fr", "question": "Mon ordinateur portable ne fonctionne plus, il est sous garantie 3afak", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U009_fr"}
+{"language": "fr", "question": "Batterie de mon powerbank défectueuse, garantie merci", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U010_fr"}
+{"language": "en", "question": "I want a warranty exchange for my power bank", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U011_en"}
+{"language": "en", "question": "Is there a deal on mechanical keyboard?", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U012_en"}
+{"language": "fr", "question": "Acceptez-vous les cartes isa et Mastercard merci", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U013_fr"}
+{"language": "en", "question": "Defective batery on my laptop, warranty?", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U014_en"}
+{"language": "fr", "question": "Le carton de mon ontre connectée était ouvert à la livraison", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U015_fr"}
+{"language": "en", "question": "The box of my mechanical keyboard was open when delivered", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U016_en"}
+{"language": "fr", "question": "Quel ordinateur portable me recommandez-vous pour un budget limité ?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U017_fr"}
+{"language": "en", "question": "My package was delivered to the wrong address", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U018_en"}
+{"language": "fr", "question": "Comment changer mon mot de passe svp", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy", "qid": "U019_fr"}
+{"language": "fr", "question": "Comment annuler ma commande", "relevant_doc_ids": ["POL-08", "FAQ-01"], "intent": "order_change_cancel", "qid": "U020_fr"}
+{"language": "fr", "question": "mon ordinateu rportable ne s'allume plus", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U021_fr"}
+{"language": "fr", "question": "pouvez-vous me conseiller un smartphone our le gaming ?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U022_fr"}
+{"language": "fr", "question": "Comment acceder a mes donnees personnelles ?", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy", "qid": "U023_fr"}
+{"language": "fr", "question": "Proposez-vous le paiement en 3 fois opur un powerbank ?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U024_fr"}
+{"language": "en", "question": "How do I pay for my order?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U025_en"}
+{"language": "fr", "question": "Comment puis-je retourner mon montre connectée ?", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U026_fr"}
+{"language": "en", "question": "My card is blocked on your site 3afak", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue", "qid": "U027_en"}
+{"language": "fr", "question": "Passez-moi un agent humain", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support", "qid": "U028_fr"}
+{"language": "en", "question": "do you offer installments for awireless mouse?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U029_en"}
+{"language": "en", "question": "How long does a refund take", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status", "qid": "U030_en"}
+{"language": "fr", "question": "je veuxr envoyer mon ordinateur portable", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U031_fr"}
+{"language": "fr", "question": "Le montant débité est incorrect", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue", "qid": "U032_fr"}
+{"language": "en", "question": "My payment won't go trhough", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue", "qid": "U033_en"}
+{"language": "en", "question": "The bo of my tablet was open when delivered", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U034_en"}
+{"language": "en", "question": "Put me through to a real person", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support", "qid": "U035_en"}
+{"language": "fr", "question": "J'ai commande par erreur, je veux annuler", "relevant_doc_ids": ["POL-08", "FAQ-01"], "intent": "order_change_cancel", "qid": "U036_fr"}
+{"language": "en", "question": "Payment failed but I was charged", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue", "qid": "U037_en"}
+{"language": "en", "question": "defective abttery on my 24-inch monitor, warranty?", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U038_en"}
+{"language": "en", "question": "Still no refund", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status", "qid": "U039_en"}
+{"language": "fr", "question": "Je veux un échange sous garantie pour mon ordinateur portable", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U040_fr"}
+{"language": "en", "question": "How can I access m ypersonal data?", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy", "qid": "U041_en"}
+{"language": "fr", "question": "Comment accéder à mes données personnelles ?", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy", "qid": "U042_fr"}
+{"language": "fr", "question": "Je souhaite échanger mon powerbank", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U043_fr"}
+{"language": "fr", "question": "où est mon clavier mécanique svp", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking", "qid": "U044_fr"}
+{"language": "en", "question": "Has my refund been processed", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status", "qid": "U045_en"}
+{"language": "en", "question": "How do I reset my tablet?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U046_en"}
+{"language": "fr", "question": "mon colis a ete livre au mauvais endroit", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U047_fr"}
+{"language": "fr", "question": "Où trouver le mode d'emploi de mon écran2 4 pouces stp", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U048_fr"}
+{"language": "fr", "question": "Quand vais-je être remboursé ?", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status", "qid": "U049_fr"}
+{"language": "en", "question": "I want to send back my smartwatch", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U050_en"}
+{"language": "en", "question": "How do I pay for m order?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U051_en"}
+{"language": "en", "question": "I ordered by mistake, I want to cancel", "relevant_doc_ids": ["POL-08", "FAQ-01"], "intent": "order_change_cancel", "qid": "U052_en"}
+{"language": "en", "question": "Is the 24-inch monitor waterproof", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U053_en"}
+{"language": "fr", "question": "Où envoyer mon ordinateur portable en panne pour le SAV ?", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U054_fr"}
+{"language": "en", "question": "How long is the warranty on this fast charger", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U055_en"}
+{"language": "fr", "question": "Mon powerbank ne s'allume plus", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U056_fr"}
+{"language": "en", "question": "Is this tablet compatible with iPhone?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U057_en"}
+{"language": "fr", "question": "Le smartphone est arrivé endommagé", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U058_fr"}
+{"language": "fr", "question": "Le bluetooth de mon ordinateur portable ne se connecte plus", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U059_fr"}
+{"language": "fr", "question": "Mon écouteurs sans fil redémarre tout seul", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U060_fr"}
+{"language": "en", "question": "My power bank is frozen", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U061_en"}
+{"language": "en", "question": "I want to send back my laptop 3afak", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U062_en"}
+{"language": "fr", "question": "Un agent s'il vous plaît", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support", "qid": "U063_fr"}
+{"language": "fr", "question": "J'ai oublié mon mot de passe", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy", "qid": "U064_fr"}
+{"language": "fr", "question": "Le paiement par carte est-il sécurisé ?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U065_fr"}
+{"language": "fr", "question": "Quand vais-je recevoir mon clavier mécanique merci", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking", "qid": "U066_fr"}
+{"language": "fr", "question": "Quelles donnees personnelles colelctez-vous ?", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy", "qid": "U067_fr"}
+{"language": "en", "question": "How can I return my Bluetooth speaker", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U068_en"}
+{"language": "fr", "question": "Combien coûte le écran 24 pouces ?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U069_fr"}
+{"language": "en", "question": "When will my wireless mouse arrive?", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking", "qid": "U070_en"}
+{"language": "fr", "question": "Je préfère parler à une vraie personne", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support", "qid": "U071_fr"}
+{"language": "en", "question": "I want to speak to a humana gent stp", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support", "qid": "U072_en"}
+{"language": "en", "question": "How long is the warranty on this fast charger?", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U073_en"}
+{"language": "fr", "question": "J'ai commandé un tablette hier, quand sera-t-il livré ?", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking", "qid": "U074_fr"}
+{"language": "fr", "question": "Pouvez-vou sme conseiller un casque Bluetooth pour le gaming ?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U075_fr"}
+{"language": "fr", "question": "Mon écran 24 pouces ne fonctionne plus, il est sous garantie ?", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U076_fr"}
+{"language": "fr", "question": "Où envoyer mon câble USB-C en panne pour le SAV ?", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U077_fr"}
+{"language": "fr", "question": "Comment utiliser un code de reduction ?", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U078_fr"}
+{"language": "en", "question": "Black Friday: what offers on wireless mouse?", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U079_en"}
+{"language": "fr", "question": "Quand le ordinateur portable sera-t-il de nouveau en stock ?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U080_fr"}
+{"language": "en", "question": "I'm waiting for the refund for my wireless headphones", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status", "qid": "U081_en"}
+{"language": "fr", "question": "je veux parler a un responsable", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support", "qid": "U082_fr"}
+{"language": "fr", "question": "Le bluetooth de mon tablette ne se connecte plus please", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U083_fr"}
+{"language": "en", "question": "Do you offer installments for a mechanical keyboard?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U084_en"}
+{"language": "fr", "question": "Où est mon écouteurs sans fil ?", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking", "qid": "U085_fr"}
+{"language": "fr", "question": "Où est mon clavier mécanique ?", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking", "qid": "U086_fr"}
+{"language": "en", "question": "My laptop won't charge anymore 3afak", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U087_en"}
+{"language": "en", "question": "Do you offer installments for a Bluetooth speaker?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U088_en"}
+{"language": "en", "question": "Do you have any promo codes please", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U089_en"}
+{"language": "en", "question": "The amount charged is wrong", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue", "qid": "U090_en"}
+{"language": "fr", "question": "Comment je peux suivre mon colis ?", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking", "qid": "U091_fr"}
+{"language": "en", "question": "Can I change the delivery address of my order?", "relevant_doc_ids": ["POL-08", "FAQ-01"], "intent": "order_change_cancel", "qid": "U092_en"}
+{"language": "fr", "question": "Pouvez-vous me donner le numéro de suivi de ma commande ?", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking", "qid": "U093_fr"}
+{"language": "en", "question": "Do you accept Visa and Mastercard?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U094_en"}
+{"language": "en", "question": "Is there a deal on smartwatch", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U095_en"}
+{"language": "en", "question": "Can you transfer me to a human merci", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support", "qid": "U096_en"}
+{"language": "en", "question": "I want a warranty exchange for my fast charger", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U097_en"}
+{"language": "en", "question": "Can I pay cash on delivery?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U098_en"}
+{"language": "fr", "question": "Est-ce que ma commande a été expédiée", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking", "qid": "U099_fr"}
+{"language": "en", "question": "I want to get my 24-inch monitor repaired under warranty merci", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U100_en"}
+{"language": "fr", "question": "Le câble USB-C ne me convient pas je voudrais le retourner please", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U101_fr"}
+{"language": "en", "question": "How do I cancel my order?", "relevant_doc_ids": ["POL-08", "FAQ-01"], "intent": "order_change_cancel", "qid": "U102_en"}
+{"language": "fr", "question": "Le wifi de mon tablette ne marche pas", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U103_fr"}
+{"language": "fr", "question": "Je ne veux pas parler à un robot", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support", "qid": "U104_fr"}
+{"language": "en", "question": "I haven't received my refund yet", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status", "qid": "U105_en"}
+{"language": "en", "question": "Defective battery on my 24-inch monitor, warranty?", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U106_en"}
+{"language": "en", "question": "Black Friday: what offers on tablet please", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U107_en"}
+{"language": "fr", "question": "Je veux que mes données soient supprimées", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy", "qid": "U108_fr"}
+{"language": "fr", "question": "où envoyer mon câble usb-c en panne pour le sav", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U109_fr"}
+{"language": "en", "question": "My tablet won't charge anymore", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U110_en"}
+{"language": "en", "question": "do you offer installments for a mechaical keyboard?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U111_en"}
+{"language": "en", "question": "How do I get my invoice?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U112_en"}
+{"language": "fr", "question": "Mon paiement ne passe pas merci", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue", "qid": "U113_fr"}
+{"language": "en", "question": "Where do I send my faulty laptop for after-sales service?", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U114_en"}
+{"language": "fr", "question": "Est-il encore possible d'annuler ma commande ?", "relevant_doc_ids": ["POL-08", "FAQ-01"], "intent": "order_change_cancel", "qid": "U115_fr"}
+{"language": "en", "question": "My payment won't go through", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue", "qid": "U116_en"}
+{"language": "fr", "question": "Je n'ai pas encore recu mon remboursement", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status", "qid": "U117_fr"}
+{"language": "en", "question": "I want to talk to a manager merci", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support", "qid": "U118_en"}
+{"language": "fr", "question": "Je veux renvoyer mon montre connectée", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U119_fr"}
+{"language": "fr", "question": "quand le écouteurs sans fil sera-t-il de nouveau en stock please", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U120_fr"}
+{"language": "en", "question": "Where can I find my tracking link?", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking", "qid": "U121_en"}
+{"language": "fr", "question": "Puis-je payer par virement bancaire ?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U122_fr"}
+{"language": "fr", "question": "Mon écran 24 pouces ne fonctionne plus il est sous garantie stp", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U123_fr"}
+{"language": "fr", "question": "Je souhaite échanger mon écouteurs sans fil merci", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U124_fr"}
+{"language": "fr", "question": "Peut-on payer en plusieurs fois", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U125_fr"}
+{"language": "fr", "question": "Proposez-vous le paiement en 3 fois pour un powerbank ?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U126_fr"}
+{"language": "fr", "question": "Avez-vous le powerbank en noir ?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U127_fr"}
+{"language": "fr", "question": "J'attends le remboursement de mon ordinateur portable", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status", "qid": "U128_fr"}
+{"language": "fr", "question": "Le paiement a échoué mais j'ai été débité", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue", "qid": "U129_fr"}
+{"language": "fr", "question": "Comment appairer mon souris sans fil ?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U130_fr"}
+{"language": "fr", "question": "Proposez-vous le paiement en 3 fois pour un casque Bluetooth", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U131_fr"}
+{"language": "en", "question": "Can I get a invoice for my company please", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U132_en"}
+{"language": "en", "question": "How can I return my tablet?", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U133_en"}
+{"language": "en", "question": "I ordered a fast charger 12 days ago and received nothing", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U134_en"}
+{"language": "en", "question": "The amount harged is wrong", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue", "qid": "U135_en"}
+{"language": "fr", "question": "ma promotion n'a pas été appliquée merci", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U136_fr"}
+{"language": "fr", "question": "Comment supprimer mon compte stp", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy", "qid": "U137_fr"}
+{"language": "en", "question": "How can I return my power bank please", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U138_en"}
+{"language": "fr", "question": "puis-je ajouter un article a ma commande ?", "relevant_doc_ids": ["POL-08", "FAQ-01"], "intent": "order_change_cancel", "qid": "U139_fr"}
+{"language": "fr", "question": "Mon tablette ne charge plus", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U140_fr"}
+{"language": "fr", "question": "Je n'ai pas encore reçu mon remboursement", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status", "qid": "U141_fr"}
+{"language": "fr", "question": "Puis-je cumuler deux codes promo ?", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U142_fr"}
+{"language": "fr", "question": "Mon paiement ne passe pas", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue", "qid": "U143_fr"}
+{"language": "fr", "question": "Ma carte est bloquée sur votre site", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue", "qid": "U144_fr"}
+{"language": "en", "question": "Nobody answers my messages, I want a manager", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support", "qid": "U145_en"}
+{"language": "fr", "question": "J'ai commandé par erreur, je veux annuler", "relevant_doc_ids": ["POL-08", "FAQ-01"], "intent": "order_change_cancel", "qid": "U146_fr"}
+{"language": "fr", "question": "Le carton de mon souris sans fil était ouvert à la livraison", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U147_fr"}
+{"language": "en", "question": "My mechanical keyboard won't turn on", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U148_en"}
+{"language": "fr", "question": "Je veux prler à un conseiller", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support", "qid": "U149_fr"}
+{"language": "fr", "question": "J'ai commandé un smartphone il y a 12 jours et je n'ai rien reçu", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U150_fr"}
+{"language": "en", "question": "How can I track my parcel?", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking", "qid": "U151_en"}
+{"language": "fr", "question": "Le wifi de mon powerbank ne marche pas", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U152_fr"}
+{"language": "fr", "question": "J'a icommandé un smartphone il y a 12 jours et je n'ai rien reçu", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U153_fr"}
+{"language": "fr", "question": "Mon code promo ne fonctionne pas", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U154_fr"}
+{"language": "fr", "question": "Puis-je payer a la livraison stp", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U155_fr"}
+{"language": "fr", "question": "Le clavier mécanique est arrivé endommagé", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U156_fr"}
+{"language": "en", "question": "When will my laptop arrive?", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking", "qid": "U157_en"}
+{"language": "fr", "question": "Ce câble USB-C est-il compatible avec iPhone ?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U158_fr"}
+{"language": "en", "question": "I want to talk to a manager", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support", "qid": "U159_en"}
+{"language": "en", "question": "The box of my mechanical keyboard was open when delivered svp", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U160_en"}
+{"language": "fr", "question": "J'ai reçu un ordinateur portable défectueux, je veux le renvoyer", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U161_fr"}
+{"language": "fr", "question": "Je souhaite échanger mon souris sans fil", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U162_fr"}
+{"language": "en", "question": "Can I pay in installments?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U163_en"}
+{"language": "en", "question": "Can you transfer me to a human?", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support", "qid": "U164_en"}
+{"language": "en", "question": "Payment faield but I was charged", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue", "qid": "U165_en"}
+{"language": "fr", "question": "Ma commande OD664 n'est toujours pas arrivée", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U166_fr"}
+{"language": "fr", "question": "Le powerbank est-il étanche 3afak", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U167_fr"}
+{"language": "fr", "question": "Quand vais-je recevoir mon écouteurs sans fil ?", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking", "qid": "U168_fr"}
+{"language": "en", "question": "Can I get an invoice for my company?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U169_en"}
+{"language": "fr", "question": "Y a-t-il une promo sur les montre connectee ?", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U170_fr"}
+{"language": "fr", "question": "Mon powerbank chauffe beaucoup", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U171_fr"}
+{"language": "fr", "question": "Accetpez-vous le paiement en espèces ?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U172_fr"}
+{"language": "fr", "question": "Puis-je retourner un article ouvert svp", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U173_fr"}
+{"language": "en", "question": "Black Friday: what offers on wireless mouse 3afak", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U174_en"}
+{"language": "en", "question": "what payment methods do youaccept?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U175_en"}
+{"language": "fr", "question": "J'ai une carte cadeau commentl'utiliser", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U176_fr"}
+{"language": "en", "question": "I want to track my order stp", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking", "qid": "U177_en"}
+{"language": "en", "question": "I'm waiting for the refund for my USB-C cable", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status", "qid": "U178_en"}
+{"language": "fr", "question": "Avez-vous une réduction pour les étudiants ?", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U179_fr"}
+{"language": "fr", "question": "Comment puis-je retourner mon powerbank ?", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U180_fr"}
+{"language": "fr", "question": "Mon montre connectée redémarre tout seul", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U181_fr"}
+{"language": "en", "question": "The bluetooth on my USB-C cable won't connect", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U182_en"}
+{"language": "fr", "question": "Batterie de mon montre connectée défectueuse garantie 3afak", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U183_fr"}
+{"language": "en", "question": "The box of my smartphone was open when dleivered", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U184_en"}
+{"language": "fr", "question": "Ce écran 24 pouces est-il compatible avec iPhone ?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U185_fr"}
+{"language": "en", "question": "I want to dispute a charge on my card", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue", "qid": "U186_en"}
+{"language": "en", "question": "It's been 10 days and nothing arrived", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U187_en"}
+{"language": "fr", "question": "Quel odrinateur portable me recommandez-vous pour un budget limité ?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U188_fr"}
+{"language": "en", "question": "The wifi on my laptop doesn't work", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U189_en"}
+{"language": "fr", "question": "Quels moyens de paiement acceptez-vous", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U190_fr"}
+{"language": "fr", "question": "Je n'arrive pas à me connecter à mon compte 3afak", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy", "qid": "U191_fr"}
+{"language": "fr", "question": "Comment suis-je rembourse ?", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status", "qid": "U192_fr"}
+{"language": "fr", "question": "Comment faire jouer la garantie", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U193_fr"}
+{"language": "fr", "question": "J'ai été débité deux fois pour la même commande", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue", "qid": "U194_fr"}
+{"language": "en", "question": "Has my package been shipped?", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking", "qid": "U195_en"}
+{"language": "en", "question": "When will I get my refund?", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status", "qid": "U196_en"}
+{"language": "en", "question": "I want to get my fast charger repaired under warranty", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U197_en"}
+{"language": "fr", "question": "Black Friday : quelles offres sur les ecran 24 pouces merci", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U198_fr"}
+{"language": "en", "question": "Does the warranty cover a cracked screen?", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U199_en"}
+{"language": "fr", "question": "J'ai commandé un tablette il y a 12 jours et je n'ai rien reçu", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U200_fr"}
+{"language": "en", "question": "I received a damaged wireless mouse and want to return it", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U201_en"}
+{"language": "fr", "question": "Où trouver le mode d'emploi de mon écran 24 pouces ?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U202_fr"}
+{"language": "fr", "question": "Combien de temps pour un remboursement ?", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status", "qid": "U203_fr"}
+{"language": "fr", "question": "quelle est la duree de garantie de ce cable usb-c ?", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U204_fr"}
+{"language": "en", "question": "I ordered a smartwatch yesterday, when will it be delivered?", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking", "qid": "U205_en"}
+{"language": "fr", "question": "Y a-t-il une étiquette de retour ?", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U206_fr"}
+{"language": "fr", "question": "quelle est la durée de garantie de ce clavier mécanique", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U207_fr"}
+{"language": "fr", "question": "Avez-vous le montre connectee en noir ?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U208_fr"}
+{"language": "en", "question": "Can I pay cash on delivery", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U209_en"}
+{"language": "en", "question": "how do i start a return 3afak", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U210_en"}
+{"language": "en", "question": "How do I reset my tablet", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U211_en"}
+{"language": "fr", "question": "Ma carte a ete refusee au paiement merci", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue", "qid": "U212_fr"}
+{"language": "fr", "question": "Le montant dbite est incorrect", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue", "qid": "U213_fr"}
+{"language": "en", "question": "My wireless headphones broke after 3 months, is it covered?", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U214_en"}
+{"language": "en", "question": "My wireless mouse is frozen", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U215_en"}
+{"language": "en", "question": "I forgot my password", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy", "qid": "U216_en"}
+{"language": "fr", "question": "Mon colis est perdu", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U217_fr"}
+{"language": "en", "question": "How do I start a return?", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U218_en"}
+{"language": "fr", "question": "Est-il encoe possible d'annuler ma commande", "relevant_doc_ids": ["POL-08", "FAQ-01"], "intent": "order_change_cancel", "qid": "U219_fr"}
+{"language": "fr", "question": "mon montre connectée redémarre tout seul please", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U220_fr"}
+{"language": "en", "question": "My promotion wasn't applied", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U221_en"}
+{"language": "en", "question": "Do you have a loyalty program?", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U222_en"}
+{"language": "fr", "question": "Mon colis est arrivé acssé", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U223_fr"}
+{"language": "fr", "question": "Comment puis-je retourner mon smartphone svp", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U224_fr"}
+{"language": "fr", "question": "où est mon chargeur rapide", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking", "qid": "U225_fr"}
+{"language": "fr", "question": "Quel est le prix du écran 24 pouces ?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U226_fr"}
+{"language": "en", "question": "I ordered a 24-inch monitor 12 days ago and received nothing", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U227_en"}
+{"language": "en", "question": "I received a damaged laptop and want to return it merci", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U228_en"}
+{"language": "fr", "question": "Combien de jours pour retourner un produit", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U229_fr"}
+{"language": "fr", "question": "Comment changer mon mot de passe ?", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy", "qid": "U230_fr"}
+{"language": "fr", "question": "Puis-je cumuler deux codes promo", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U231_fr"}
+{"language": "fr", "question": "mon remboursement n'est pas arrivé sur ma carte svp", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status", "qid": "U232_fr"}
+{"language": "en", "question": "I'd like to exchange my laptop", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U233_en"}
+{"language": "fr", "question": "Quand vais-je recevoir mon smartphone ?", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking", "qid": "U234_fr"}
+{"language": "fr", "question": "j'ai ublié mon mot de passe", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy", "qid": "U235_fr"}
+{"language": "fr", "question": "Comment payer ma commande 3afak", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U236_fr"}
+{"language": "en", "question": "I want to get my 24-inch monitor repaired under warranty", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U237_en"}
+{"language": "fr", "question": "Comment puis-je retourner mon casque Bluetooth 3afak", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U238_fr"}
+{"language": "en", "question": "What's the difference between these two wireless headphones?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U239_en"}
+{"language": "en", "question": "What are the specs of this USB-C cable?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U240_en"}
+{"language": "fr", "question": "Le remboursement est-il fait ?", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status", "qid": "U241_fr"}
+{"language": "en", "question": "How many loyalty points do I have?", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U242_en"}
+{"language": "en", "question": "I ordered a fast charger 12 days ago and received nothing svp", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U243_en"}
+{"language": "fr", "question": "Je veux parler à un conseiller", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support", "qid": "U244_fr"}
+{"language": "fr", "question": "Pouvez-vous me conseiller un casque Bluetooth pour le gaming", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U245_fr"}
+{"language": "en", "question": "How long does a refund take?", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status", "qid": "U246_en"}
+{"language": "en", "question": "My apyment was declined why", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue", "qid": "U247_en"}
+{"language": "en", "question": "My wireless headphones gets very hot", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U248_en"}
+{"language": "en", "question": "I'd like to exchange my wireless headphones svp", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U249_en"}
+{"language": "fr", "question": "J'ai commandé un powerbank hier quand sera-t-il livré", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking", "qid": "U250_fr"}
+{"language": "fr", "question": "Le souris sans fil ne me convient pas, je voudrais le retourner", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U251_fr"}
+{"language": "en", "question": "My card was declined at checkout", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue", "qid": "U252_en"}
+{"language": "en", "question": "The wifi on my laptop doesn't work please", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U253_en"}
+{"language": "en", "question": "I don't want to talk to a bot", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support", "qid": "U254_en"}
+{"language": "en", "question": "I'd rather speak to a real person", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support", "qid": "U255_en"}
+{"language": "fr", "question": "Le carton de mon ordinateur portable etait ouvert a la livraison 3afak", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U256_fr"}
+{"language": "fr", "question": "Le remboursement est-ilf ait ?", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status", "qid": "U257_fr"}
+{"language": "fr", "question": "Le livreur n'est psa venu", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U258_fr"}
+{"language": "fr", "question": "Y a--til une promo sur les montre connectée", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U259_fr"}
+{"language": "fr", "question": "Ça fait 10 jours et je n'ai rien reçu", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U260_fr"}
+{"language": "fr", "question": "Comment payer ma commande ?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U261_fr"}
+{"language": "en", "question": "is there a dealon mechanical keyboard?", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U262_en"}
+{"language": "en", "question": "I'm waiting for the refund for my wireless mouse", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status", "qid": "U263_en"}
+{"language": "en", "question": "I ordered a 24-inch monitor yesterday when will it be delivered", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking", "qid": "U264_en"}
+{"language": "en", "question": "I want to speak to a human agent", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support", "qid": "U265_en"}
+{"language": "en", "question": "What personal data do you collect?", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy", "qid": "U266_en"}
+{"language": "fr", "question": "Peut-on payer en plusieurs fois ?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U267_fr"}
+{"language": "en", "question": "My fast charger stopped working, is itunder warranty?", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U268_en"}
+{"language": "en", "question": "It says delivered but I never got it", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U269_en"}
+{"language": "fr", "question": "J veux me désinscrire de la newsletter", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy", "qid": "U270_fr"}
+{"language": "fr", "question": "Ce écran 24 pouces est-il compatible avec iPhone mrci", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U271_fr"}
+{"language": "fr", "question": "J'ai commandé un ordinateur portable il y a 12 jours et je n'ai rien reçu", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U272_fr"}
+{"language": "en", "question": "i'm waiting for the refund for my wireless hadphones", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status", "qid": "U273_en"}
+{"language": "fr", "question": "Où envoyer mon écouteurs sans fil en panne pour le SAV ?", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U274_fr"}
+{"language": "fr", "question": "Le carton de mon souris sans fil etait ouvert a la livraison", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U275_fr"}
+{"language": "fr", "question": "Le carton de mon powerbank était ouvert à la livraison", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U276_fr"}
+{"language": "fr", "question": "Personne ne repond a mes messages, je veux un responsable", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support", "qid": "U277_fr"}
+{"language": "fr", "question": "Quel powerbank me recommandez-vous pour un budget limité please", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U278_fr"}
+{"language": "en", "question": "Do you still have the power bank in stock?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U279_en"}
+{"language": "en", "question": "Where do I send my faulty tablet for after-sales service merci", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U280_en"}
+{"language": "en", "question": "Has my package been shipped", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking", "qid": "U281_en"}
+{"language": "en", "question": "An agent please", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support", "qid": "U282_en"}
+{"language": "en", "question": "The courier never showed up", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U283_en"}
+{"language": "en", "question": "What is the price of the wireless mouse?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U284_en"}
+{"language": "en", "question": "My parcel is lost", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U285_en"}
+{"language": "en", "question": "Order status please", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking", "qid": "U286_en"}
+{"language": "fr", "question": "Mon clavier mécanique est planté", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U287_fr"}
+{"language": "fr", "question": "Quelles données personnelles collectez-vous ?", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy", "qid": "U288_fr"}
+{"language": "fr", "question": "Quel powerbank me recommandez-vous pour un budget limité ?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U289_fr"}
+{"language": "en", "question": "How do I reset my Bluetooth spaker?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U290_en"}
+{"language": "fr", "question": "J'attends le remboursement de mon casqeu Bluetooth", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status", "qid": "U291_fr"}
+{"language": "fr", "question": "Mon ordinateur portable ne fonctionne plus, il est sous garantie ?", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U292_fr"}
+{"language": "fr", "question": "Je veux parler à un responsable", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support", "qid": "U293_fr"}
+{"language": "fr", "question": "J'ai ee debite deux fois pour la meme commande", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue", "qid": "U294_fr"}
+{"language": "fr", "question": "Acceptez-vous les cartes Visa et Mastercard ?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U295_fr"}
+{"language": "fr", "question": "Comment obtenir ma facture stp", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U296_fr"}
+{"language": "fr", "question": "Quelle différence entre ces deux smartphone ?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U297_fr"}
+{"language": "fr", "question": "J'ai commande un tablette il y a12 jours et je n'ai rien recu", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U298_fr"}
+{"language": "fr", "question": "Passez-moi un agent humain3 afak", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support", "qid": "U299_fr"}
+{"language": "en", "question": "Do you use cookies?", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy", "qid": "U300_en"}
+{"language": "fr", "question": "Comment supprimer mon compte ?", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy", "qid": "U301_fr"}
+{"language": "en", "question": "My package is late", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U302_en"}
+{"language": "fr", "question": "Quelle différence entre ces deux écran 24 pouces 3afak", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U303_fr"}
+{"language": "fr", "question": "quelle est l'autonomie de la batterie du ordinateur portable", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U304_fr"}
+{"language": "fr", "question": "Y a-t-il une promo sur les montre connectée ?", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U305_fr"}
+{"language": "en", "question": "Black Friday: what offers on smartwatch merci", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U306_en"}
+{"language": "en", "question": "My card is blocked on your site", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue", "qid": "U307_en"}
+{"language": "en", "question": "What does the warranty cover 3afak", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U308_en"}
+{"language": "fr", "question": "Comment obtenir ma facture ?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U309_fr"}
+{"language": "en", "question": "how do i change my password", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy", "qid": "U310_en"}
+{"language": "en", "question": "Is there a deal on smartwatch?", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U311_en"}
+{"language": "en", "question": "Let me talk to a representative", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support", "qid": "U312_en"}
+{"language": "en", "question": "I want to dispute a hcarge on my card", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue", "qid": "U313_en"}
+{"language": "fr", "question": "Combien coûte el smartphone 3afak", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U314_fr"}
+{"language": "fr", "question": "Je veux un échange sous garantie pour mon chargeur rapide", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U315_fr"}
+{"language": "en", "question": "Is the tablet availble", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U316_en"}
+{"language": "fr", "question": "Je veux me désinscrire de la newsletter", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy", "qid": "U317_fr"}
+{"language": "fr", "question": "J'attends le remboursement de mon chargeur rapide 3afak", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status", "qid": "U318_fr"}
+{"language": "en", "question": "Black Friday: what offers on laptop 3afak", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U319_en"}
+{"language": "en", "question": "The wifi on my Bluetooth speaker doesn't work", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U320_en"}
+{"language": "fr", "question": "Mon cols est en retard", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U321_fr"}
+{"language": "fr", "question": "Y a-t-il une promo sur les écouteurs sans fil ?", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U322_fr"}
+{"language": "fr", "question": "le wifi de mon écouteurs sans fil ne marche pas 3afak", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U323_fr"}
+{"language": "fr", "question": "Combien de temps pour un remboursement stp", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status", "qid": "U324_fr"}
+{"language": "fr", "question": "Utilisez-vous des cokies", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy", "qid": "U325_fr"}
+{"language": "fr", "question": "Le câble USB-C est-il étanche please", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U326_fr"}
+{"language": "fr", "question": "Le colis est marqué livré mais je ne l'ai pas reçu", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U327_fr"}
+{"language": "fr", "question": "J'ai reçu un ordinateur portable défectueux je veux le renvoyer", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U328_fr"}
+{"language": "fr", "question": "Proposez-vous le paiement en 3 fois pour un montre connectée ?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U329_fr"}
+{"language": "fr", "question": "Le tablette est arrivé endommagé", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U330_fr"}
+{"language": "fr", "question": "Le livreur n'est pas venu", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U331_fr"}
+{"language": "en", "question": "I received a damaged USB-C cable and want to return it", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U332_en"}
+{"language": "fr", "question": "Mon paiement a été refusé, pourquoi ?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue", "qid": "U333_fr"}
+{"language": "fr", "question": "Personne ne répond à mes messages, je veux un responsable", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support", "qid": "U334_fr"}
+{"language": "en", "question": "I entered the wrong address can I fix it", "relevant_doc_ids": ["POL-08", "FAQ-01"], "intent": "order_change_cancel", "qid": "U335_en"}
+{"language": "en", "question": "Do you offer installments for a wireless mouse?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U336_en"}
+{"language": "en", "question": "Do you have a student discount?", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U337_en"}
+{"language": "fr", "question": "Pouvez-vous me transférer à un humain ?", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support", "qid": "U338_fr"}
+{"language": "en", "question": "What's the storage capacity of this power bank", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U339_en"}
+{"language": "en", "question": "Let me talk to a representative 3afak", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support", "qid": "U340_en"}
+{"language": "fr", "question": "avez-vous encore du stock de casque bluetooth merci", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U341_fr"}
+{"language": "fr", "question": "Comment modifier l'adresse email de mon compte ?", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy", "qid": "U342_fr"}
+{"language": "en", "question": "Do you offer installments for a fas charger please", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U343_en"}
+{"language": "en", "question": "How do I pair my fast charger?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U344_en"}
+{"language": "fr", "question": "Comment puis-je retourner mon montre connectée", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U345_fr"}
+{"language": "fr", "question": "Je veux renvoyer monmontre connectée", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U346_fr"}
+{"language": "en", "question": "How do I change the email o nmy account?", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy", "qid": "U347_en"}
+{"language": "en", "question": "I have a gift card how do I use it stp", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U348_en"}
+{"language": "en", "question": "Is card payment secure?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U349_en"}
+{"language": "en", "question": "I want my data deleted", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy", "qid": "U350_en"}
+{"language": "en", "question": "Return my mechanical keyboard", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U351_en"}
+{"language": "en", "question": "Black Friday: what offers on tablet?", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U352_en"}
+{"language": "fr", "question": "Y a-t-il des promotions en ce moment ?", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U353_fr"}
+{"language": "en", "question": "When will the USB-C cable be back in stock stp", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U354_en"}
+{"language": "fr", "question": "un agent s'il vous plaît please", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support", "qid": "U355_fr"}
+{"language": "en", "question": "How mayn days do I have to return an item?", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U356_en"}
+{"language": "en", "question": "What is the price of the laptop", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U357_en"}
+{"language": "en", "question": "Is this smartphone compatible with iPhone?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U358_en"}
+{"language": "fr", "question": "J'attends le remboursement de mon casque Bluetooth", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status", "qid": "U359_fr"}
+{"language": "en", "question": "Do you offer installments for a fast charger?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U360_en"}
+{"language": "en", "question": "Return my fast charger", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U361_en"}
+{"language": "fr", "question": "Comment suis-je remboursé ?", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status", "qid": "U362_fr"}
+{"language": "en", "question": "Nobody answers my messages I want a manager", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support", "qid": "U363_en"}
+{"language": "fr", "question": "Le clavier mécanique est-il disponible ?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U364_fr"}
+{"language": "en", "question": "I can't log into my account", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy", "qid": "U365_en"}
+{"language": "en", "question": "What's the difference between these two 24-inch monitor?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U366_en"}
+{"language": "en", "question": "How do I change the email on my account?", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy", "qid": "U367_en"}
+{"language": "en", "question": "Does th ewarranty cover a cracked screen", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U368_en"}
+{"language": "fr", "question": "Mon code promo ne fonctione pas", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U369_fr"}
+{"language": "en", "question": "The box of my tablet was open when delivered", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U370_en"}
+{"language": "fr", "question": "Comment je peux suivre mon colis please", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking", "qid": "U371_fr"}
+{"language": "fr", "question": "Ce ordinateur portable est-il neuf ou reconditionné please", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U372_fr"}
+{"language": "en", "question": "I want to unsubscribe from the newsletter", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy", "qid": "U373_en"}
+{"language": "en", "question": "How do I delete my account", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy", "qid": "U374_en"}
+{"language": "fr", "question": "Black Friday : quelles offres sur les écran 24 pouces ?", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U375_fr"}
+{"language": "en", "question": "Can I change the delivery address of m yorder stp", "relevant_doc_ids": ["POL-08", "FAQ-01"], "intent": "order_change_cancel", "qid": "U376_en"}
+{"language": "en", "question": "How long is the warranty n this fast charger", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U377_en"}
+{"language": "en", "question": "I received a damaged smartwatcha nd want to return it", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U378_en"}
+{"language": "en", "question": "Where do I send my faulty fast charger for after-sales service 3afak", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U379_en"}
+{"language": "en", "question": "how many loyalty points do i have", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U380_en"}
+{"language": "fr", "question": "Je n'arrive pas à me connecter à mon compte", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy", "qid": "U381_fr"}
+{"language": "en", "question": "I want to track my order", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking", "qid": "U382_en"}
+{"language": "fr", "question": "Passez-moi quelqu'un de reel", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support", "qid": "U383_fr"}
+{"language": "en", "question": "how much does the smartwatch cost stp", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U384_en"}
+{"language": "fr", "question": "Mon smartphone est tombé en panne après 3 mois c'estc ouvert", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U385_fr"}
+{"language": "en", "question": "Is cardpayment secure?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U386_en"}
+{"language": "fr", "question": "J'ai commande un cable USB-C hier, quand sera-t-il livre ?", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking", "qid": "U387_fr"}
+{"language": "en", "question": "i ordreed a power bank 12 days ago and received nothing", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U388_en"}
+{"language": "en", "question": "How do I reset my wireless headphones?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U389_en"}
+{"language": "fr", "question": "Où envoyer mon tablette en panne pour le SAV ?", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U390_fr"}
+{"language": "fr", "question": "Comment appairer mon tablette", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U391_fr"}
+{"language": "en", "question": "what's the difference between these two smartphone please", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U392_en"}
+{"language": "en", "question": "I ordered by mistake, I wnat to cancel", "relevant_doc_ids": ["POL-08", "FAQ-01"], "intent": "order_change_cancel", "qid": "U393_en"}
+{"language": "en", "question": "I ordered a 24-inch monitor yesterday, when will it be delivered?", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking", "qid": "U394_en"}
+{"language": "en", "question": "How do I pair my power bank svp", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U395_en"}
+{"language": "fr", "question": "Quels moyens de paiement acceptez-vous ?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U396_fr"}
+{"language": "en", "question": "I wnat my data deleted", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy", "qid": "U397_en"}
+{"language": "en", "question": "I want to send back my wireless mouse", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U398_en"}
+{"language": "fr", "question": "Black Firday : quelles offres sur les clavier mécanique stp", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U399_fr"}
+{"language": "en", "question": "How do I use a discount code?", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U400_en"}
+{"language": "fr", "question": "J'attends e remboursement de mon casque Bluetooth merci", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status", "qid": "U401_fr"}
+{"language": "en", "question": "Are there any promotions right now?", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U402_en"}
+{"language": "fr", "question": "Black Friday : quelles offres sur les câble USB-C merci", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U403_fr"}
+{"language": "fr", "question": "Mon ordinateur portable est planté", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U404_fr"}
+{"language": "fr", "question": "Je conteste un prélèvement sur ma carte", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue", "qid": "U405_fr"}
+{"language": "en", "question": "I ordered a tablet 12 days ago and received nothing", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U406_en"}
+{"language": "en", "question": "How do I make a warranty claim?", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U407_en"}
+{"language": "fr", "question": "Comment utiliser un code de réduction ?", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U408_fr"}
+{"language": "en", "question": "Can I combine two promo codes?", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U409_en"}
+{"language": "en", "question": "What personal data do you cllect?", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy", "qid": "U410_en"}
+{"language": "fr", "question": "Quand vais-je recevoir mon écouteurs sans fil", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking", "qid": "U411_fr"}
+{"language": "en", "question": "My Bluetooth speaker stopped working, is it under warranty?", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U412_en"}
+{"language": "fr", "question": "Le tablette estarrivé endommagé", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U413_fr"}
+{"language": "fr", "question": "Je veux que mes odnnées soient supprimées", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy", "qid": "U414_fr"}
+{"language": "en", "question": "My mechanical keyboard won't charge anymore", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U415_en"}
+{"language": "fr", "question": "Ma carte a été refusée au paiement", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue", "qid": "U416_fr"}
+{"language": "en", "question": "I was charged twice", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue", "qid": "U417_en"}
+{"language": "fr", "question": "Quelle est la durée de garantie de ce câble USB-C ?", "relevant_doc_ids": ["POL-04", "PRO-03", "REG-02", "FAQ-05"], "intent": "warranty_claim", "qid": "U418_fr"}
+{"language": "fr", "question": "Utilisez-vous des cookies ?", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy", "qid": "U419_fr"}
+{"language": "en", "question": "When will my latop arrive svp", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking", "qid": "U420_en"}
+{"language": "fr", "question": "Puis-je payer à la livraison ?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U421_fr"}
+{"language": "fr", "question": "Je souhaite échangr mon ordinateur portable", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U422_fr"}
+{"language": "fr", "question": "Le câble USB-C est arrivé endommagé", "relevant_doc_ids": ["POL-09", "POL-03", "FAQ-02"], "intent": "delivery_issue", "qid": "U423_fr"}
+{"language": "fr", "question": "Passez-moi quelqu'un de réel", "relevant_doc_ids": ["PRO-04", "OPS-01"], "intent": "human_support", "qid": "U424_fr"}
+{"language": "en", "question": "My mechanical keyboard is frozen", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U425_en"}
+{"language": "en", "question": "How can I return my tablet stp", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U426_en"}
+{"language": "fr", "question": "Avez-vous des codes promo ?", "relevant_doc_ids": ["POL-10", "FAQ-08"], "intent": "promotion_loyalty", "qid": "U427_fr"}
+{"language": "en", "question": "How do I delete my account?", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy", "qid": "U428_en"}
+{"language": "en", "question": "My mechancal keyboard won't turn on", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U429_en"}
+{"language": "fr", "question": "J'ai commandé un souris sans fil hier, quand sera-t-il livré please", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking", "qid": "U430_fr"}
+{"language": "en", "question": "Where can I find the user manual for my fast charger?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U431_en"}
+{"language": "en", "question": "How do I change my password?", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy", "qid": "U432_en"}
+{"language": "en", "question": "I received a damaged smartwatch and want to return it", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U433_en"}
+{"language": "fr", "question": "Où trouver mon lien de suivi ?", "relevant_doc_ids": ["PRO-01", "OPS-03", "FAQ-01"], "intent": "order_tracking", "qid": "U434_fr"}
+{"language": "en", "question": "Do you offre installments for a Bluetooth speaker please", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U435_en"}
+{"language": "en", "question": "Error when paying for orde rORD825", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue", "qid": "U436_en"}
+{"language": "fr", "question": "Mon souris sans fil ne charge plus please", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-05"], "intent": "technical_support", "qid": "U437_fr"}
+{"language": "en", "question": "How can I access my personal data?", "relevant_doc_ids": ["POL-06", "REG-03", "FAQ-07"], "intent": "account_privacy", "qid": "U438_en"}
+{"language": "en", "question": "I entered the wrong address, can I fix it?", "relevant_doc_ids": ["POL-08", "FAQ-01"], "intent": "order_change_cancel", "qid": "U439_en"}
+{"language": "fr", "question": "Acceptez-vous le paiement en espèces ?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_info", "qid": "U440_fr"}
+{"language": "fr", "question": "J'attends le remboursement de mon chargeur rapide", "relevant_doc_ids": ["POL-02", "FAQ-04"], "intent": "refund_status", "qid": "U441_fr"}
+{"language": "en", "question": "Can I return an opened product?", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U442_en"}
+{"language": "fr", "question": "Quelle est l'autonomie de la batterie du câble USB-C ?", "relevant_doc_ids": ["CAT-01", "CAT-02", "CAT-03", "CAT-04", "CAT-05", "CAT-06", "FAQ-06"], "intent": "product_info", "qid": "U443_fr"}
+{"language": "fr", "question": "Comment annuler ma commande ?", "relevant_doc_ids": ["POL-08", "FAQ-01"], "intent": "order_change_cancel", "qid": "U444_fr"}
+{"language": "fr", "question": "Je me suis trompé d'adresse, puis-je la corriger ?", "relevant_doc_ids": ["POL-08", "FAQ-01"], "intent": "order_change_cancel", "qid": "U445_fr"}
+{"language": "en", "question": "I want to send back my Bluetooth speaker", "relevant_doc_ids": ["POL-01", "PRO-02", "FAQ-04"], "intent": "return_request", "qid": "U446_en"}
+{"language": "en", "question": "My payment was declined, why?", "relevant_doc_ids": ["POL-05", "FAQ-03"], "intent": "payment_issue", "qid": "U447_en"}
+{"language": "fr", "question": "Puis-je modifier l'adresse de livraison de ma commande ?", "relevant_doc_ids": ["POL-08", "FAQ-01"], "intent": "order_change_cancel", "qid": "U448_fr"}

@@ -56,3 +56,5 @@ Thumbs.db
 
 ml/retrieval/.cache/
 ml/retrieval/.chroma/
+
+ml/retrieval/.experiments/

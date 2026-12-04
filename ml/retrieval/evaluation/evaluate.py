@@ -136,24 +136,31 @@ def comparison_rows(evaluations: list[Evaluation], questions: list[dict[str, Any
     return rows
 
 
-def print_report(evaluations: list[Evaluation], questions: list[dict[str, Any]]) -> None:
+def print_summary(evaluations: list[Evaluation], questions: list[dict[str, Any]]) -> None:
     rows = summary_rows(evaluations, questions)
     print(f"\n{len(questions)} questions ({len({topic_of(q['qid']) for q in questions})} topics)\n")
-    header = (f"{'retriever':10} {'MRR [95% CI]':24} {'Hit@1':>6} {'Hit@3':>6} {'P@5':>6} "
-              f"{'R@5':>6} {'R@10':>6} {'MRR en':>7} {'MRR fr':>7} {'ms':>7}")
-    print(header)
+    print(f"{'retriever':16} {'MRR [95% CI]':24} {'Hit@1':>6} {'Hit@3':>6} {'P@5':>6} "
+          f"{'R@5':>6} {'R@10':>6} {'MRR en':>7} {'MRR fr':>7} {'ms':>7}")
     for r in rows:
         mrr = f"{r['mrr']:.3f} [{r['mrr_ci_low']:.3f}, {r['mrr_ci_high']:.3f}]"
-        print(f"{r['retriever']:10} {mrr:24} {r['hit@1']:6.3f} {r['hit@3']:6.3f} {r['precision@5']:6.3f} "
+        print(f"{r['retriever']:16} {mrr:24} {r['hit@1']:6.3f} {r['hit@3']:6.3f} {r['precision@5']:6.3f} "
               f"{r['recall@5']:6.3f} {r['recall@10']:6.3f} {r.get('mrr_en', float('nan')):7.3f} "
               f"{r.get('mrr_fr', float('nan')):7.3f} {r['query_ms']:7.1f}")
+
+
+def print_comparisons(comparisons: list[dict[str, Any]]) -> None:
+    print("\nPaired differences (95% CI). 'clear' means the interval does not contain 0:")
+    for c in comparisons:
+        flag = "clear" if c["clear"] else "not clear"
+        print(f"  {c['comparison']:30} {c['metric']:10} {c['difference']:+.3f} "
+              f"[{c['ci_low']:+.3f}, {c['ci_high']:+.3f}]  {flag}")
+
+
+def print_report(evaluations: list[Evaluation], questions: list[dict[str, Any]]) -> None:
+    print_summary(evaluations, questions)
     comparisons = comparison_rows(evaluations, questions)
     if comparisons:
-        print("\nPaired differences (95% CI). 'clear' means the interval does not contain 0:")
-        for c in comparisons:
-            flag = "clear" if c["clear"] else "not clear"
-            print(f"  {c['comparison']:16} {c['metric']:10} {c['difference']:+.3f} "
-                  f"[{c['ci_low']:+.3f}, {c['ci_high']:+.3f}]  {flag}")
+        print_comparisons(comparisons)
     by_intent = intent_breakdown(evaluations, questions)
     if by_intent:
         names = [ev.name for ev in evaluations]
