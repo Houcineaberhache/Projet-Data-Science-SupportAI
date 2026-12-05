@@ -23,3 +23,14 @@ EMBEDDING_MODEL = "e5-base"
 # headings). "section" won the comparison on the dev set (see docs/retrieval_tuning.md).
 # Docker can override it.
 CHUNKING = os.getenv("RETRIEVAL_CHUNKING", "section")
+
+# BM25 parameters. k1 = 2.0 (instead of the usual 1.5) gave a small, clear gain on the tuning set
+# (MRR +0.014); b = 0.75 is kept, since 0.5 to 0.9 made no difference. See docs/retrieval_tuning.md.
+BM25_K1 = 2.0
+BM25_B = 0.75
+
+# Hybrid retrieval: Reciprocal Rank Fusion of the dense and BM25 retrievers. Any dense weight
+# from 2 to 4 gave the same MRR on the tuning set (a plateau, 0.791 to 0.794), so the middle
+# is used; k = 60 is the usual RRF constant. See docs/retrieval_tuning.md.
+HYBRID_DENSE_WEIGHT = 3.0
+RRF_K = 60
