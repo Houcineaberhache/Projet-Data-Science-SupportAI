@@ -28,13 +28,13 @@ type Conversation = {
 const EXAMPLE_QUESTIONS = [
   {
     icon: "📦",
-    label: "Return Policy",
-    query: "Can I return my product?",
+    label: "Returns",
+    query: "What is your return policy?",
   },
   {
     icon: "🚚",
-    label: "Track Order",
-    query: "Where is my order ORD001?",
+    label: "Delivery",
+    query: "How long does delivery take?",
   },
   {
     icon: "🛡️",
@@ -293,7 +293,7 @@ export default function Home() {
                   How can we help you today?
                 </h2>
                 <p className="text-xs sm:text-sm text-[var(--text-muted)] mb-6">
-                  Ask about product returns, policies, orders, or warranties.
+                  Ask about returns, delivery, warranties, or store policies.
                 </p>
 
                 <div className="w-full space-y-2">

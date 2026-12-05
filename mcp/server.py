@@ -63,56 +63,5 @@ def search_documents(query: str) -> list[dict]:
     return results
 
 
-@mcp.tool()
-def get_order_status(order_id: str) -> dict:
-    """Returns the row from the orders table, or a clear 'not found' result."""
-    clean_id = order_id.upper().strip()
-    conn = get_conn()
-    cur = conn.cursor()
-    try:
-        cur.execute(
-            "SELECT order_id, customer_id, product_id, status, estimated_delivery FROM orders WHERE order_id = %s",
-            (clean_id,),
-        )
-        row = cur.fetchone()
-    finally:
-        cur.close()
-        conn.close()
-    if row is None:
-        return {"status": "not found", "message": f"Order {clean_id} not found."}
-    return {
-        "order_id": row[0],
-        "customer_id": row[1],
-        "product_id": row[2],
-        "status": row[3],
-        "estimated_delivery": row[4],
-    }
-
-
-@mcp.tool()
-def get_product(product_id: str) -> dict:
-    """Returns the row from the products table, or 'not found'."""
-    clean_id = product_id.upper().strip()
-    conn = get_conn()
-    cur = conn.cursor()
-    try:
-        cur.execute(
-            "SELECT product_id, name, category, price FROM products WHERE product_id = %s",
-            (clean_id,),
-        )
-        row = cur.fetchone()
-    finally:
-        cur.close()
-        conn.close()
-    if row is None:
-        return {"status": "not found", "message": f"Product {clean_id} not found."}
-    return {
-        "product_id": row[0],
-        "name": row[1],
-        "category": row[2],
-        "price": float(row[3]) if row[3] is not None else None,
-    }
-
-
 if __name__ == "__main__":
     mcp.run(transport="streamable-http", host="0.0.0.0", port=8001)

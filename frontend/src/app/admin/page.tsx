@@ -2,8 +2,15 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { authFetch, getToken, getUser } from "@/lib/auth";
+
+type AdminDocument = {
+  id: number;
+  title: string;
+  uploaded_at: string | null;
+  text_length: number;
+};
 
 export default function Admin() {
   const router = useRouter();
@@ -11,6 +18,32 @@ export default function Admin() {
   const [msg, setMsg] = useState("");
   const [uploading, setUploading] = useState(false);
   const [dragging, setDragging] = useState(false);
+  const [documents, setDocuments] = useState<AdminDocument[]>([]);
+  const [loadingDocs, setLoadingDocs] = useState(false);
+  const [docsError, setDocsError] = useState("");
+
+  const loadDocuments = useCallback(async () => {
+    setLoadingDocs(true);
+    setDocsError("");
+    try {
+      const res = await authFetch("/api/admin/documents");
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        setDocsError(
+          typeof err.detail === "string"
+            ? err.detail
+            : "Failed to load documents."
+        );
+        return;
+      }
+      const data = (await res.json()) as AdminDocument[];
+      setDocuments(data);
+    } catch {
+      setDocsError("Network error loading documents.");
+    } finally {
+      setLoadingDocs(false);
+    }
+  }, []);
 
   useEffect(() => {
     const token = getToken();
@@ -24,7 +57,8 @@ export default function Admin() {
       return;
     }
     setAuthorized(true);
-  }, [router]);
+    loadDocuments();
+  }, [router, loadDocuments]);
 
   async function upload(file: File) {
     setUploading(true);
@@ -39,6 +73,7 @@ export default function Admin() {
       if (res.ok) {
         const data = await res.json();
         setMsg(`Document "${data.title}" saved.`);
+        loadDocuments();
       } else {
         const err = await res.json().catch(() => ({}));
         setMsg(`❌ ${err.detail || "Upload failed"}`);
@@ -121,6 +156,45 @@ export default function Admin() {
               </p>
             )}
           </div>
+        </div>
+
+        {/* Documents Card */}
+        <div className="bg-[var(--bot-bubble-bg)] border border-[var(--border-soft)] rounded-3xl p-6 sm:p-8 shadow-[0_10px_32px_rgba(52,49,42,0.06)] space-y-4">
+          <h2 className="text-base font-semibold flex items-center gap-2 text-[var(--text-primary)]">
+            <span>📚</span> Documents
+          </h2>
+
+          {docsError ? (
+            <div className="px-4 py-3 rounded-2xl bg-red-50 border border-red-200 text-xs sm:text-sm text-red-700">
+              {docsError}
+            </div>
+          ) : loadingDocs && documents.length === 0 ? (
+            <p className="text-xs sm:text-sm text-[var(--text-muted)]">
+              Loading documents...
+            </p>
+          ) : documents.length === 0 ? (
+            <p className="text-xs sm:text-sm text-[var(--text-muted)]">
+              No documents uploaded yet.
+            </p>
+          ) : (
+            <div className="divide-y divide-[var(--border-soft)] border border-[var(--border-soft)] rounded-2xl bg-[var(--sidebar-active)] overflow-hidden">
+              {documents.map((doc) => (
+                <div
+                  key={doc.id}
+                  className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4"
+                >
+                  <span className="text-sm font-medium text-[var(--text-primary)] truncate">
+                    📄 {doc.title}
+                  </span>
+                  <span className="text-xs text-[var(--text-muted)] shrink-0">
+                    {doc.uploaded_at
+                      ? new Date(doc.uploaded_at).toLocaleString()
+                      : "Unknown date"}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </main>

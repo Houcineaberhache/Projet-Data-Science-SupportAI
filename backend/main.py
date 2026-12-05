@@ -18,7 +18,6 @@ from pydantic import BaseModel
 from services import (
     classify_intent,
     generate_rag_answer,
-    get_order_status,
     search_documents,
 )
 
@@ -315,30 +314,6 @@ def me(current_user: dict = Depends(get_current_user)):
 
 
 # ---------------------------------------------------------------------------
-# Order tracking endpoint
-# ---------------------------------------------------------------------------
-
-@app.get("/api/orders/{order_id}")
-def get_order(order_id: str):
-    with get_db() as cur:
-        cur.execute(
-            "SELECT order_id, customer_id, product_id, status, estimated_delivery"
-            " FROM orders WHERE order_id = %s",
-            (order_id.upper(),),
-        )
-        row = cur.fetchone()
-    if row is None:
-        raise HTTPException(status_code=404, detail=f"Order {order_id.upper()} not found.")
-    return {
-        "order_id": row[0],
-        "customer_id": row[1],
-        "product_id": row[2],
-        "status": row[3],
-        "estimated_delivery": row[4],
-    }
-
-
-# ---------------------------------------------------------------------------
 # Chat and conversation endpoints
 # ---------------------------------------------------------------------------
 
@@ -347,38 +322,8 @@ class ChatRequest(BaseModel):
     conversation_id: int | None = None
 
 
-_ORDER_ID_RE = re.compile(r"\b(ORD\d+)\b", re.IGNORECASE)
-
-
 def _generate_chat_reply(message: str) -> tuple[str, list]:
-    intent_res = classify_intent(message)
-    intent = intent_res.get("intent", "")
-
-    if intent == "order_tracking":
-        match = _ORDER_ID_RE.search(message)
-        if not match:
-            return (
-                "Could you please provide your order ID (e.g. ORD001) so I can check its status?",
-                [],
-            )
-        order_id = match.group(1).upper()
-        try:
-            order_data = get_order_status(order_id)
-        except Exception as exc:
-            return (
-                f"Unable to reach the order tracking service: {exc!s}",
-                [],
-            )
-
-        if order_data.get("status") == "not found":
-            answer = order_data.get("message", f"Order {order_id} not found.")
-        else:
-            status = order_data.get("status", "unknown")
-            est = order_data.get("estimated_delivery", "N/A")
-            answer = f"Order {order_id}: status is **{status}**, estimated delivery {est}."
-        return answer, []
-
-    # Any other intent -> search_documents via MCP, pass to RAG client
+    classify_intent(message)
     try:
         docs = search_documents(message)
     except Exception as exc:
@@ -477,8 +422,27 @@ def get_conversation_messages(conversation_id: int, current_user: dict = Depends
 
 
 # ---------------------------------------------------------------------------
-# Document upload endpoint
+# Document admin endpoints
 # ---------------------------------------------------------------------------
+
+@app.get("/api/admin/documents")
+def list_documents(current_user: dict = Depends(require_admin)):
+    with get_db() as cur:
+        cur.execute(
+            "SELECT id, title, uploaded_at, COALESCE(LENGTH(content), 0)"
+            " FROM documents ORDER BY uploaded_at DESC, id DESC"
+        )
+        rows = cur.fetchall()
+    return [
+        {
+            "id": row[0],
+            "title": row[1],
+            "uploaded_at": row[2].isoformat() if row[2] else None,
+            "text_length": row[3],
+        }
+        for row in rows
+    ]
+
 
 @app.post("/api/admin/upload")
 def upload(file: UploadFile = File(...), current_user: dict = Depends(require_admin)):

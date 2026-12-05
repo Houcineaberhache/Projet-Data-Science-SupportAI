@@ -59,11 +59,3 @@ def search_documents(query: str) -> list[dict]:
     if isinstance(result, dict):
         return [result]
     return []
-
-
-def get_order_status(order_id: str) -> dict:
-    """Get order status via MCP server over streamable-http."""
-    result = _run_async(_async_call_tool("get_order_status", {"order_id": order_id}))
-    if isinstance(result, dict):
-        return result
-    return {"status": "not found", "message": f"Order {order_id} not found."}

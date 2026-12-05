@@ -48,73 +48,20 @@ def test_health():
     assert data.get("status") == "ok"
 
 
-def test_get_order_found():
-    """2. GET /api/orders/ORD001 returns 200 with order_id, status, estimated_delivery."""
-    resp = requests.get(f"{BACKEND_URL}/api/orders/ORD001")
-    assert resp.status_code == 200
-    data = resp.json()
-    assert "order_id" in data
-    assert "status" in data
-    assert "estimated_delivery" in data
-    assert data["order_id"] == "ORD001"
-
-
-def test_get_order_not_found():
-    """3. GET /api/orders/ORD999 returns 404 with not found detail."""
-    resp = requests.get(f"{BACKEND_URL}/api/orders/ORD999")
-    assert resp.status_code == 404
-    data = resp.json()
-    assert "detail" in data
-    assert "not found" in data["detail"].lower()
-
-
 def test_chat_without_token_returns_401():
     """POST /api/chat without a token returns 401."""
     resp = requests.post(
         f"{BACKEND_URL}/api/chat",
-        json={"message": "Can I return my product?"},
+        json={"message": "What is the return policy?"},
     )
     assert resp.status_code == 401
 
 
-def test_chat_order_tracking_with_id(client_token: str):
-    """4. POST /api/chat with 'Where is my order ORD001?' returns the order status in the answer."""
-    order_resp = requests.get(f"{BACKEND_URL}/api/orders/ORD001")
-    assert order_resp.status_code == 200
-    order_status = order_resp.json()["status"]
-
-    chat_resp = requests.post(
-        f"{BACKEND_URL}/api/chat",
-        json={"message": "Where is my order ORD001?"},
-        headers=_auth_headers(client_token),
-    )
-    assert chat_resp.status_code == 200
-    data = chat_resp.json()
-    assert "answer" in data
-    assert order_status.lower() in data["answer"].lower()
-    assert "sources" in data
-    assert isinstance(data.get("conversation_id"), int)
-
-
-def test_chat_order_tracking_without_id(client_token: str):
-    """5. POST /api/chat with 'Where is my order?' asks for an order ID."""
-    resp = requests.post(
-        f"{BACKEND_URL}/api/chat",
-        json={"message": "Where is my order?"},
-        headers=_auth_headers(client_token),
-    )
-    assert resp.status_code == 200
-    data = resp.json()
-    assert "answer" in data
-    assert "order id" in data["answer"].lower()
-    assert isinstance(data.get("conversation_id"), int)
-
-
 def test_chat_policy_question(client_token: str):
-    """6. POST /api/chat with a policy question returns answer and sources (with doc_name, snippet, score)."""
+    """POST /api/chat with a policy question returns answer and sources (with doc_name, snippet, score)."""
     resp = requests.post(
         f"{BACKEND_URL}/api/chat",
-        json={"message": "Can I return my product?"},
+        json={"message": "What is the return policy?"},
         headers=_auth_headers(client_token),
     )
     assert resp.status_code == 200
@@ -191,8 +138,8 @@ def test_conversations_messages_order_and_user_isolation():
     user1_token, _ = _register_client("User One")
     user2_token, _ = _register_client("User Two")
 
-    msg1 = "Can I return my product?"
-    msg2 = "Where is my order ORD001?"
+    msg1 = "What is the return policy?"
+    msg2 = "What is the delivery policy?"
 
     r1 = requests.post(
         f"{BACKEND_URL}/api/chat",
@@ -244,3 +191,45 @@ def test_conversations_messages_order_and_user_isolation():
         headers=_auth_headers(user2_token),
     )
     assert other_chat_resp.status_code == 404
+
+
+def test_admin_documents_without_token_returns_401():
+    """GET /api/admin/documents without a token returns 401."""
+    resp = requests.get(f"{BACKEND_URL}/api/admin/documents")
+    assert resp.status_code == 401
+
+
+def test_admin_documents_client_forbidden(client_token: str):
+    """GET /api/admin/documents with a client token returns 403."""
+    resp = requests.get(
+        f"{BACKEND_URL}/api/admin/documents",
+        headers=_auth_headers(client_token),
+    )
+    assert resp.status_code == 403
+
+
+def test_admin_upload_then_list_shows_document(admin_token: str):
+    """Uploading a document makes it appear in GET /api/admin/documents newest first."""
+    filename = f"doc_{uuid.uuid4().hex[:8]}.txt"
+    body = "Return window is 14 days."
+    files = {"file": (filename, body.encode("utf-8"), "text/plain")}
+    upload_resp = requests.post(
+        f"{BACKEND_URL}/api/admin/upload",
+        files=files,
+        headers=_auth_headers(admin_token),
+    )
+    assert upload_resp.status_code == 200
+    doc_id = upload_resp.json()["document_id"]
+
+    list_resp = requests.get(
+        f"{BACKEND_URL}/api/admin/documents",
+        headers=_auth_headers(admin_token),
+    )
+    assert list_resp.status_code == 200
+    docs = list_resp.json()
+    assert isinstance(docs, list) and len(docs) >= 1
+    assert docs[0]["id"] == doc_id
+    assert docs[0]["title"] == filename
+    assert docs[0]["text_length"] == len(body)
+    assert "uploaded_at" in docs[0]
+    assert "content" not in docs[0]
