@@ -1,7 +1,8 @@
 # Retrieval evaluation (task 6)
 
-> Baseline of the two retrievers before any tuning. Re-run after task 7 (the test set is
-> used twice only: this baseline and the final check).
+> Baseline of the two retrievers before any tuning (page chunks, default BM25 settings). The results of
+> the pipeline as it ships, and the tuning that led to it, are in `retrieval_tuning.md`. The test set is
+> used for this baseline and for the final checks reported there.
 
 ## 1. Method
 

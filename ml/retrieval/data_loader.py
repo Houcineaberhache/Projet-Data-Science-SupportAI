@@ -35,6 +35,7 @@ class LoadReport:
     skipped_not_indexed: int = 0
     skipped_ocr: int = 0
     skipped_empty: int = 0
+    skipped_title_only: int = 0
     boilerplate_lines_removed: int = 0
     invalid: int = 0
     chunking: str = "page"
@@ -44,7 +45,7 @@ class LoadReport:
         return (
             f"records read: {self.records_read} | chunks: {self.chunks} | "
             f"not indexed: {self.skipped_not_indexed} | needs OCR: {self.skipped_ocr} | "
-            f"empty after cleaning: {self.skipped_empty} | "
+            f"empty after cleaning: {self.skipped_empty} | title only: {self.skipped_title_only} | "
             f"boilerplate lines removed: {self.boilerplate_lines_removed} | "
             f"invalid: {self.invalid} | chunking: {self.chunking}"
         )
@@ -58,6 +59,15 @@ def clean_text(text: str) -> tuple[str, int]:
         removed += n
     text = re.sub(r"\n{3,}", "\n\n", text).strip()
     return text, removed
+
+
+def is_title_only(text: str, title: str, min_words: int = 5) -> bool:
+    """A unit that holds nothing but the document title (or a heading and a few words).
+
+    Such a chunk matches any question that mentions the product or topic of the title, and
+    gives a RAG model nothing to answer with.
+    """
+    return len(text.replace(title, " ").split()) < min_words
 
 
 def load_manifest(path: Path = SOURCE_MANIFEST) -> dict[tuple[str, str], dict[str, Any]]:
@@ -107,6 +117,10 @@ def load_chunks(
             report.boilerplate_lines_removed += removed
             if not text:
                 report.skipped_empty += 1
+                continue
+
+            if is_title_only(text, record["title"]):
+                report.skipped_title_only += 1
                 continue
 
             try:

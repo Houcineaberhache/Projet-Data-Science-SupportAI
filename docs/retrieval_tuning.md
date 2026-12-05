@@ -1,7 +1,8 @@
 # Retrieval tuning (task 7)
 
-> Everything was decided on the dev and tuning sets. The test set was used twice in total:
-> the baseline in `retrieval_evaluation.md` and the final check below.
+> Every choice was made on the dev and tuning sets. The test set was used three times in total: the
+> baseline in `retrieval_evaluation.md`, a first final check, and a last check of the pipeline as it
+> ships (after the title-only cleaning, section 5). No parameter was tuned on it.
 
 ## 1. Question sets
 
@@ -76,58 +77,89 @@ appears in. Ranks are used, not scores, because BM25 scores (4 to 16) and cosine
 - Against dense alone, the best setting gives Hit@3 +0.027 [+0.007, +0.049] and Recall@5 +0.022
   [+0.006, +0.038] (clear), and MRR +0.013 [-0.002, +0.030] (not clear).
 
-## 5. Final check on the test set (106 questions)
+## 5. Experiment 4: drop title-only chunks (data cleaning)
+
+A query on the running service ("How can I return my headphones?") returned, at rank 2, a chunk
+holding only the title of the audio product guide. Such a chunk matches any question that mentions
+the topic of the title and gives a RAG model nothing to answer with. The loader now drops units with
+fewer than 5 words besides the title: 20 units (10 per language), so the corpus is **730 chunks**
+(365 per language).
+
+Tuning set, before and after (BM25 and dense barely change; hybrid gains because BM25 no longer
+pulls those chunks into the fusion):
+
+| System | MRR before | MRR after | Hit@3 after | Recall@5 after |
+| --- | --- | --- | --- | --- |
+| BM25 | 0.703 | 0.702 | 0.797 | 0.617 |
+| Dense | 0.780 | 0.781 | 0.884 | 0.692 |
+| Hybrid (dense x 3, k 60) | 0.793 | 0.803 [0.776, 0.830] | 0.920 | 0.712 |
+
+Hybrid minus dense after the cleaning: MRR +0.022 [+0.005, +0.039], Hit@3 +0.036 [+0.011, +0.062],
+Recall@5 +0.020 [+0.002, +0.037] (clear); Hit@1 +0.025 [-0.004, +0.054] and Recall@10 +0.005
+[-0.008, +0.018] (not clear). The filter was chosen for its effect on the returned chunks, not by
+its score. The start-up of the service also runs a warm-up search, so the first request is as fast
+as the others.
+
+## 6. Final check on the test set (106 questions)
+
+Pipeline as it ships: section chunks, title-only chunks dropped, BM25 `k1` 2.0, hybrid dense x 3, `k` 60.
 
 | System | MRR [95% CI] | Hit@1 | Hit@3 | Precision@5 | Recall@5 | Recall@10 | MRR en | MRR fr |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Task 6 baseline, BM25 (page chunks) | 0.706 [0.637, 0.772] | 0.575 | 0.821 | 0.325 | 0.564 | 0.761 | 0.722 | 0.693 |
 | Task 6 baseline, dense (page chunks) | 0.859 [0.807, 0.904] | 0.755 | 0.953 | 0.392 | 0.665 | 0.830 | 0.877 | 0.844 |
-| BM25, tuned | 0.710 [0.643, 0.776] | 0.566 | 0.830 | 0.338 | 0.594 | 0.764 | 0.753 | 0.672 |
-| Dense, section chunks | 0.867 [0.818, 0.914] | 0.764 | 0.962 | 0.421 | 0.735 | 0.876 | 0.887 | 0.850 |
-| Hybrid, tuned | 0.854 [0.801, 0.902] | 0.745 | 0.953 | 0.415 | 0.729 | 0.887 | 0.903 | 0.809 |
+| **BM25** | 0.709 [0.641, 0.773] | 0.566 | 0.830 | 0.338 | 0.595 | 0.764 | 0.744 | 0.678 |
+| **Dense** | 0.856 [0.806, 0.903] | 0.745 | 0.962 | 0.413 | 0.731 | 0.868 | 0.887 | 0.829 |
+| **Hybrid** | 0.849 [0.798, 0.897] | 0.736 | 0.953 | 0.417 | 0.731 | 0.878 | 0.903 | 0.800 |
 
-Paired differences, hybrid minus dense: MRR -0.014 [-0.049, +0.018], Hit@1 -0.019
-[-0.075, +0.038], Hit@3 -0.009 [-0.047, +0.019], Recall@5 -0.006 [-0.044, +0.033], Recall@10
-+0.012 [-0.014, +0.039]. **None is clear.** Dense minus BM25: MRR +0.157 [+0.090, +0.223] and
-every other metric clear.
+A first check made before the title-only cleaning gave the same picture (dense 0.867, hybrid 0.854).
 
-MRR per intent on the test set:
+Dense minus BM25: MRR +0.147 [+0.082, +0.211], Hit@1 +0.179 [+0.085, +0.274], Hit@3 +0.132
+[+0.047, +0.217], Recall@5 +0.136 [+0.066, +0.206], Recall@10 +0.104 [+0.053, +0.154]: all clear.
+Hybrid minus dense: MRR -0.007 [-0.039, +0.023], Hit@1 -0.009 [-0.066, +0.047], Hit@3 -0.009
+[-0.047, +0.019], Recall@5 +0.000 [-0.038, +0.040], Recall@10 +0.010 [-0.015, +0.038]: none clear.
+
+MRR per intent:
 
 | Intent | n | BM25 | Dense | Hybrid |
 | --- | --- | --- | --- | --- |
 | account_privacy | 8 | 0.750 | 1.000 | 0.938 |
 | delivery_issue | 8 | 0.625 | 0.792 | 0.812 |
-| human_support | 8 | 0.483 | 0.812 | 0.719 |
+| human_support | 8 | 0.483 | 0.729 | 0.719 |
 | order_change_cancel | 9 | 0.599 | 0.741 | 0.731 |
-| order_tracking | 7 | 0.711 | 0.586 | 0.536 |
+| order_tracking | 7 | 0.786 | 0.586 | 0.536 |
 | payment_info | 9 | 0.766 | 0.944 | 0.944 |
 | payment_issue | 8 | 0.747 | 0.875 | 0.938 |
 | product_info | 9 | 0.897 | 0.895 | 0.895 |
-| promotion_loyalty | 8 | 0.760 | 0.844 | 0.875 |
+| promotion_loyalty | 8 | 0.760 | 0.906 | 0.938 |
 | refund_status | 7 | 0.552 | 1.000 | 1.000 |
-| return_request | 8 | 0.628 | 0.812 | 0.812 |
-| technical_support | 8 | 0.938 | 1.000 | 1.000 |
-| warranty_claim | 9 | 0.736 | 0.944 | 0.870 |
+| return_request | 8 | 0.649 | 0.812 | 0.812 |
+| technical_support | 8 | 0.771 | 0.875 | 0.875 |
+| warranty_claim | 9 | 0.790 | 0.944 | 0.870 |
 
-Query time on one laptop CPU: BM25 2 ms, dense 224 ms, hybrid 264 ms (the backend allows 3 s).
+Query time on one laptop CPU varies between runs with the load of the machine: BM25 2 to 5 ms, dense
+about 190 to 440 ms, hybrid about 250 to 300 ms (the backend allows 3 s).
 
-## 6. Reading the results
+## 7. Reading the results
 
-- **Dense retrieval is clearly better than BM25** on independent questions, with and without tuning.
+- **Dense retrieval is clearly better than BM25** on independent questions.
 - **The tuning mostly improved coverage, not the first rank.** On the test set, dense Recall@5 goes
-  from 0.665 to 0.735 and Recall@10 from 0.830 to 0.876, while MRR moves from 0.859 to 0.867, which
-  is within the noise. Baseline and final runs use the same questions but separate runs, so these
-  differences are indications, not tested gains.
-- **The test set does not confirm the advantage of the hybrid over dense alone.** On the tuning
-  set (448 questions) it gave clearly better Hit@3 and Recall@5 (+0.02 to +0.03); on the test set
-  (106 questions) the differences are around zero, inside the interval.
-- **Decision: the default mode is hybrid** (dense weight 3, BM25 weight 1, `k` 60), and the mode
-  stays selectable (`bm25`, `dense`, `hybrid`) in the API. Reasons: no sign of harm, a modest gain on
-  the larger set, little cost (+40 ms), and a lexical safety net for exact references (product codes,
-  policy numbers), which few of our questions contain. Dense alone is an equally defensible default
-  and should be reconsidered with an answer-level evaluation of the RAG pipeline.
+  from 0.665 to 0.731 and Recall@10 from 0.830 to 0.868, while MRR stays at 0.86 (0.859 to 0.856).
+  Baseline and final runs use the same questions but separate runs: these are indications, not tested gains.
+- **Document-level metrics reward useless chunks.** BM25 on `technical_support` fell from 0.938 to
+  0.771 once the title-only chunks were dropped: a chunk holding only a product guide's title counted
+  as a hit for an intent where every product guide is acceptable. The final numbers are the honest ones for RAG.
+- **Hybrid against dense alone:** clear gains on the tuning set (MRR +0.022, Hit@3 +0.036), no
+  difference on the test set (MRR -0.007 [-0.039, +0.023]). The test interval contains the tuning-set
+  estimate, so the two sets are consistent with a small gain of about 0.02 that 106 questions cannot
+  resolve.
+- **Decision: the default mode is hybrid** (dense weight 3, BM25 weight 1, `k` 60), and the mode stays
+  selectable (`bm25`, `dense`, `hybrid`) in the API. Reasons: a modest gain on the larger set, no sign
+  of harm on the test set, little cost, and a lexical safety net for exact references (product codes,
+  policy numbers), which few of our questions contain. Dense alone is an equally defensible default and
+  should be reconsidered with an answer-level evaluation of the RAG pipeline.
 
-## 7. Limits
+## 8. Limits
 
 - Metrics are at document level. They do not tell whether the retrieved chunk contains the answer,
   which is what the section chunking should improve. This needs a chunk-level check or the RAG evaluation.
@@ -135,16 +167,18 @@ Query time on one laptop CPU: BM25 2 ms, dense 224 ms, hybrid 264 ms (the backen
   intent has only 7 to 9 questions.
 - The tuning set comes from the NLP training data and may be less varied than real customer
   questions. Darija and order-specific questions are not evaluated.
-- The BM25 and fusion settings are the best of 48 and 15 tries on the tuning set; the choices were
-  made on plateaus and simple changes to limit that effect.
+- The BM25 and fusion settings are the best of 48 and 15 tries on the tuning set (before the title-only
+  cleaning); the choices were made on plateaus and simple changes to limit that effect.
+- The test set was used three times; the choices above were not based on its results.
 
-## 8. Effect on the chunk schema
+## 9. Effect on the chunk schema
 
 PDF documents now have `unit_type` `section`, `unit_id` `s0` to `sN` (`s0` is the title and scope)
 and chunk ids such as `POL-09:en:pdf:s2:c1`. `section` holds the heading (`2. Wrong item`) and
-`page` the page where the section starts. Documents and FAQ pairs are unchanged.
+`page` the page where the section starts. Documents and FAQ pairs are unchanged, except that the 20
+units holding only a title are no longer indexed.
 
-## 9. Reproduce
+## 10. Reproduce
 
 ```
 python -m ml.retrieval.tune_chunking

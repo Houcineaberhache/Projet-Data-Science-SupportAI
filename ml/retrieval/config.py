@@ -34,3 +34,6 @@ BM25_B = 0.75
 # is used; k = 60 is the usual RRF constant. See docs/retrieval_tuning.md.
 HYBRID_DENSE_WEIGHT = 3.0
 RRF_K = 60
+
+# Retrieval mode used by the API when a request does not choose one: "hybrid", "dense" or "bm25".
+DEFAULT_MODE = os.getenv("RETRIEVAL_MODE", "hybrid")

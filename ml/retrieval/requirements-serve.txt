@@ -1,0 +1,10 @@
+# Runtime dependencies of the retrieval service (used by the Docker image).
+# PyTorch (CPU) is installed separately in the Dockerfile.
+rank-bm25
+nltk
+langdetect
+sentence-transformers
+chromadb
+numpy
+fastapi
+uvicorn

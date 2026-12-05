@@ -6,4 +6,6 @@ langdetect
 sentence-transformers
 chromadb
 numpy
+fastapi
+uvicorn
 pytest<9
