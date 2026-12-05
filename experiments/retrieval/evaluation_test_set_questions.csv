@@ -1,213 +1,319 @@
 retriever,qid,language,question,relevant,first_relevant_rank,top3
 bm25,T001_fr,fr,"Bonjour, j'aimerais savoir où se trouve mon colis",PRO-01 OPS-03 FAQ-01,3,FAQ-06 FAQ-08 PRO-01
-bm25,T002_fr,fr,Je n'ai pas reçu de mail de suivi après mon achat,PRO-01 OPS-03 FAQ-01,1,FAQ-01 PRO-01 POL-09
-bm25,T003_en,en,When does my laptop get delivered,PRO-01 OPS-03 FAQ-01,7,FAQ-03 FAQ-08 CAT-04
-bm25,T004_fr,fr,Où puis-je voir le suivi de mon colis ?,PRO-01 OPS-03 FAQ-01,1,FAQ-01 FAQ-02 FAQ-06
+bm25,T002_fr,fr,Je n'ai pas reçu de mail de suivi après mon achat,PRO-01 OPS-03 FAQ-01,1,FAQ-01 POL-09 PRO-01
+bm25,T003_en,en,When does my laptop get delivered,PRO-01 OPS-03 FAQ-01,6,FAQ-03 FAQ-08 CAT-04
+bm25,T004_fr,fr,Où puis-je voir le suivi de mon colis ?,PRO-01 OPS-03 FAQ-01,1,FAQ-01 FAQ-06 FAQ-02
 bm25,T005_en,en,How do I know where my package currently is,PRO-01 OPS-03 FAQ-01,1,PRO-01 FAQ-06 FAQ-08
-bm25,T006_fr,fr,Quand est-ce que mon casque sera expédié ?,PRO-01 OPS-03 FAQ-01,1,FAQ-01 CAT-03 FAQ-06
-bm25,T007_en,en,Please send me the tracking link for my order,PRO-01 OPS-03 FAQ-01,3,FAQ-07 PRO-02 PRO-01
-bm25,T008_en,en,"I placed the wrong order, please cancel it before it ships",POL-08 FAQ-01,2,FAQ-02 POL-08 FAQ-04
+bm25,T006_fr,fr,Quand est-ce que mon casque sera expédié ?,PRO-01 OPS-03 FAQ-01,1,FAQ-01 POL-02 FAQ-06
+bm25,T007_en,en,Please send me the tracking link for my order,PRO-01 OPS-03 FAQ-01,1,PRO-01 FAQ-07 FAQ-01
+bm25,T008_en,en,"I placed the wrong order, please cancel it before it ships",POL-08 FAQ-01,1,POL-08 FAQ-02 FAQ-01
 bm25,T009_fr,fr,Peut-on changer l'adresse de livraison avant l'expédition ?,POL-08 FAQ-01,2,FAQ-02 POL-08 PRO-01
-bm25,T010_fr,fr,Bghit nbddel numéro téléphone f commande dyali,POL-08 FAQ-01,2,FAQ-07 FAQ-01 CAT-05
+bm25,T010_fr,fr,Bghit nbddel numéro téléphone f commande dyali,POL-08 FAQ-01,2,FAQ-07 FAQ-01 POL-06
 bm25,T011_fr,fr,"Annulez ma commande s'il vous plaît, je l'ai passée en double",POL-08 FAQ-01,1,FAQ-01 POL-08 OPS-03
-bm25,T012_en,en,Can I switch the colour of the item I just ordered?,POL-08 FAQ-01,3,POL-09 FAQ-04 POL-08
-bm25,T013_fr,fr,"J'ai commandé deux fois par erreur, annulez la deuxième",POL-08 FAQ-01,1,FAQ-01 FAQ-03 FAQ-04
-bm25,T014_en,en,How do I stop my order from being shipped,POL-08 FAQ-01,6,PRO-01 OPS-03 FAQ-08
-bm25,T015_fr,fr,Je veux ajouter un câble à ma commande en cours,POL-08 FAQ-01,1,FAQ-01 PRO-01 FAQ-02
-bm25,T016_en,en,Is it too late to cancel? I ordered 10 minutes ago,POL-08 FAQ-01,5,FAQ-02 PRO-02 PRO-01
+bm25,T012_en,en,Can I switch the colour of the item I just ordered?,POL-08 FAQ-01,2,POL-09 POL-08 POL-07
+bm25,T013_fr,fr,"J'ai commandé deux fois par erreur, annulez la deuxième",POL-08 FAQ-01,1,FAQ-01 FAQ-03 POL-08
+bm25,T014_en,en,How do I stop my order from being shipped,POL-08 FAQ-01,7,PRO-01 OPS-03 FAQ-08
+bm25,T015_fr,fr,Je veux ajouter un câble à ma commande en cours,POL-08 FAQ-01,2,PRO-01 FAQ-01 FAQ-08
+bm25,T016_en,en,Is it too late to cancel? I ordered 10 minutes ago,POL-08 FAQ-01,4,FAQ-02 PRO-02 PRO-01
 bm25,T017_fr,fr,"Ma commande n'est toujours pas livrée, ça fait 8 jours",POL-09 POL-03 FAQ-02,3,PRO-01 FAQ-01 FAQ-02
-bm25,T018_en,en,"Delivery delayed, what's going on with my order?",POL-09 POL-03 FAQ-02,3,PRO-02 PRO-01 POL-03
+bm25,T018_en,en,"Delivery delayed, what's going on with my order?",POL-09 POL-03 FAQ-02,1,POL-03 PRO-02 PRO-01
 bm25,T019_fr,fr,Mon colis est bloqué à Casablanca depuis 3 jours,POL-09 POL-03 FAQ-02,3,FAQ-01 PRO-01 POL-09
-bm25,T020_en,en,The delivery guy left my parcel at the wrong building,POL-09 POL-03 FAQ-02,1,POL-09 FAQ-02 FAQ-04
-bm25,T021_fr,fr,Le livreur m'a appelé mais personne n'a livré,POL-09 POL-03 FAQ-02,3,CAT-05 POL-06 FAQ-02
-bm25,T022_en,en,My package came with a broken screen,POL-09 POL-03 FAQ-02,3,CAT-06 FAQ-05 FAQ-02
-bm25,T023_fr,fr,Le colis est arrivé complètement écrasé,POL-09 POL-03 FAQ-02,1,FAQ-02 PRO-01 FAQ-04
-bm25,T024_en,en,Tracking says delivered but there's nothing at my door,POL-09 POL-03 FAQ-02,2,PRO-01 POL-09 OPS-03
-bm25,T025_fr,fr,"J'ai changé d'avis, je peux renvoyer l'article ?",POL-01 PRO-02 FAQ-04,1,FAQ-04 PRO-02 POL-01
-bm25,T026_en,en,What's the procedure to send an item back,POL-01 PRO-02 FAQ-04,1,PRO-02 FAQ-06 FAQ-07
-bm25,T027_fr,fr,"Le produit reçu ne correspond pas à la description, je voudrais le rendre",POL-01 PRO-02 FAQ-04,8,FAQ-03 POL-09 FAQ-01
-bm25,T028_en,en,Is there a 14-day return window?,POL-01 PRO-02 FAQ-04,1,POL-01 FAQ-04 PRO-03
-bm25,T029_en,en,Can I swap my headphones for a different colour?,POL-01 PRO-02 FAQ-04,2,CAT-03 FAQ-04 FAQ-01
-bm25,T030_fr,fr,Quelles sont les conditions pour un retour ?,POL-01 PRO-02 FAQ-04,4,CAT-06 CAT-02 CAT-04
-bm25,T031_en,en,Do I need the original box to return something?,POL-01 PRO-02 FAQ-04,1,PRO-02 FAQ-04 CAT-06
-bm25,T032_fr,fr,Peut-on retourner un téléphone déjà déballé ?,POL-01 PRO-02 FAQ-04,5,FAQ-08 FAQ-06 PRO-04
-bm25,T033_en,en,"I returned my keyboard two weeks ago, still waiting for my money back",POL-02 FAQ-04,3,FAQ-06 OPS-03 FAQ-04
+bm25,T020_en,en,The delivery guy left my parcel at the wrong building,POL-09 POL-03 FAQ-02,1,POL-09 FAQ-02 PRO-01
+bm25,T021_fr,fr,Le livreur m'a appelé mais personne n'a livré,POL-09 POL-03 FAQ-02,2,POL-06 FAQ-02 CAT-05
+bm25,T022_en,en,My package came with a broken screen,POL-09 POL-03 FAQ-02,3,CAT-06 FAQ-05 POL-09
+bm25,T023_fr,fr,Le colis est arrivé complètement écrasé,POL-09 POL-03 FAQ-02,1,FAQ-02 POL-09 PRO-01
+bm25,T024_en,en,Tracking says delivered but there's nothing at my door,POL-09 POL-03 FAQ-02,2,PRO-01 POL-09 REG-01
+bm25,T025_fr,fr,"J'ai changé d'avis, je peux renvoyer l'article ?",POL-01 PRO-02 FAQ-04,1,FAQ-04 POL-08 PRO-02
+bm25,T026_en,en,What's the procedure to send an item back,POL-01 PRO-02 FAQ-04,1,PRO-02 FAQ-06 POL-09
+bm25,T027_fr,fr,"Le produit reçu ne correspond pas à la description, je voudrais le rendre",POL-01 PRO-02 FAQ-04,9,POL-09 FAQ-03 POL-02
+bm25,T028_en,en,Is there a 14-day return window?,POL-01 PRO-02 FAQ-04,1,POL-01 REG-01 POL-08
+bm25,T029_en,en,Can I swap my headphones for a different colour?,POL-01 PRO-02 FAQ-04,2,POL-07 POL-01 FAQ-04
+bm25,T030_fr,fr,Quelles sont les conditions pour un retour ?,POL-01 PRO-02 FAQ-04,4,POL-07 CAT-06 CAT-02
+bm25,T031_en,en,Do I need the original box to return something?,POL-01 PRO-02 FAQ-04,1,PRO-02 POL-01 FAQ-04
+bm25,T032_fr,fr,Peut-on retourner un téléphone déjà déballé ?,POL-01 PRO-02 FAQ-04,3,FAQ-08 FAQ-06 POL-01
+bm25,T033_en,en,"I returned my keyboard two weeks ago, still waiting for my money back",POL-02 FAQ-04,2,FAQ-06 FAQ-04 FAQ-01
 bm25,T034_fr,fr,Mon remboursement a-t-il été validé ?,POL-02 FAQ-04,2,FAQ-03 FAQ-04 POL-02
-bm25,T035_fr,fr,Combien de jours faut-il pour que l'argent revienne sur ma carte ?,POL-02 FAQ-04,4,FAQ-01 FAQ-03 FAQ-08
-bm25,T036_fr,fr,Vous m'avez promis un remboursement mais rien n'est arrivé,POL-02 FAQ-04,1,FAQ-04 FAQ-02 FAQ-07
-bm25,T037_en,en,How many days until the money is back in my bank account?,POL-02 FAQ-04,2,OPS-03 POL-02 FAQ-04
-bm25,T038_fr,fr,Je voudrais connaître l'état de mon remboursement,POL-02 FAQ-04,7,PRO-01 FAQ-01 OPS-04
-bm25,T039_en,en,Will the refund go to my original payment method?,POL-02 FAQ-04,1,FAQ-04 FAQ-03 POL-02
-bm25,T040_fr,fr,Vous acceptez PayPal ?,POL-05 FAQ-03,1,FAQ-03 PRO-02 FAQ-07
+bm25,T035_fr,fr,Combien de jours faut-il pour que l'argent revienne sur ma carte ?,POL-02 FAQ-04,5,FAQ-01 FAQ-03 POL-10
+bm25,T036_fr,fr,Vous m'avez promis un remboursement mais rien n'est arrivé,POL-02 FAQ-04,1,FAQ-04 FAQ-02 POL-09
+bm25,T037_en,en,How many days until the money is back in my bank account?,POL-02 FAQ-04,2,OPS-03 POL-02 FAQ-07
+bm25,T038_fr,fr,Je voudrais connaître l'état de mon remboursement,POL-02 FAQ-04,6,PRO-01 FAQ-01 OPS-04
+bm25,T039_en,en,Will the refund go to my original payment method?,POL-02 FAQ-04,1,FAQ-04 POL-02 FAQ-03
+bm25,T040_fr,fr,Vous acceptez PayPal ?,POL-05 FAQ-03,1,FAQ-03 POL-05 PRO-02
 bm25,T041_en,en,Can I use a CMI card to pay online,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-08
-bm25,T042_fr,fr,Peut-on payer en cash au livreur ?,POL-05 FAQ-03,1,FAQ-03 POL-08 POL-05
-bm25,T043_fr,fr,Wach kaynin facilités de paiement ?,POL-05 FAQ-03,1,FAQ-03 FAQ-04 POL-05
+bm25,T042_fr,fr,Peut-on payer en cash au livreur ?,POL-05 FAQ-03,1,FAQ-03 POL-05 POL-02
+bm25,T043_fr,fr,Wach kaynin facilités de paiement ?,POL-05 FAQ-03,2,POL-07 FAQ-03 POL-05
 bm25,T044_en,en,Is it possible to split the payment into 3 installments?,POL-05 FAQ-03,1,FAQ-03 POL-05 CAT-02
 bm25,T045_en,en,Do you take Apple Pay?,POL-05 FAQ-03,1,FAQ-03 FAQ-04 FAQ-05
-bm25,T046_fr,fr,Est-ce qu'on peut payer par virement ?,POL-05 FAQ-03,3,FAQ-01 FAQ-04 FAQ-03
-bm25,T047_en,en,Is my credit card information safe on your site?,POL-05 FAQ-03,8,FAQ-04 REG-04 FAQ-06
-bm25,T048_fr,fr,Où puis-je télécharger ma facture ?,POL-05 FAQ-03,1,FAQ-03 FAQ-01 FAQ-02
-bm25,T049_fr,fr,"Mon paiement par carte ne passe pas, que faire ?",POL-05 FAQ-03,4,FAQ-07 FAQ-01 OPS-04
-bm25,T050_en,en,I got a charge on my card but the order didn't go through,POL-05 FAQ-03,1,FAQ-03 PRO-02 PRO-01
+bm25,T046_fr,fr,Est-ce qu'on peut payer par virement ?,POL-05 FAQ-03,4,POL-02 FAQ-01 FAQ-04
+bm25,T047_en,en,Is my credit card information safe on your site?,POL-05 FAQ-03,7,FAQ-04 REG-04 POL-02
+bm25,T048_fr,fr,Où puis-je télécharger ma facture ?,POL-05 FAQ-03,1,FAQ-03 FAQ-01 POL-05
+bm25,T049_fr,fr,"Mon paiement par carte ne passe pas, que faire ?",POL-05 FAQ-03,2,FAQ-07 POL-05 FAQ-03
+bm25,T050_en,en,I got a charge on my card but the order didn't go through,POL-05 FAQ-03,1,FAQ-03 POL-05 PRO-02
 bm25,T051_fr,fr,Ma banque a débité deux fois le même montant,POL-05 FAQ-03,1,FAQ-03 FAQ-01 PRO-04
-bm25,T052_en,en,The checkout keeps saying transaction failed,POL-05 FAQ-03,5,FAQ-01 REG-01 FAQ-06
-bm25,T053_fr,fr,Le montant prélevé ne correspond pas au prix affiché,POL-05 FAQ-03,1,FAQ-03 FAQ-08 FAQ-06
-bm25,T054_en,en,I see two payments for one order on my statement,POL-05 FAQ-03,1,FAQ-03 FAQ-01 OPS-04
-bm25,T055_fr,fr,Erreur « paiement refusé » alors que ma carte est valide,POL-05 FAQ-03,1,FAQ-03 POL-08 POL-05
-bm25,T056_en,en,My bank blocked the payment to your site,POL-05 FAQ-03,1,FAQ-03 FAQ-04 FAQ-06
+bm25,T052_en,en,The checkout keeps saying transaction failed,POL-05 FAQ-03,7,FAQ-01 REG-01 REG-03
+bm25,T053_fr,fr,Le montant prélevé ne correspond pas au prix affiché,POL-05 FAQ-03,1,FAQ-03 FAQ-08 POL-05
+bm25,T054_en,en,I see two payments for one order on my statement,POL-05 FAQ-03,3,POL-04 FAQ-01 FAQ-03
+bm25,T055_fr,fr,Erreur « paiement refusé » alors que ma carte est valide,POL-05 FAQ-03,1,FAQ-03 POL-05 POL-02
+bm25,T056_en,en,My bank blocked the payment to your site,POL-05 FAQ-03,1,FAQ-03 FAQ-04 POL-02
 bm25,T057_fr,fr,Mon casque fait un bruit étrange,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-03 FAQ-01 FAQ-05
-bm25,T058_fr,fr,Mon PC portable ne démarre plus,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,2,FAQ-01 CAT-02 PRO-03
-bm25,T059_en,en,My phone keeps freezing since the update,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-01 FAQ-07 FAQ-01
-bm25,T060_fr,fr,Comment connecter mes écouteurs en Bluetooth ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-03 CAT-06 PRO-03
-bm25,T061_en,en,How do I factory reset my smartwatch,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-05 PRO-02 FAQ-07
-bm25,T062_fr,fr,Mon écran clignote,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-03 CAT-06 FAQ-05
+bm25,T058_fr,fr,Mon PC portable ne démarre plus,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,3,FAQ-01 PRO-03 CAT-02
+bm25,T059_en,en,My phone keeps freezing since the update,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,2,FAQ-07 CAT-01 REG-01
+bm25,T060_fr,fr,Comment connecter mes écouteurs en Bluetooth ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 CAT-03 PRO-03
+bm25,T061_en,en,How do I factory reset my smartwatch,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,3,FAQ-07 PRO-02 CAT-06
+bm25,T062_fr,fr,Mon écran clignote,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 CAT-03 FAQ-05
 bm25,T063_en,en,The keyboard doesn't type some keys,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 FAQ-06 CAT-02
 bm25,T064_en,en,Where can I download the manual for my tablet,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 FAQ-04 PRO-04
-bm25,T065_en,en,Do I need the receipt to claim warranty?,POL-04 PRO-03 REG-02 FAQ-05,4,POL-09 CAT-03 OPS-02
-bm25,T066_fr,fr,"L'écran de mon téléphone a des lignes vertes après 5 mois, c'est couvert ?",POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 CAT-06 POL-04
-bm25,T067_fr,fr,Je peux envoyer mon casque défectueux en SAV ?,POL-04 PRO-03 REG-02 FAQ-05,2,CAT-03 PRO-03 OPS-04
-bm25,T068_en,en,"The battery of my laptop drains in one hour, covered by warranty?",POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 POL-04 CAT-02
-bm25,T069_fr,fr,Kifach ndir réclamation l garantie dyal laptop ?,POL-04 PRO-03 REG-02 FAQ-05,7,OPS-05 PRO-04 POL-07
+bm25,T065_en,en,Do I need the receipt to claim warranty?,POL-04 PRO-03 REG-02 FAQ-05,2,POL-09 POL-04 REG-02
+bm25,T066_fr,fr,"L'écran de mon téléphone a des lignes vertes après 5 mois, c'est couvert ?",POL-04 PRO-03 REG-02 FAQ-05,2,CAT-06 POL-04 FAQ-05
+bm25,T067_fr,fr,Je peux envoyer mon casque défectueux en SAV ?,POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 OPS-04 POL-04
+bm25,T068_en,en,"The battery of my laptop drains in one hour, covered by warranty?",POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 REG-02 POL-04
+bm25,T069_fr,fr,Kifach ndir réclamation l garantie dyal laptop ?,POL-04 PRO-03 REG-02 FAQ-05,9,PRO-04 REG-04 POL-07
 bm25,T070_fr,fr,Combien de temps dure la garantie sur les smartphones ?,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 FAQ-07 POL-04
-bm25,T071_en,en,"My charger stopped charging after two weeks, can it be replaced under warranty?",POL-04 PRO-03 REG-02 FAQ-05,2,CAT-04 PRO-03 FAQ-05
-bm25,T072_fr,fr,"Mon PC portable a 8 mois, la batterie est morte, c'est sous garantie ?",POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 POL-04 CAT-04
-bm25,T073_en,en,Is accidental damage covered?,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 CAT-05 CAT-01
+bm25,T071_en,en,"My charger stopped charging after two weeks, can it be replaced under warranty?",POL-04 PRO-03 REG-02 FAQ-05,1,POL-04 CAT-04 PRO-03
+bm25,T072_fr,fr,"Mon PC portable a 8 mois, la batterie est morte, c'est sous garantie ?",POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 POL-04 REG-02
+bm25,T073_en,en,Is accidental damage covered?,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 CAT-05 POL-09
 bm25,T074_fr,fr,Ce laptop a combien de RAM ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-02
-bm25,T075_en,en,Does this phone support 5G,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-01 FAQ-07 FAQ-06
+bm25,T075_en,en,Does this phone support 5G,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-01 FAQ-07 CAT-05
 bm25,T076_fr,fr,Le casque a-t-il une réduction de bruit active ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-03 FAQ-08 FAQ-03
-bm25,T077_en,en,What colors does the smartwatch come in?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-05 FAQ-06 OPS-02
-bm25,T078_fr,fr,"Je cherche un PC portable léger pour étudiant, que me conseillez-vous ?",CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-02 CAT-01 FAQ-06
-bm25,T079_fr,fr,Vous avez des iPhone en stock ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-03 FAQ-06 PRO-03
-bm25,T080_en,en,Price of your cheapest laptop?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-02 FAQ-06 FAQ-08
+bm25,T077_en,en,What colors does the smartwatch come in?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,FAQ-06 OPS-02 CAT-05
+bm25,T078_fr,fr,"Je cherche un PC portable léger pour étudiant, que me conseillez-vous ?",CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,FAQ-06 CAT-01 OPS-01
+bm25,T079_fr,fr,Vous avez des iPhone en stock ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,FAQ-06 CAT-03 POL-01
+bm25,T080_en,en,Price of your cheapest laptop?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,FAQ-06 POL-05 POL-07
 bm25,T081_fr,fr,C'est combien le casque noir ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-03 POL-04
-bm25,T082_fr,fr,"Cet article est indisponible, il revient quand ?",CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,7,OPS-02 FAQ-04 PRO-02
-bm25,T083_fr,fr,Il y a un coupon pour ma première commande ?,POL-10 FAQ-08,5,OPS-01 FAQ-04 OPS-05
-bm25,T084_en,en,Any discount for buying two items,POL-10 FAQ-08,2,FAQ-06 FAQ-08 FAQ-04
-bm25,T085_fr,fr,Le code BLACK20 est refusé au paiement,POL-10 FAQ-08,1,FAQ-08 FAQ-03 POL-10
-bm25,T086_en,en,Are there Black Friday deals on laptops this year?,POL-10 FAQ-08,3,FAQ-07 CAT-02 POL-10
-bm25,T087_en,en,Does the newsletter give a welcome voucher?,POL-10 FAQ-08,2,FAQ-07 FAQ-08 OPS-02
+bm25,T082_fr,fr,"Cet article est indisponible, il revient quand ?",CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,13,POL-09 FAQ-04 POL-01
+bm25,T083_fr,fr,Il y a un coupon pour ma première commande ?,POL-10 FAQ-08,4,OPS-01 FAQ-04 OPS-05
+bm25,T084_en,en,Any discount for buying two items,POL-10 FAQ-08,3,FAQ-06 POL-04 FAQ-08
+bm25,T085_fr,fr,Le code BLACK20 est refusé au paiement,POL-10 FAQ-08,1,POL-10 FAQ-08 FAQ-03
+bm25,T086_en,en,Are there Black Friday deals on laptops this year?,POL-10 FAQ-08,1,POL-10 FAQ-07 POL-06
+bm25,T087_en,en,Does the newsletter give a welcome voucher?,POL-10 FAQ-08,2,FAQ-07 FAQ-08 REG-01
 bm25,T088_fr,fr,Comment utiliser mes points de fidélité ?,POL-10 FAQ-08,1,FAQ-08 POL-10 FAQ-01
-bm25,T089_en,en,Can I redeem my loyalty points on this order?,POL-10 FAQ-08,1,FAQ-08 FAQ-01 POL-10
-bm25,T090_en,en,I can't apply my coupon at checkout,POL-10 FAQ-08,1,FAQ-08 FAQ-02 FAQ-01
-bm25,T091_fr,fr,"J'ai oublié mon mot de passe, comment le réinitialiser ?",POL-06 REG-03 FAQ-07,1,FAQ-07 CAT-06 OPS-02
-bm25,T092_en,en,Please delete all my personal data,POL-06 REG-03 FAQ-07,1,FAQ-07 REG-03 POL-06
-bm25,T093_fr,fr,Comment me désinscrire de vos emails promotionnels ?,POL-06 REG-03 FAQ-07,,FAQ-06 POL-10
+bm25,T089_en,en,Can I redeem my loyalty points on this order?,POL-10 FAQ-08,1,FAQ-08 POL-10 FAQ-01
+bm25,T090_en,en,I can't apply my coupon at checkout,POL-10 FAQ-08,1,FAQ-08 POL-10 FAQ-02
+bm25,T091_fr,fr,"J'ai oublié mon mot de passe, comment le réinitialiser ?",POL-06 REG-03 FAQ-07,1,FAQ-07 POL-06 CAT-06
+bm25,T092_en,en,Please delete all my personal data,POL-06 REG-03 FAQ-07,1,FAQ-07 POL-06 REG-03
+bm25,T093_fr,fr,Comment me désinscrire de vos emails promotionnels ?,POL-06 REG-03 FAQ-07,,POL-10 FAQ-06
 bm25,T094_en,en,How do I update my phone number in my account?,POL-06 REG-03 FAQ-07,1,FAQ-07 POL-06 FAQ-01
-bm25,T095_fr,fr,Quelles informations personnelles conservez-vous sur moi ?,POL-06 REG-03 FAQ-07,1,FAQ-07 OPS-05 POL-06
-bm25,T096_en,en,"I can't log in, it says wrong password",POL-06 REG-03 FAQ-07,1,FAQ-07 REG-01 POL-06
-bm25,T097_en,en,Do you share my data with third parties?,POL-06 REG-03 FAQ-07,2,OPS-04 FAQ-07 PRO-03
-bm25,T098_fr,fr,Je veux fermer mon compte définitivement,POL-06 REG-03 FAQ-07,3,OPS-05 PRO-02 FAQ-07
-bm25,T099_fr,fr,Je souhaite joindre un vrai conseiller,PRO-04 OPS-01,5,OPS-02 PRO-03 FAQ-06
+bm25,T095_fr,fr,Quelles informations personnelles conservez-vous sur moi ?,POL-06 REG-03 FAQ-07,1,FAQ-07 REG-03 OPS-05
+bm25,T096_en,en,"I can't log in, it says wrong password",POL-06 REG-03 FAQ-07,1,POL-06 FAQ-07 REG-01
+bm25,T097_en,en,Do you share my data with third parties?,POL-06 REG-03 FAQ-07,2,OPS-04 FAQ-07 POL-04
+bm25,T098_fr,fr,Je veux fermer mon compte définitivement,POL-06 REG-03 FAQ-07,2,OPS-05 FAQ-07 PRO-02
+bm25,T099_fr,fr,Je souhaite joindre un vrai conseiller,PRO-04 OPS-01,5,OPS-02 FAQ-06 CAT-01
 bm25,T100_en,en,Can I get a call back from someone please,PRO-04 OPS-01,,FAQ-03 FAQ-08 FAQ-05
-bm25,T101_en,en,Please escalate my case to a supervisor,PRO-04 OPS-01,1,PRO-04 OPS-01 PRO-03
-bm25,T102_fr,fr,"Personne ne me répond depuis trois jours, je veux un responsable",PRO-04 OPS-01,3,POL-06 FAQ-01 OPS-01
+bm25,T101_en,en,Please escalate my case to a supervisor,PRO-04 OPS-01,1,PRO-04 POL-09 OPS-01
+bm25,T102_fr,fr,"Personne ne me répond depuis trois jours, je veux un responsable",PRO-04 OPS-01,6,POL-07 FAQ-01 POL-09
 bm25,T103_fr,fr,"Je veux un humain, pas un chatbot",PRO-04 OPS-01,1,PRO-04 OPS-02 OPS-01
-bm25,T104_en,en,"Transfer me to customer service, a real person",PRO-04 OPS-01,1,OPS-01 REG-03 OPS-04
-bm25,T105_fr,fr,Passez-moi votre service client s'il vous plaît,PRO-04 OPS-01,21,FAQ-05 OPS-04 FAQ-07
-bm25,T106_en,en,Give me a human please,PRO-04 OPS-01,1,PRO-04 FAQ-07 OPS-02
+bm25,T104_en,en,"Transfer me to customer service, a real person",PRO-04 OPS-01,2,REG-03 OPS-01 POL-06
+bm25,T105_fr,fr,Passez-moi votre service client s'il vous plaît,PRO-04 OPS-01,,FAQ-05 OPS-04 FAQ-07
+bm25,T106_en,en,Give me a human please,PRO-04 OPS-01,1,PRO-04 OPS-02 FAQ-07
 dense,T001_fr,fr,"Bonjour, j'aimerais savoir où se trouve mon colis",PRO-01 OPS-03 FAQ-01,2,FAQ-02 FAQ-01 OPS-03
 dense,T002_fr,fr,Je n'ai pas reçu de mail de suivi après mon achat,PRO-01 OPS-03 FAQ-01,1,FAQ-01 FAQ-02 PRO-01
 dense,T003_en,en,When does my laptop get delivered,PRO-01 OPS-03 FAQ-01,2,CAT-02 FAQ-01 FAQ-02
 dense,T004_fr,fr,Où puis-je voir le suivi de mon colis ?,PRO-01 OPS-03 FAQ-01,2,FAQ-02 FAQ-01 PRO-01
 dense,T005_en,en,How do I know where my package currently is,PRO-01 OPS-03 FAQ-01,2,OPS-02 FAQ-01 PRO-01
-dense,T006_fr,fr,Quand est-ce que mon casque sera expédié ?,PRO-01 OPS-03 FAQ-01,7,CAT-03 FAQ-02 FAQ-04
+dense,T006_fr,fr,Quand est-ce que mon casque sera expédié ?,PRO-01 OPS-03 FAQ-01,10,CAT-03 FAQ-02 POL-03
 dense,T007_en,en,Please send me the tracking link for my order,PRO-01 OPS-03 FAQ-01,1,FAQ-01 PRO-01 OPS-02
 dense,T008_en,en,"I placed the wrong order, please cancel it before it ships",POL-08 FAQ-01,1,FAQ-01 POL-08 OPS-03
-dense,T009_fr,fr,Peut-on changer l'adresse de livraison avant l'expédition ?,POL-08 FAQ-01,2,FAQ-02 FAQ-01 PRO-01
-dense,T010_fr,fr,Bghit nbddel numéro téléphone f commande dyali,POL-08 FAQ-01,9,PRO-04 REG-03 POL-03
+dense,T009_fr,fr,Peut-on changer l'adresse de livraison avant l'expédition ?,POL-08 FAQ-01,2,FAQ-02 POL-08 FAQ-01
+dense,T010_fr,fr,Bghit nbddel numéro téléphone f commande dyali,POL-08 FAQ-01,6,PRO-04 OPS-04 REG-04
 dense,T011_fr,fr,"Annulez ma commande s'il vous plaît, je l'ai passée en double",POL-08 FAQ-01,2,FAQ-03 FAQ-01 OPS-03
-dense,T012_en,en,Can I switch the colour of the item I just ordered?,POL-08 FAQ-01,1,FAQ-01 FAQ-02 PRO-01
+dense,T012_en,en,Can I switch the colour of the item I just ordered?,POL-08 FAQ-01,1,FAQ-01 FAQ-02 POL-08
 dense,T013_fr,fr,"J'ai commandé deux fois par erreur, annulez la deuxième",POL-08 FAQ-01,1,FAQ-01 OPS-03 POL-08
-dense,T014_en,en,How do I stop my order from being shipped,POL-08 FAQ-01,2,PRO-01 FAQ-01 PRO-04
+dense,T014_en,en,How do I stop my order from being shipped,POL-08 FAQ-01,2,PRO-01 FAQ-01 POL-08
 dense,T015_fr,fr,Je veux ajouter un câble à ma commande en cours,POL-08 FAQ-01,1,FAQ-01 OPS-03 PRO-01
-dense,T016_en,en,Is it too late to cancel? I ordered 10 minutes ago,POL-08 FAQ-01,1,FAQ-01 FAQ-02 POL-08
-dense,T017_fr,fr,"Ma commande n'est toujours pas livrée, ça fait 8 jours",POL-09 POL-03 FAQ-02,6,FAQ-01 FAQ-05 FAQ-04
+dense,T016_en,en,Is it too late to cancel? I ordered 10 minutes ago,POL-08 FAQ-01,1,FAQ-01 POL-08 FAQ-02
+dense,T017_fr,fr,"Ma commande n'est toujours pas livrée, ça fait 8 jours",POL-09 POL-03 FAQ-02,2,FAQ-01 POL-09 FAQ-05
 dense,T018_en,en,"Delivery delayed, what's going on with my order?",POL-09 POL-03 FAQ-02,2,FAQ-01 FAQ-02 PRO-01
-dense,T019_fr,fr,Mon colis est bloqué à Casablanca depuis 3 jours,POL-09 POL-03 FAQ-02,1,FAQ-02 PRO-01 FAQ-01
-dense,T020_en,en,The delivery guy left my parcel at the wrong building,POL-09 POL-03 FAQ-02,1,POL-03 FAQ-02 POL-09
-dense,T021_fr,fr,Le livreur m'a appelé mais personne n'a livré,POL-09 POL-03 FAQ-02,4,FAQ-01 PRO-01 FAQ-07
-dense,T022_en,en,My package came with a broken screen,POL-09 POL-03 FAQ-02,1,FAQ-02 FAQ-05 POL-09
-dense,T023_fr,fr,Le colis est arrivé complètement écrasé,POL-09 POL-03 FAQ-02,1,FAQ-02 POL-09 PRO-02
-dense,T024_en,en,Tracking says delivered but there's nothing at my door,POL-09 POL-03 FAQ-02,3,FAQ-01 PRO-01 FAQ-02
+dense,T019_fr,fr,Mon colis est bloqué à Casablanca depuis 3 jours,POL-09 POL-03 FAQ-02,1,FAQ-02 POL-03 PRO-01
+dense,T020_en,en,The delivery guy left my parcel at the wrong building,POL-09 POL-03 FAQ-02,1,POL-09 FAQ-02 POL-03
+dense,T021_fr,fr,Le livreur m'a appelé mais personne n'a livré,POL-09 POL-03 FAQ-02,1,POL-09 FAQ-01 PRO-01
+dense,T022_en,en,My package came with a broken screen,POL-09 POL-03 FAQ-02,1,POL-09 FAQ-02 POL-03
+dense,T023_fr,fr,Le colis est arrivé complètement écrasé,POL-09 POL-03 FAQ-02,1,POL-09 POL-03 FAQ-02
+dense,T024_en,en,Tracking says delivered but there's nothing at my door,POL-09 POL-03 FAQ-02,3,FAQ-01 PRO-01 POL-09
 dense,T025_fr,fr,"J'ai changé d'avis, je peux renvoyer l'article ?",POL-01 PRO-02 FAQ-04,1,FAQ-04 FAQ-01 FAQ-02
-dense,T026_en,en,What's the procedure to send an item back,POL-01 PRO-02 FAQ-04,1,PRO-02 FAQ-04 POL-01
-dense,T027_fr,fr,"Le produit reçu ne correspond pas à la description, je voudrais le rendre",POL-01 PRO-02 FAQ-04,2,OPS-02 PRO-02 PRO-01
-dense,T028_en,en,Is there a 14-day return window?,POL-01 PRO-02 FAQ-04,1,FAQ-04 POL-01 OPS-02
-dense,T029_en,en,Can I swap my headphones for a different colour?,POL-01 PRO-02 FAQ-04,2,CAT-03 FAQ-04 CAT-05
-dense,T030_fr,fr,Quelles sont les conditions pour un retour ?,POL-01 PRO-02 FAQ-04,1,FAQ-04 PRO-02 FAQ-02
-dense,T031_en,en,Do I need the original box to return something?,POL-01 PRO-02 FAQ-04,1,FAQ-04 PRO-02 OPS-02
-dense,T032_fr,fr,Peut-on retourner un téléphone déjà déballé ?,POL-01 PRO-02 FAQ-04,2,CAT-01 PRO-02 FAQ-04
-dense,T033_en,en,"I returned my keyboard two weeks ago, still waiting for my money back",POL-02 FAQ-04,1,FAQ-04 POL-02 PRO-02
+dense,T026_en,en,What's the procedure to send an item back,POL-01 PRO-02 FAQ-04,1,PRO-02 POL-01 FAQ-04
+dense,T027_fr,fr,"Le produit reçu ne correspond pas à la description, je voudrais le rendre",POL-01 PRO-02 FAQ-04,2,OPS-02 PRO-02 POL-01
+dense,T028_en,en,Is there a 14-day return window?,POL-01 PRO-02 FAQ-04,1,POL-01 POL-07 FAQ-04
+dense,T029_en,en,Can I swap my headphones for a different colour?,POL-01 PRO-02 FAQ-04,2,CAT-03 FAQ-04 FAQ-08
+dense,T030_fr,fr,Quelles sont les conditions pour un retour ?,POL-01 PRO-02 FAQ-04,1,FAQ-04 POL-01 PRO-02
+dense,T031_en,en,Do I need the original box to return something?,POL-01 PRO-02 FAQ-04,1,FAQ-04 POL-01 PRO-02
+dense,T032_fr,fr,Peut-on retourner un téléphone déjà déballé ?,POL-01 PRO-02 FAQ-04,2,CAT-01 POL-01 PRO-02
+dense,T033_en,en,"I returned my keyboard two weeks ago, still waiting for my money back",POL-02 FAQ-04,1,FAQ-04 PRO-02 PRO-03
 dense,T034_fr,fr,Mon remboursement a-t-il été validé ?,POL-02 FAQ-04,1,FAQ-04 FAQ-03 FAQ-08
-dense,T035_fr,fr,Combien de jours faut-il pour que l'argent revienne sur ma carte ?,POL-02 FAQ-04,1,FAQ-04 PRO-02 FAQ-08
-dense,T036_fr,fr,Vous m'avez promis un remboursement mais rien n'est arrivé,POL-02 FAQ-04,1,FAQ-04 POL-02 PRO-03
-dense,T037_en,en,How many days until the money is back in my bank account?,POL-02 FAQ-04,1,FAQ-04 FAQ-03 PRO-02
-dense,T038_fr,fr,Je voudrais connaître l'état de mon remboursement,POL-02 FAQ-04,1,FAQ-04 FAQ-07 POL-02
-dense,T039_en,en,Will the refund go to my original payment method?,POL-02 FAQ-04,1,FAQ-04 FAQ-08 FAQ-02
-dense,T040_fr,fr,Vous acceptez PayPal ?,POL-05 FAQ-03,1,FAQ-03 OPS-03 FAQ-01
-dense,T041_en,en,Can I use a CMI card to pay online,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-04
-dense,T042_fr,fr,Peut-on payer en cash au livreur ?,POL-05 FAQ-03,1,FAQ-03 FAQ-04 FAQ-02
-dense,T043_fr,fr,Wach kaynin facilités de paiement ?,POL-05 FAQ-03,1,FAQ-03 FAQ-04 OPS-03
-dense,T044_en,en,Is it possible to split the payment into 3 installments?,POL-05 FAQ-03,1,FAQ-03 FAQ-08 OPS-01
-dense,T045_en,en,Do you take Apple Pay?,POL-05 FAQ-03,1,FAQ-03 CAT-03 OPS-01
-dense,T046_fr,fr,Est-ce qu'on peut payer par virement ?,POL-05 FAQ-03,2,FAQ-04 FAQ-03 FAQ-08
-dense,T047_en,en,Is my credit card information safe on your site?,POL-05 FAQ-03,1,FAQ-03 FAQ-07 POL-06
-dense,T048_fr,fr,Où puis-je télécharger ma facture ?,POL-05 FAQ-03,1,FAQ-03 FAQ-05 FAQ-07
+dense,T035_fr,fr,Combien de jours faut-il pour que l'argent revienne sur ma carte ?,POL-02 FAQ-04,1,FAQ-04 POL-05 PRO-02
+dense,T036_fr,fr,Vous m'avez promis un remboursement mais rien n'est arrivé,POL-02 FAQ-04,1,POL-02 FAQ-04 PRO-03
+dense,T037_en,en,How many days until the money is back in my bank account?,POL-02 FAQ-04,1,FAQ-04 POL-05 FAQ-03
+dense,T038_fr,fr,Je voudrais connaître l'état de mon remboursement,POL-02 FAQ-04,1,POL-02 FAQ-04 FAQ-07
+dense,T039_en,en,Will the refund go to my original payment method?,POL-02 FAQ-04,1,FAQ-04 POL-02 FAQ-08
+dense,T040_fr,fr,Vous acceptez PayPal ?,POL-05 FAQ-03,1,FAQ-03 POL-07 POL-05
+dense,T041_en,en,Can I use a CMI card to pay online,POL-05 FAQ-03,1,FAQ-03 POL-05 POL-02
+dense,T042_fr,fr,Peut-on payer en cash au livreur ?,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-04
+dense,T043_fr,fr,Wach kaynin facilités de paiement ?,POL-05 FAQ-03,1,FAQ-03 POL-05 POL-07
+dense,T044_en,en,Is it possible to split the payment into 3 installments?,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-08
+dense,T045_en,en,Do you take Apple Pay?,POL-05 FAQ-03,1,FAQ-03 POL-05 CAT-03
+dense,T046_fr,fr,Est-ce qu'on peut payer par virement ?,POL-05 FAQ-03,2,FAQ-04 FAQ-03 POL-02
+dense,T047_en,en,Is my credit card information safe on your site?,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-07
+dense,T048_fr,fr,Où puis-je télécharger ma facture ?,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-05
 dense,T049_fr,fr,"Mon paiement par carte ne passe pas, que faire ?",POL-05 FAQ-03,1,FAQ-03 FAQ-04 FAQ-07
 dense,T050_en,en,I got a charge on my card but the order didn't go through,POL-05 FAQ-03,1,FAQ-03 PRO-01 FAQ-01
-dense,T051_fr,fr,Ma banque a débité deux fois le même montant,POL-05 FAQ-03,1,FAQ-03 FAQ-04 FAQ-01
-dense,T052_en,en,The checkout keeps saying transaction failed,POL-05 FAQ-03,2,OPS-03 FAQ-03 FAQ-04
-dense,T053_fr,fr,Le montant prélevé ne correspond pas au prix affiché,POL-05 FAQ-03,1,FAQ-03 FAQ-06 OPS-02
-dense,T054_en,en,I see two payments for one order on my statement,POL-05 FAQ-03,2,FAQ-01 FAQ-03 OPS-03
-dense,T055_fr,fr,Erreur « paiement refusé » alors que ma carte est valide,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-04
-dense,T056_en,en,My bank blocked the payment to your site,POL-05 FAQ-03,1,FAQ-03 FAQ-04 FAQ-07
+dense,T051_fr,fr,Ma banque a débité deux fois le même montant,POL-05 FAQ-03,1,FAQ-03 FAQ-04 POL-05
+dense,T052_en,en,The checkout keeps saying transaction failed,POL-05 FAQ-03,2,OPS-03 FAQ-03 POL-09
+dense,T053_fr,fr,Le montant prélevé ne correspond pas au prix affiché,POL-05 FAQ-03,1,FAQ-03 FAQ-06 POL-07
+dense,T054_en,en,I see two payments for one order on my statement,POL-05 FAQ-03,2,FAQ-01 FAQ-03 POL-05
+dense,T055_fr,fr,Erreur « paiement refusé » alors que ma carte est valide,POL-05 FAQ-03,1,FAQ-03 POL-10 FAQ-04
+dense,T056_en,en,My bank blocked the payment to your site,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-04
 dense,T057_fr,fr,Mon casque fait un bruit étrange,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-03 PRO-03 OPS-02
-dense,T058_fr,fr,Mon PC portable ne démarre plus,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-02 PRO-03 CAT-04
-dense,T059_en,en,My phone keeps freezing since the update,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-01 PRO-03 FAQ-01
+dense,T058_fr,fr,Mon PC portable ne démarre plus,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,2,PRO-03 CAT-02 CAT-04
+dense,T059_en,en,My phone keeps freezing since the update,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-01 POL-04 PRO-03
 dense,T060_fr,fr,Comment connecter mes écouteurs en Bluetooth ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-03 CAT-06 FAQ-06
-dense,T061_en,en,How do I factory reset my smartwatch,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-05 PRO-02 PRO-03
-dense,T062_fr,fr,Mon écran clignote,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-05 CAT-06 CAT-02
+dense,T061_en,en,How do I factory reset my smartwatch,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,2,PRO-02 CAT-05 PRO-03
+dense,T062_fr,fr,Mon écran clignote,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 FAQ-01 FAQ-07
 dense,T063_en,en,The keyboard doesn't type some keys,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-02 CAT-06 OPS-02
-dense,T064_en,en,Where can I download the manual for my tablet,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 CAT-02 CAT-04
-dense,T065_en,en,Do I need the receipt to claim warranty?,POL-04 PRO-03 REG-02 FAQ-05,1,REG-02 FAQ-05 PRO-02
+dense,T064_en,en,Where can I download the manual for my tablet,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 CAT-04 FAQ-06
+dense,T065_en,en,Do I need the receipt to claim warranty?,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 REG-02 PRO-02
 dense,T066_fr,fr,"L'écran de mon téléphone a des lignes vertes après 5 mois, c'est couvert ?",POL-04 PRO-03 REG-02 FAQ-05,2,CAT-06 POL-04 FAQ-05
 dense,T067_fr,fr,Je peux envoyer mon casque défectueux en SAV ?,POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 FAQ-05 OPS-04
-dense,T068_en,en,"The battery of my laptop drains in one hour, covered by warranty?",POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 CAT-04 PRO-03
-dense,T069_fr,fr,Kifach ndir réclamation l garantie dyal laptop ?,POL-04 PRO-03 REG-02 FAQ-05,1,POL-04 PRO-03 POL-02
+dense,T068_en,en,"The battery of my laptop drains in one hour, covered by warranty?",POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 POL-04 CAT-04
+dense,T069_fr,fr,Kifach ndir réclamation l garantie dyal laptop ?,POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 CAT-06 CAT-02
 dense,T070_fr,fr,Combien de temps dure la garantie sur les smartphones ?,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 CAT-01 POL-04
 dense,T071_en,en,"My charger stopped charging after two weeks, can it be replaced under warranty?",POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 PRO-03 POL-04
 dense,T072_fr,fr,"Mon PC portable a 8 mois, la batterie est morte, c'est sous garantie ?",POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 CAT-04 POL-04
-dense,T073_en,en,Is accidental damage covered?,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 CAT-05 CAT-01
+dense,T073_en,en,Is accidental damage covered?,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 POL-04 POL-09
 dense,T074_fr,fr,Ce laptop a combien de RAM ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-02 CAT-06 CAT-01
 dense,T075_en,en,Does this phone support 5G,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-01 FAQ-06 CAT-06
 dense,T076_fr,fr,Le casque a-t-il une réduction de bruit active ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-03 PRO-02 PRO-03
 dense,T077_en,en,What colors does the smartwatch come in?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-05 CAT-03 CAT-01
-dense,T078_fr,fr,"Je cherche un PC portable léger pour étudiant, que me conseillez-vous ?",CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-02 CAT-04 CAT-05
+dense,T078_fr,fr,"Je cherche un PC portable léger pour étudiant, que me conseillez-vous ?",CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-02 CAT-04 CAT-06
 dense,T079_fr,fr,Vous avez des iPhone en stock ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,FAQ-06 FAQ-05 CAT-01
-dense,T080_en,en,Price of your cheapest laptop?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-02 CAT-04 CAT-06
-dense,T081_fr,fr,C'est combien le casque noir ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-03 CAT-04 POL-10
-dense,T082_fr,fr,"Cet article est indisponible, il revient quand ?",CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,10,OPS-02 FAQ-04 FAQ-07
-dense,T083_fr,fr,Il y a un coupon pour ma première commande ?,POL-10 FAQ-08,1,FAQ-08 FAQ-01 FAQ-03
-dense,T084_en,en,Any discount for buying two items,POL-10 FAQ-08,1,POL-10 FAQ-08 FAQ-03
-dense,T085_fr,fr,Le code BLACK20 est refusé au paiement,POL-10 FAQ-08,1,POL-10 POL-02 FAQ-03
-dense,T086_en,en,Are there Black Friday deals on laptops this year?,POL-10 FAQ-08,2,CAT-02 POL-10 CAT-04
-dense,T087_en,en,Does the newsletter give a welcome voucher?,POL-10 FAQ-08,2,FAQ-03 FAQ-08 FAQ-07
+dense,T080_en,en,Price of your cheapest laptop?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-02 POL-10 CAT-04
+dense,T081_fr,fr,C'est combien le casque noir ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-03 CAT-04 REG-04
+dense,T082_fr,fr,"Cet article est indisponible, il revient quand ?",CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,17,POL-02 OPS-02 POL-09
+dense,T083_fr,fr,Il y a un coupon pour ma première commande ?,POL-10 FAQ-08,1,POL-10 FAQ-08 FAQ-01
+dense,T084_en,en,Any discount for buying two items,POL-10 FAQ-08,1,FAQ-08 POL-10 FAQ-03
+dense,T085_fr,fr,Le code BLACK20 est refusé au paiement,POL-10 FAQ-08,4,FAQ-03 PRO-02 OPS-03
+dense,T086_en,en,Are there Black Friday deals on laptops this year?,POL-10 FAQ-08,1,POL-10 CAT-02 FAQ-08
+dense,T087_en,en,Does the newsletter give a welcome voucher?,POL-10 FAQ-08,1,POL-10 FAQ-03 FAQ-08
 dense,T088_fr,fr,Comment utiliser mes points de fidélité ?,POL-10 FAQ-08,1,FAQ-08 POL-10 FAQ-07
-dense,T089_en,en,Can I redeem my loyalty points on this order?,POL-10 FAQ-08,1,FAQ-08 POL-10 POL-01
+dense,T089_en,en,Can I redeem my loyalty points on this order?,POL-10 FAQ-08,1,FAQ-08 POL-10 FAQ-01
 dense,T090_en,en,I can't apply my coupon at checkout,POL-10 FAQ-08,1,FAQ-08 FAQ-03 OPS-04
 dense,T091_fr,fr,"J'ai oublié mon mot de passe, comment le réinitialiser ?",POL-06 REG-03 FAQ-07,1,FAQ-07 PRO-02 FAQ-04
 dense,T092_en,en,Please delete all my personal data,POL-06 REG-03 FAQ-07,1,FAQ-07 REG-03 POL-06
 dense,T093_fr,fr,Comment me désinscrire de vos emails promotionnels ?,POL-06 REG-03 FAQ-07,1,FAQ-07 FAQ-08 POL-10
-dense,T094_en,en,How do I update my phone number in my account?,POL-06 REG-03 FAQ-07,1,FAQ-07 PRO-04 FAQ-01
-dense,T095_fr,fr,Quelles informations personnelles conservez-vous sur moi ?,POL-06 REG-03 FAQ-07,1,FAQ-07 POL-06 REG-03
-dense,T096_en,en,"I can't log in, it says wrong password",POL-06 REG-03 FAQ-07,1,FAQ-07 FAQ-06 OPS-02
-dense,T097_en,en,Do you share my data with third parties?,POL-06 REG-03 FAQ-07,1,FAQ-07 POL-06 OPS-02
+dense,T094_en,en,How do I update my phone number in my account?,POL-06 REG-03 FAQ-07,1,FAQ-07 FAQ-01 REG-03
+dense,T095_fr,fr,Quelles informations personnelles conservez-vous sur moi ?,POL-06 REG-03 FAQ-07,1,FAQ-07 POL-06 POL-07
+dense,T096_en,en,"I can't log in, it says wrong password",POL-06 REG-03 FAQ-07,1,FAQ-07 FAQ-06 REG-03
+dense,T097_en,en,Do you share my data with third parties?,POL-06 REG-03 FAQ-07,1,FAQ-07 POL-06 REG-03
 dense,T098_fr,fr,Je veux fermer mon compte définitivement,POL-06 REG-03 FAQ-07,1,FAQ-07 FAQ-03 FAQ-08
 dense,T099_fr,fr,Je souhaite joindre un vrai conseiller,PRO-04 OPS-01,2,OPS-02 PRO-04 OPS-01
 dense,T100_en,en,Can I get a call back from someone please,PRO-04 OPS-01,1,PRO-04 FAQ-07 OPS-04
-dense,T101_en,en,Please escalate my case to a supervisor,PRO-04 OPS-01,1,PRO-04 OPS-01 OPS-05
+dense,T101_en,en,Please escalate my case to a supervisor,PRO-04 OPS-01,1,PRO-04 POL-09 OPS-01
 dense,T102_fr,fr,"Personne ne me répond depuis trois jours, je veux un responsable",PRO-04 OPS-01,1,OPS-01 FAQ-01 PRO-04
 dense,T103_fr,fr,"Je veux un humain, pas un chatbot",PRO-04 OPS-01,1,OPS-01 PRO-04 OPS-02
 dense,T104_en,en,"Transfer me to customer service, a real person",PRO-04 OPS-01,2,FAQ-07 OPS-01 PRO-04
-dense,T105_fr,fr,Passez-moi votre service client s'il vous plaît,PRO-04 OPS-01,1,PRO-04 FAQ-07 FAQ-01
+dense,T105_fr,fr,Passez-moi votre service client s'il vous plaît,PRO-04 OPS-01,3,FAQ-07 FAQ-01 PRO-04
 dense,T106_en,en,Give me a human please,PRO-04 OPS-01,2,OPS-02 OPS-01 PRO-04
+hybrid,T001_fr,fr,"Bonjour, j'aimerais savoir où se trouve mon colis",PRO-01 OPS-03 FAQ-01,2,FAQ-02 FAQ-01 OPS-03
+hybrid,T002_fr,fr,Je n'ai pas reçu de mail de suivi après mon achat,PRO-01 OPS-03 FAQ-01,1,FAQ-01 PRO-01 POL-09
+hybrid,T003_en,en,When does my laptop get delivered,PRO-01 OPS-03 FAQ-01,6,CAT-02 FAQ-02 CAT-04
+hybrid,T004_fr,fr,Où puis-je voir le suivi de mon colis ?,PRO-01 OPS-03 FAQ-01,3,FAQ-02 OPS-02 PRO-01
+hybrid,T005_en,en,How do I know where my package currently is,PRO-01 OPS-03 FAQ-01,2,OPS-02 FAQ-01 POL-09
+hybrid,T006_fr,fr,Quand est-ce que mon casque sera expédié ?,PRO-01 OPS-03 FAQ-01,4,CAT-03 POL-09 POL-03
+hybrid,T007_en,en,Please send me the tracking link for my order,PRO-01 OPS-03 FAQ-01,1,FAQ-01 PRO-01 OPS-02
+hybrid,T008_en,en,"I placed the wrong order, please cancel it before it ships",POL-08 FAQ-01,1,FAQ-01 POL-08 OPS-03
+hybrid,T009_fr,fr,Peut-on changer l'adresse de livraison avant l'expédition ?,POL-08 FAQ-01,2,FAQ-02 POL-08 PRO-01
+hybrid,T010_fr,fr,Bghit nbddel numéro téléphone f commande dyali,POL-08 FAQ-01,4,PRO-04 PRO-01 REG-04
+hybrid,T011_fr,fr,"Annulez ma commande s'il vous plaît, je l'ai passée en double",POL-08 FAQ-01,3,FAQ-03 OPS-03 FAQ-01
+hybrid,T012_en,en,Can I switch the colour of the item I just ordered?,POL-08 FAQ-01,1,POL-08 FAQ-01 POL-09
+hybrid,T013_fr,fr,"J'ai commandé deux fois par erreur, annulez la deuxième",POL-08 FAQ-01,1,FAQ-01 POL-08 OPS-03
+hybrid,T014_en,en,How do I stop my order from being shipped,POL-08 FAQ-01,2,PRO-01 FAQ-01 POL-08
+hybrid,T015_fr,fr,Je veux ajouter un câble à ma commande en cours,POL-08 FAQ-01,1,FAQ-01 OPS-03 PRO-01
+hybrid,T016_en,en,Is it too late to cancel? I ordered 10 minutes ago,POL-08 FAQ-01,1,FAQ-01 FAQ-02 POL-08
+hybrid,T017_fr,fr,"Ma commande n'est toujours pas livrée, ça fait 8 jours",POL-09 POL-03 FAQ-02,2,FAQ-01 POL-09 FAQ-02
+hybrid,T018_en,en,"Delivery delayed, what's going on with my order?",POL-09 POL-03 FAQ-02,1,POL-03 PRO-01 OPS-03
+hybrid,T019_fr,fr,Mon colis est bloqué à Casablanca depuis 3 jours,POL-09 POL-03 FAQ-02,1,FAQ-02 FAQ-01 PRO-01
+hybrid,T020_en,en,The delivery guy left my parcel at the wrong building,POL-09 POL-03 FAQ-02,1,POL-09 FAQ-02 POL-03
+hybrid,T021_fr,fr,Le livreur m'a appelé mais personne n'a livré,POL-09 POL-03 FAQ-02,2,PRO-01 POL-09 FAQ-02
+hybrid,T022_en,en,My package came with a broken screen,POL-09 POL-03 FAQ-02,1,POL-09 FAQ-02 FAQ-05
+hybrid,T023_fr,fr,Le colis est arrivé complètement écrasé,POL-09 POL-03 FAQ-02,1,POL-09 FAQ-02 POL-03
+hybrid,T024_en,en,Tracking says delivered but there's nothing at my door,POL-09 POL-03 FAQ-02,2,PRO-01 POL-09 FAQ-02
+hybrid,T025_fr,fr,"J'ai changé d'avis, je peux renvoyer l'article ?",POL-01 PRO-02 FAQ-04,2,FAQ-02 PRO-02 POL-01
+hybrid,T026_en,en,What's the procedure to send an item back,POL-01 PRO-02 FAQ-04,1,PRO-02 POL-01 FAQ-04
+hybrid,T027_fr,fr,"Le produit reçu ne correspond pas à la description, je voudrais le rendre",POL-01 PRO-02 FAQ-04,2,POL-09 PRO-02 PRO-01
+hybrid,T028_en,en,Is there a 14-day return window?,POL-01 PRO-02 FAQ-04,1,POL-01 POL-07 FAQ-04
+hybrid,T029_en,en,Can I swap my headphones for a different colour?,POL-01 PRO-02 FAQ-04,2,CAT-03 FAQ-04 FAQ-01
+hybrid,T030_fr,fr,Quelles sont les conditions pour un retour ?,POL-01 PRO-02 FAQ-04,1,FAQ-04 POL-01 POL-07
+hybrid,T031_en,en,Do I need the original box to return something?,POL-01 PRO-02 FAQ-04,1,FAQ-04 POL-01 PRO-02
+hybrid,T032_fr,fr,Peut-on retourner un téléphone déjà déballé ?,POL-01 PRO-02 FAQ-04,1,FAQ-04 FAQ-06 POL-01
+hybrid,T033_en,en,"I returned my keyboard two weeks ago, still waiting for my money back",POL-02 FAQ-04,1,FAQ-04 OPS-02 FAQ-01
+hybrid,T034_fr,fr,Mon remboursement a-t-il été validé ?,POL-02 FAQ-04,1,FAQ-04 POL-02 FAQ-08
+hybrid,T035_fr,fr,Combien de jours faut-il pour que l'argent revienne sur ma carte ?,POL-02 FAQ-04,1,FAQ-04 FAQ-08 PRO-02
+hybrid,T036_fr,fr,Vous m'avez promis un remboursement mais rien n'est arrivé,POL-02 FAQ-04,1,FAQ-04 POL-02 FAQ-02
+hybrid,T037_en,en,How many days until the money is back in my bank account?,POL-02 FAQ-04,1,FAQ-04 POL-05 POL-02
+hybrid,T038_fr,fr,Je voudrais connaître l'état de mon remboursement,POL-02 FAQ-04,1,FAQ-04 POL-02 FAQ-01
+hybrid,T039_en,en,Will the refund go to my original payment method?,POL-02 FAQ-04,1,FAQ-04 POL-02 FAQ-08
+hybrid,T040_fr,fr,Vous acceptez PayPal ?,POL-05 FAQ-03,1,FAQ-03 POL-07 POL-05
+hybrid,T041_en,en,Can I use a CMI card to pay online,POL-05 FAQ-03,1,FAQ-03 POL-05 POL-02
+hybrid,T042_fr,fr,Peut-on payer en cash au livreur ?,POL-05 FAQ-03,1,POL-05 FAQ-03 FAQ-04
+hybrid,T043_fr,fr,Wach kaynin facilités de paiement ?,POL-05 FAQ-03,1,FAQ-03 POL-05 POL-07
+hybrid,T044_en,en,Is it possible to split the payment into 3 installments?,POL-05 FAQ-03,1,FAQ-03 POL-05 POL-08
+hybrid,T045_en,en,Do you take Apple Pay?,POL-05 FAQ-03,1,FAQ-03 CAT-03 POL-05
+hybrid,T046_fr,fr,Est-ce qu'on peut payer par virement ?,POL-05 FAQ-03,2,FAQ-04 FAQ-03 POL-02
+hybrid,T047_en,en,Is my credit card information safe on your site?,POL-05 FAQ-03,1,POL-05 FAQ-03 REG-04
+hybrid,T048_fr,fr,Où puis-je télécharger ma facture ?,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-05
+hybrid,T049_fr,fr,"Mon paiement par carte ne passe pas, que faire ?",POL-05 FAQ-03,1,FAQ-03 FAQ-07 FAQ-04
+hybrid,T050_en,en,I got a charge on my card but the order didn't go through,POL-05 FAQ-03,1,FAQ-03 PRO-01 POL-05
+hybrid,T051_fr,fr,Ma banque a débité deux fois le même montant,POL-05 FAQ-03,1,FAQ-03 FAQ-01 POL-05
+hybrid,T052_en,en,The checkout keeps saying transaction failed,POL-05 FAQ-03,1,FAQ-03 OPS-03 POL-05
+hybrid,T053_fr,fr,Le montant prélevé ne correspond pas au prix affiché,POL-05 FAQ-03,1,FAQ-03 FAQ-06 POL-07
+hybrid,T054_en,en,I see two payments for one order on my statement,POL-05 FAQ-03,2,FAQ-01 FAQ-03 POL-05
+hybrid,T055_fr,fr,Erreur « paiement refusé » alors que ma carte est valide,POL-05 FAQ-03,1,FAQ-03 FAQ-04 POL-10
+hybrid,T056_en,en,My bank blocked the payment to your site,POL-05 FAQ-03,1,FAQ-03 FAQ-04 POL-05
+hybrid,T057_fr,fr,Mon casque fait un bruit étrange,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-03 PRO-03 OPS-02
+hybrid,T058_fr,fr,Mon PC portable ne démarre plus,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,2,PRO-03 CAT-02 CAT-04
+hybrid,T059_en,en,My phone keeps freezing since the update,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-01 CAT-05 CAT-03
+hybrid,T060_fr,fr,Comment connecter mes écouteurs en Bluetooth ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-03 CAT-06 FAQ-06
+hybrid,T061_en,en,How do I factory reset my smartwatch,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,2,PRO-02 CAT-05 PRO-03
+hybrid,T062_fr,fr,Mon écran clignote,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 POL-04 PRO-03
+hybrid,T063_en,en,The keyboard doesn't type some keys,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-02 CAT-06 CAT-04
+hybrid,T064_en,en,Where can I download the manual for my tablet,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 CAT-04 FAQ-05
+hybrid,T065_en,en,Do I need the receipt to claim warranty?,POL-04 PRO-03 REG-02 FAQ-05,1,REG-02 FAQ-05 FAQ-04
+hybrid,T066_fr,fr,"L'écran de mon téléphone a des lignes vertes après 5 mois, c'est couvert ?",POL-04 PRO-03 REG-02 FAQ-05,2,CAT-06 POL-04 FAQ-05
+hybrid,T067_fr,fr,Je peux envoyer mon casque défectueux en SAV ?,POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 FAQ-05 OPS-04
+hybrid,T068_en,en,"The battery of my laptop drains in one hour, covered by warranty?",POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 POL-04 CAT-04
+hybrid,T069_fr,fr,Kifach ndir réclamation l garantie dyal laptop ?,POL-04 PRO-03 REG-02 FAQ-05,3,REG-04 POL-07 PRO-03
+hybrid,T070_fr,fr,Combien de temps dure la garantie sur les smartphones ?,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 POL-04 CAT-01
+hybrid,T071_en,en,"My charger stopped charging after two weeks, can it be replaced under warranty?",POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 PRO-03 REG-02
+hybrid,T072_fr,fr,"Mon PC portable a 8 mois, la batterie est morte, c'est sous garantie ?",POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 CAT-04 POL-04
+hybrid,T073_en,en,Is accidental damage covered?,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 POL-09 CAT-05
+hybrid,T074_fr,fr,Ce laptop a combien de RAM ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-02 CAT-06 CAT-01
+hybrid,T075_en,en,Does this phone support 5G,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-01 FAQ-06 CAT-05
+hybrid,T076_fr,fr,Le casque a-t-il une réduction de bruit active ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-03 CAT-05 FAQ-08
+hybrid,T077_en,en,What colors does the smartwatch come in?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-05 FAQ-05 POL-04
+hybrid,T078_fr,fr,"Je cherche un PC portable léger pour étudiant, que me conseillez-vous ?",CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-02 FAQ-06 CAT-01
+hybrid,T079_fr,fr,Vous avez des iPhone en stock ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,FAQ-06 CAT-03 FAQ-05
+hybrid,T080_en,en,Price of your cheapest laptop?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-02 POL-10 CAT-04
+hybrid,T081_fr,fr,C'est combien le casque noir ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-03 CAT-04 REG-04
+hybrid,T082_fr,fr,"Cet article est indisponible, il revient quand ?",CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,17,FAQ-04 OPS-02 PRO-02
+hybrid,T083_fr,fr,Il y a un coupon pour ma première commande ?,POL-10 FAQ-08,1,POL-10 FAQ-01 PRO-01
+hybrid,T084_en,en,Any discount for buying two items,POL-10 FAQ-08,1,FAQ-08 FAQ-03 POL-10
+hybrid,T085_fr,fr,Le code BLACK20 est refusé au paiement,POL-10 FAQ-08,2,FAQ-03 POL-10 OPS-03
+hybrid,T086_en,en,Are there Black Friday deals on laptops this year?,POL-10 FAQ-08,1,POL-10 CAT-02 CAT-04
+hybrid,T087_en,en,Does the newsletter give a welcome voucher?,POL-10 FAQ-08,1,FAQ-08 POL-10 FAQ-03
+hybrid,T088_fr,fr,Comment utiliser mes points de fidélité ?,POL-10 FAQ-08,1,FAQ-08 POL-10 PRO-02
+hybrid,T089_en,en,Can I redeem my loyalty points on this order?,POL-10 FAQ-08,1,FAQ-08 POL-10 FAQ-01
+hybrid,T090_en,en,I can't apply my coupon at checkout,POL-10 FAQ-08,1,FAQ-08 FAQ-03 POL-08
+hybrid,T091_fr,fr,"J'ai oublié mon mot de passe, comment le réinitialiser ?",POL-06 REG-03 FAQ-07,1,FAQ-07 FAQ-02 FAQ-01
+hybrid,T092_en,en,Please delete all my personal data,POL-06 REG-03 FAQ-07,1,FAQ-07 POL-06 REG-03
+hybrid,T093_fr,fr,Comment me désinscrire de vos emails promotionnels ?,POL-06 REG-03 FAQ-07,2,POL-10 FAQ-07 FAQ-08
+hybrid,T094_en,en,How do I update my phone number in my account?,POL-06 REG-03 FAQ-07,1,FAQ-07 FAQ-01 PRO-01
+hybrid,T095_fr,fr,Quelles informations personnelles conservez-vous sur moi ?,POL-06 REG-03 FAQ-07,1,FAQ-07 POL-06 POL-07
+hybrid,T096_en,en,"I can't log in, it says wrong password",POL-06 REG-03 FAQ-07,1,FAQ-07 REG-03 POL-09
+hybrid,T097_en,en,Do you share my data with third parties?,POL-06 REG-03 FAQ-07,1,FAQ-07 REG-03 POL-06
+hybrid,T098_fr,fr,Je veux fermer mon compte définitivement,POL-06 REG-03 FAQ-07,1,FAQ-07 POL-06 FAQ-04
+hybrid,T099_fr,fr,Je souhaite joindre un vrai conseiller,PRO-04 OPS-01,2,OPS-02 OPS-01 PRO-04
+hybrid,T100_en,en,Can I get a call back from someone please,PRO-04 OPS-01,2,FAQ-04 PRO-04 FAQ-07
+hybrid,T101_en,en,Please escalate my case to a supervisor,PRO-04 OPS-01,1,PRO-04 POL-09 OPS-01
+hybrid,T102_fr,fr,"Personne ne me répond depuis trois jours, je veux un responsable",PRO-04 OPS-01,1,OPS-01 FAQ-01 POL-10
+hybrid,T103_fr,fr,"Je veux un humain, pas un chatbot",PRO-04 OPS-01,1,OPS-01 PRO-04 OPS-02
+hybrid,T104_en,en,"Transfer me to customer service, a real person",PRO-04 OPS-01,1,OPS-01 FAQ-07 OPS-02
+hybrid,T105_fr,fr,Passez-moi votre service client s'il vous plaît,PRO-04 OPS-01,4,FAQ-07 FAQ-05 FAQ-01
+hybrid,T106_en,en,Give me a human please,PRO-04 OPS-01,2,OPS-02 PRO-04 OPS-01

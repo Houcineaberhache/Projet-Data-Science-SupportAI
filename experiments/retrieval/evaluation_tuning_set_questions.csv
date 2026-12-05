@@ -1,0 +1,1345 @@
+retriever,qid,language,question,relevant,first_relevant_rank,top3
+bm25,U001_en,en,When are the sales?,POL-10 FAQ-08,6,POL-07 POL-04 PRO-03
+bm25,U002_fr,fr,Quand vis-je être remboursé stp,POL-02 FAQ-04,3,FAQ-03 POL-05 POL-02
+bm25,U003_en,en,When will Iget my refund 3afak,POL-02 FAQ-04,1,POL-02 FAQ-02 FAQ-04
+bm25,U004_fr,fr,Le bluetooth de mon écouteurs sans fil ne se connecte plus,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,2,PRO-03 CAT-06 CAT-03
+bm25,U005_en,en,My refund hasn't shown up on my card,POL-02 FAQ-04,3,FAQ-08 POL-10 FAQ-04
+bm25,U006_fr,fr,Je veux un échange sous garantie pour mon écran 24 pouces svp,POL-04 PRO-03 REG-02 FAQ-05,2,CAT-06 FAQ-05 POL-01
+bm25,U007_fr,fr,Mon remboursement n'est pas arrivé sur ma carte,POL-02 FAQ-04,1,FAQ-04 POL-02 FAQ-02
+bm25,U008_fr,fr,"mon paiement a ete refuse, pourquoi ?",POL-05 FAQ-03,1,FAQ-03 FAQ-08 FAQ-01
+bm25,U009_fr,fr,"Mon ordinateur portable ne fonctionne plus, il est sous garantie 3afak",POL-04 PRO-03 REG-02 FAQ-05,2,CAT-02 FAQ-05 CAT-04
+bm25,U010_fr,fr,"Batterie de mon powerbank défectueuse, garantie merci",POL-04 PRO-03 REG-02 FAQ-05,1,POL-04 FAQ-05 PRO-03
+bm25,U011_en,en,I want a warranty exchange for my power bank,POL-04 PRO-03 REG-02 FAQ-05,6,CAT-04 POL-01 FAQ-03
+bm25,U012_en,en,Is there a deal on mechanical keyboard?,POL-10 FAQ-08,,CAT-06 CAT-04 REG-04
+bm25,U013_fr,fr,Acceptez-vous les cartes isa et Mastercard merci,POL-05 FAQ-03,1,FAQ-03 POL-05 POL-10
+bm25,U014_en,en,"Defective batery on my laptop, warranty?",POL-04 PRO-03 REG-02 FAQ-05,1,POL-04 REG-02 CAT-02
+bm25,U015_fr,fr,Le carton de mon ontre connectée était ouvert à la livraison,POL-09 POL-03 FAQ-02,1,POL-03 FAQ-04 FAQ-08
+bm25,U016_en,en,The box of my mechanical keyboard was open when delivered,POL-09 POL-03 FAQ-02,4,CAT-06 PRO-01 CAT-01
+bm25,U017_fr,fr,Quel ordinateur portable me recommandez-vous pour un budget limité ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-02 FAQ-06 CAT-01
+bm25,U018_en,en,My package was delivered to the wrong address,POL-09 POL-03 FAQ-02,1,POL-09 OPS-02 FAQ-02
+bm25,U019_fr,fr,Comment changer mon mot de passe svp,POL-06 REG-03 FAQ-07,1,FAQ-07 POL-06 POL-08
+bm25,U020_fr,fr,Comment annuler ma commande,POL-08 FAQ-01,1,POL-08 FAQ-01 OPS-03
+bm25,U021_fr,fr,mon ordinateu rportable ne s'allume plus,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,13,PRO-03 FAQ-01 POL-08
+bm25,U022_fr,fr,pouvez-vous me conseiller un smartphone our le gaming ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-01 FAQ-06 OPS-02
+bm25,U023_fr,fr,Comment acceder a mes donnees personnelles ?,POL-06 REG-03 FAQ-07,1,REG-03 POL-06 POL-07
+bm25,U024_fr,fr,Proposez-vous le paiement en 3 fois opur un powerbank ?,POL-05 FAQ-03,2,FAQ-06 FAQ-03 POL-05
+bm25,U025_en,en,How do I pay for my order?,POL-05 FAQ-03,1,FAQ-03 POL-05 OPS-03
+bm25,U026_fr,fr,Comment puis-je retourner mon montre connectée ?,POL-01 PRO-02 FAQ-04,2,CAT-05 POL-01 FAQ-04
+bm25,U027_en,en,My card is blocked on your site 3afak,POL-05 FAQ-03,1,FAQ-03 REG-04 FAQ-06
+bm25,U028_fr,fr,Passez-moi un agent humain,PRO-04 OPS-01,1,PRO-04 OPS-01 OPS-02
+bm25,U029_en,en,do you offer installments for awireless mouse?,POL-05 FAQ-03,1,FAQ-03 POL-05 CAT-02
+bm25,U030_en,en,How long does a refund take,POL-02 FAQ-04,1,FAQ-04 FAQ-05 FAQ-07
+bm25,U031_fr,fr,je veuxr envoyer mon ordinateur portable,POL-01 PRO-02 FAQ-04,2,CAT-02 POL-01 FAQ-05
+bm25,U032_fr,fr,Le montant débité est incorrect,POL-05 FAQ-03,2,POL-03 FAQ-03 POL-05
+bm25,U033_en,en,My payment won't go trhough,POL-05 FAQ-03,4,PRO-02 POL-07 PRO-03
+bm25,U034_en,en,The bo of my tablet was open when delivered,POL-09 POL-03 FAQ-02,2,PRO-01 FAQ-02 CAT-06
+bm25,U035_en,en,Put me through to a real person,PRO-04 OPS-01,9,POL-06 REG-04 REG-03
+bm25,U036_fr,fr,"J'ai commande par erreur, je veux annuler",POL-08 FAQ-01,1,POL-08 FAQ-04 POL-02
+bm25,U037_en,en,Payment failed but I was charged,POL-05 FAQ-03,2,PRO-01 FAQ-03 CAT-04
+bm25,U038_en,en,"defective abttery on my 24-inch monitor, warranty?",POL-04 PRO-03 REG-02 FAQ-05,1,REG-02 POL-04 REG-03
+bm25,U039_en,en,Still no refund,POL-02 FAQ-04,2,FAQ-01 POL-02 FAQ-04
+bm25,U040_fr,fr,Je veux un échange sous garantie pour mon ordinateur portable,POL-04 PRO-03 REG-02 FAQ-05,3,POL-01 CAT-02 FAQ-05
+bm25,U041_en,en,How can I access m ypersonal data?,POL-06 REG-03 FAQ-07,1,REG-03 OPS-04 FAQ-07
+bm25,U042_fr,fr,Comment accéder à mes données personnelles ?,POL-06 REG-03 FAQ-07,1,POL-06 REG-03 POL-07
+bm25,U043_fr,fr,Je souhaite échanger mon powerbank,POL-01 PRO-02 FAQ-04,1,POL-01 OPS-02 FAQ-04
+bm25,U044_fr,fr,où est mon clavier mécanique svp,PRO-01 OPS-03 FAQ-01,,CAT-06 CAT-04 REG-04
+bm25,U045_en,en,Has my refund been processed,POL-02 FAQ-04,2,POL-05 POL-02 FAQ-04
+bm25,U046_en,en,How do I reset my tablet?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 FAQ-07 CAT-02
+bm25,U047_fr,fr,mon colis a ete livre au mauvais endroit,POL-09 POL-03 FAQ-02,1,POL-09 PRO-01 FAQ-02
+bm25,U048_fr,fr,Où trouver le mode d'emploi de mon écran2 4 pouces stp,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,10,FAQ-08 POL-02 PRO-01
+bm25,U049_fr,fr,Quand vais-je être remboursé ?,POL-02 FAQ-04,1,POL-02 FAQ-02 FAQ-04
+bm25,U050_en,en,I want to send back my smartwatch,POL-01 PRO-02 FAQ-04,3,FAQ-07 POL-03 FAQ-04
+bm25,U051_en,en,How do I pay for m order?,POL-05 FAQ-03,1,FAQ-03 POL-05 OPS-03
+bm25,U052_en,en,"I ordered by mistake, I want to cancel",POL-08 FAQ-01,1,POL-08 FAQ-01 OPS-03
+bm25,U053_en,en,Is the 24-inch monitor waterproof,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,21,REG-02 REG-03 REG-04
+bm25,U054_fr,fr,Où envoyer mon ordinateur portable en panne pour le SAV ?,POL-04 PRO-03 REG-02 FAQ-05,2,CAT-02 PRO-03 OPS-04
+bm25,U055_en,en,How long is the warranty on this fast charger,POL-04 PRO-03 REG-02 FAQ-05,2,CAT-04 FAQ-05 FAQ-04
+bm25,U056_fr,fr,Mon powerbank ne s'allume plus,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,13,PRO-03 FAQ-01 POL-08
+bm25,U057_en,en,Is this tablet compatible with iPhone?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-04 FAQ-06 CAT-05
+bm25,U058_fr,fr,Le smartphone est arrivé endommagé,POL-09 POL-03 FAQ-02,1,FAQ-02 CAT-01 FAQ-04
+bm25,U059_fr,fr,Le bluetooth de mon ordinateur portable ne se connecte plus,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,3,PRO-03 POL-01 FAQ-05
+bm25,U060_fr,fr,Mon écouteurs sans fil redémarre tout seul,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-03 FAQ-04 POL-05
+bm25,U061_en,en,My power bank is frozen,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-04 FAQ-03 POL-02
+bm25,U062_en,en,I want to send back my laptop 3afak,POL-01 PRO-02 FAQ-04,4,FAQ-07 CAT-02 POL-03
+bm25,U063_fr,fr,Un agent s'il vous plaît,PRO-04 OPS-01,1,PRO-04 OPS-03 OPS-01
+bm25,U064_fr,fr,J'ai oublié mon mot de passe,POL-06 REG-03 FAQ-07,1,FAQ-07 POL-06 OPS-02
+bm25,U065_fr,fr,Le paiement par carte est-il sécurisé ?,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-04
+bm25,U066_fr,fr,Quand vais-je recevoir mon clavier mécanique merci,PRO-01 OPS-03 FAQ-01,,PRO-02 CAT-06 CAT-04
+bm25,U067_fr,fr,Quelles donnees personnelles colelctez-vous ?,POL-06 REG-03 FAQ-07,1,REG-03 POL-06 POL-07
+bm25,U068_en,en,How can I return my Bluetooth speaker,POL-01 PRO-02 FAQ-04,5,CAT-03 PRO-03 CAT-06
+bm25,U069_fr,fr,Combien coûte le écran 24 pouces ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,5,POL-03 FAQ-02 FAQ-04
+bm25,U070_en,en,When will my wireless mouse arrive?,PRO-01 OPS-03 FAQ-01,8,CAT-04 POL-04 POL-09
+bm25,U071_fr,fr,Je préfère parler à une vraie personne,PRO-04 OPS-01,2,POL-06 PRO-04 OPS-02
+bm25,U072_en,en,I want to speak to a humana gent stp,PRO-04 OPS-01,1,PRO-04
+bm25,U073_en,en,How long is the warranty on this fast charger?,POL-04 PRO-03 REG-02 FAQ-05,2,CAT-04 FAQ-05 FAQ-04
+bm25,U074_fr,fr,"J'ai commandé un tablette hier, quand sera-t-il livré ?",PRO-01 OPS-03 FAQ-01,3,FAQ-06 FAQ-02 PRO-01
+bm25,U075_fr,fr,Pouvez-vou sme conseiller un casque Bluetooth pour le gaming ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-03 FAQ-06 OPS-02
+bm25,U076_fr,fr,"Mon écran 24 pouces ne fonctionne plus, il est sous garantie ?",POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 FAQ-08 FAQ-05
+bm25,U077_fr,fr,Où envoyer mon câble USB-C en panne pour le SAV ?,POL-04 PRO-03 REG-02 FAQ-05,5,CAT-06 CAT-02 CAT-01
+bm25,U078_fr,fr,Comment utiliser un code de reduction ?,POL-10 FAQ-08,1,FAQ-08 POL-10 CAT-03
+bm25,U079_en,en,Black Friday: what offers on wireless mouse?,POL-10 FAQ-08,1,POL-10 CAT-04 FAQ-08
+bm25,U080_fr,fr,Quand le ordinateur portable sera-t-il de nouveau en stock ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,FAQ-06 POL-01 CAT-02
+bm25,U081_en,en,I'm waiting for the refund for my wireless headphones,POL-02 FAQ-04,6,FAQ-02 OPS-03 CAT-04
+bm25,U082_fr,fr,je veux parler a un responsable,PRO-04 OPS-01,3,POL-07 POL-06 PRO-04
+bm25,U083_fr,fr,Le bluetooth de mon tablette ne se connecte plus please,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 PRO-03 POL-01
+bm25,U084_en,en,Do you offer installments for a mechanical keyboard?,POL-05 FAQ-03,1,FAQ-03 POL-05 CAT-02
+bm25,U085_fr,fr,Où est mon écouteurs sans fil ?,PRO-01 OPS-03 FAQ-01,3,CAT-03 FAQ-06 OPS-03
+bm25,U086_fr,fr,Où est mon clavier mécanique ?,PRO-01 OPS-03 FAQ-01,,CAT-06 CAT-04 REG-04
+bm25,U087_en,en,My laptop won't charge anymore 3afak,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-02 CAT-04 FAQ-03
+bm25,U088_en,en,Do you offer installments for a Bluetooth speaker?,POL-05 FAQ-03,1,FAQ-03 POL-05 CAT-03
+bm25,U089_en,en,Do you have any promo codes please,POL-10 FAQ-08,1,FAQ-08 FAQ-03 POL-10
+bm25,U090_en,en,The amount charged is wrong,POL-05 FAQ-03,1,FAQ-03 POL-09 POL-05
+bm25,U091_fr,fr,Comment je peux suivre mon colis ?,PRO-01 OPS-03 FAQ-01,3,FAQ-02 OPS-02 OPS-03
+bm25,U092_en,en,Can I change the delivery address of my order?,POL-08 FAQ-01,3,PRO-01 FAQ-02 POL-08
+bm25,U093_fr,fr,Pouvez-vous me donner le numéro de suivi de ma commande ?,PRO-01 OPS-03 FAQ-01,2,OPS-02 PRO-01 REG-03
+bm25,U094_en,en,Do you accept Visa and Mastercard?,POL-05 FAQ-03,1,FAQ-03 POL-05 PRO-02
+bm25,U095_en,en,Is there a deal on smartwatch,POL-10 FAQ-08,,CAT-05 POL-01 FAQ-05
+bm25,U096_en,en,Can you transfer me to a human merci,PRO-04 OPS-01,2,OPS-02 OPS-01 PRO-04
+bm25,U097_en,en,I want a warranty exchange for my fast charger,POL-04 PRO-03 REG-02 FAQ-05,7,CAT-04 POL-01 CAT-01
+bm25,U098_en,en,Can I pay cash on delivery?,POL-05 FAQ-03,1,POL-05 FAQ-03 POL-02
+bm25,U099_fr,fr,Est-ce que ma commande a été expédiée,PRO-01 OPS-03 FAQ-01,1,FAQ-01 OPS-03 OPS-04
+bm25,U100_en,en,I want to get my 24-inch monitor repaired under warranty merci,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 PRO-03 REG-02
+bm25,U101_fr,fr,Le câble USB-C ne me convient pas je voudrais le retourner please,POL-01 PRO-02 FAQ-04,5,CAT-06 CAT-01 CAT-02
+bm25,U102_en,en,How do I cancel my order?,POL-08 FAQ-01,1,POL-08 FAQ-01 OPS-03
+bm25,U103_fr,fr,Le wifi de mon tablette ne marche pas,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 POL-01 FAQ-05
+bm25,U104_fr,fr,Je ne veux pas parler à un robot,PRO-04 OPS-01,1,PRO-04 POL-06 OPS-02
+bm25,U105_en,en,I haven't received my refund yet,POL-02 FAQ-04,1,POL-02 POL-09 OPS-03
+bm25,U106_en,en,"Defective battery on my 24-inch monitor, warranty?",POL-04 PRO-03 REG-02 FAQ-05,1,POL-04 REG-02 REG-03
+bm25,U107_en,en,Black Friday: what offers on tablet please,POL-10 FAQ-08,1,POL-10 CAT-06 FAQ-08
+bm25,U108_fr,fr,Je veux que mes données soient supprimées,POL-06 REG-03 FAQ-07,1,FAQ-07 CAT-03 POL-06
+bm25,U109_fr,fr,où envoyer mon câble usb-c en panne pour le sav,POL-04 PRO-03 REG-02 FAQ-05,5,CAT-06 CAT-02 CAT-01
+bm25,U110_en,en,My tablet won't charge anymore,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 FAQ-03 CAT-04
+bm25,U111_en,en,do you offer installments for a mechaical keyboard?,POL-05 FAQ-03,1,FAQ-03 POL-05 CAT-02
+bm25,U112_en,en,How do I get my invoice?,POL-05 FAQ-03,1,FAQ-03 FAQ-08 FAQ-05
+bm25,U113_fr,fr,Mon paiement ne passe pas merci,POL-05 FAQ-03,1,FAQ-03 FAQ-01 FAQ-05
+bm25,U114_en,en,Where do I send my faulty laptop for after-sales service?,POL-04 PRO-03 REG-02 FAQ-05,1,POL-04 OPS-04 FAQ-05
+bm25,U115_fr,fr,Est-il encore possible d'annuler ma commande ?,POL-08 FAQ-01,1,POL-08 FAQ-03 FAQ-01
+bm25,U116_en,en,My payment won't go through,POL-05 FAQ-03,1,POL-05 FAQ-03 PRO-02
+bm25,U117_fr,fr,Je n'ai pas encore recu mon remboursement,POL-02 FAQ-04,5,FAQ-01 POL-09 PRO-01
+bm25,U118_en,en,I want to talk to a manager merci,PRO-04 OPS-01,2,FAQ-07 OPS-01 POL-06
+bm25,U119_fr,fr,Je veux renvoyer mon montre connectée,POL-01 PRO-02 FAQ-04,2,CAT-05 POL-01 FAQ-05
+bm25,U120_fr,fr,quand le écouteurs sans fil sera-t-il de nouveau en stock please,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,FAQ-06 POL-01 CAT-03
+bm25,U121_en,en,Where can I find my tracking link?,PRO-01 OPS-03 FAQ-01,1,PRO-01 FAQ-01 FAQ-08
+bm25,U122_fr,fr,Puis-je payer par virement bancaire ?,POL-05 FAQ-03,2,POL-02 FAQ-03 FAQ-04
+bm25,U123_fr,fr,Mon écran 24 pouces ne fonctionne plus il est sous garantie stp,POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 FAQ-08 FAQ-05
+bm25,U124_fr,fr,Je souhaite échanger mon écouteurs sans fil merci,POL-01 PRO-02 FAQ-04,2,CAT-03 POL-01 OPS-02
+bm25,U125_fr,fr,Peut-on payer en plusieurs fois,POL-05 FAQ-03,1,POL-05 FAQ-03 POL-02
+bm25,U126_fr,fr,Proposez-vous le paiement en 3 fois pour un powerbank ?,POL-05 FAQ-03,2,FAQ-06 FAQ-03 POL-05
+bm25,U127_fr,fr,Avez-vous le powerbank en noir ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,,
+bm25,U128_fr,fr,J'attends le remboursement de mon ordinateur portable,POL-02 FAQ-04,6,CAT-02 POL-01 FAQ-05
+bm25,U129_fr,fr,Le paiement a échoué mais j'ai été débité,POL-05 FAQ-03,1,FAQ-03 OPS-03 POL-07
+bm25,U130_fr,fr,Comment appairer mon souris sans fil ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-04 CAT-05 OPS-03
+bm25,U131_fr,fr,Proposez-vous le paiement en 3 fois pour un casque Bluetooth,POL-05 FAQ-03,3,FAQ-06 CAT-03 FAQ-03
+bm25,U132_en,en,Can I get a invoice for my company please,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-08
+bm25,U133_en,en,How can I return my tablet?,POL-01 PRO-02 FAQ-04,2,CAT-06 POL-01 FAQ-05
+bm25,U134_en,en,I ordered a fast charger 12 days ago and received nothing,POL-09 POL-03 FAQ-02,2,CAT-04 POL-09 FAQ-02
+bm25,U135_en,en,The amount harged is wrong,POL-05 FAQ-03,2,POL-09 POL-05 FAQ-03
+bm25,U136_fr,fr,ma promotion n'a pas été appliquée merci,POL-10 FAQ-08,1,FAQ-08 POL-10 REG-02
+bm25,U137_fr,fr,Comment supprimer mon compte stp,POL-06 REG-03 FAQ-07,1,FAQ-07 FAQ-01 CAT-03
+bm25,U138_en,en,How can I return my power bank please,POL-01 PRO-02 FAQ-04,2,CAT-04 FAQ-04 FAQ-03
+bm25,U139_fr,fr,puis-je ajouter un article a ma commande ?,POL-08 FAQ-01,2,FAQ-04 FAQ-01 POL-08
+bm25,U140_fr,fr,Mon tablette ne charge plus,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,2,PRO-03 CAT-06 FAQ-01
+bm25,U141_fr,fr,Je n'ai pas encore reçu mon remboursement,POL-02 FAQ-04,5,FAQ-01 POL-09 PRO-01
+bm25,U142_fr,fr,Puis-je cumuler deux codes promo ?,POL-10 FAQ-08,2,FAQ-03 FAQ-08 POL-10
+bm25,U143_fr,fr,Mon paiement ne passe pas,POL-05 FAQ-03,1,FAQ-03 FAQ-01 FAQ-05
+bm25,U144_fr,fr,Ma carte est bloquée sur votre site,POL-05 FAQ-03,5,PRO-01 OPS-04 REG-04
+bm25,U145_en,en,"Nobody answers my messages, I want a manager",PRO-04 OPS-01,2,FAQ-07 OPS-01 OPS-02
+bm25,U146_fr,fr,"J'ai commandé par erreur, je veux annuler",POL-08 FAQ-01,1,POL-08 FAQ-04 POL-02
+bm25,U147_fr,fr,Le carton de mon souris sans fil était ouvert à la livraison,POL-09 POL-03 FAQ-02,1,POL-03 FAQ-04 CAT-04
+bm25,U148_en,en,My mechanical keyboard won't turn on,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 CAT-04 REG-04
+bm25,U149_fr,fr,Je veux prler à un conseiller,PRO-04 OPS-01,3,FAQ-06 CAT-01 OPS-01
+bm25,U150_fr,fr,J'ai commandé un smartphone il y a 12 jours et je n'ai rien reçu,POL-09 POL-03 FAQ-02,1,POL-09 POL-04 CAT-01
+bm25,U151_en,en,How can I track my parcel?,PRO-01 OPS-03 FAQ-01,4,FAQ-02 OPS-02 POL-09
+bm25,U152_fr,fr,Le wifi de mon powerbank ne marche pas,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,9,PRO-04 POL-06 OPS-02
+bm25,U153_fr,fr,J'a icommandé un smartphone il y a 12 jours et je n'ai rien reçu,POL-09 POL-03 FAQ-02,1,POL-09 POL-04 CAT-01
+bm25,U154_fr,fr,Mon code promo ne fonctionne pas,POL-10 FAQ-08,1,POL-10 FAQ-08 FAQ-03
+bm25,U155_fr,fr,Puis-je payer a la livraison stp,POL-05 FAQ-03,2,FAQ-01 FAQ-03 FAQ-02
+bm25,U156_fr,fr,Le clavier mécanique est arrivé endommagé,POL-09 POL-03 FAQ-02,1,FAQ-02 FAQ-04 CAT-06
+bm25,U157_en,en,When will my laptop arrive?,PRO-01 OPS-03 FAQ-01,8,POL-04 POL-09 FAQ-02
+bm25,U158_fr,fr,Ce câble USB-C est-il compatible avec iPhone ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-04 CAT-03 CAT-06
+bm25,U159_en,en,I want to talk to a manager,PRO-04 OPS-01,2,FAQ-07 OPS-01 POL-06
+bm25,U160_en,en,The box of my mechanical keyboard was open when delivered svp,POL-09 POL-03 FAQ-02,4,CAT-06 PRO-01 CAT-01
+bm25,U161_fr,fr,"J'ai reçu un ordinateur portable défectueux, je veux le renvoyer",POL-01 PRO-02 FAQ-04,3,CAT-02 POL-09 POL-01
+bm25,U162_fr,fr,Je souhaite échanger mon souris sans fil,POL-01 PRO-02 FAQ-04,2,CAT-04 POL-01 OPS-02
+bm25,U163_en,en,Can I pay in installments?,POL-05 FAQ-03,1,FAQ-03 POL-05 CAT-02
+bm25,U164_en,en,Can you transfer me to a human?,PRO-04 OPS-01,2,OPS-02 OPS-01 PRO-04
+bm25,U165_en,en,Payment faield but I was charged,POL-05 FAQ-03,2,PRO-01 FAQ-03 CAT-04
+bm25,U166_fr,fr,Ma commande OD664 n'est toujours pas arrivée,POL-09 POL-03 FAQ-02,3,FAQ-01 FAQ-04 FAQ-02
+bm25,U167_fr,fr,Le powerbank est-il étanche 3afak,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,4,FAQ-04 FAQ-03 FAQ-08
+bm25,U168_fr,fr,Quand vais-je recevoir mon écouteurs sans fil ?,PRO-01 OPS-03 FAQ-01,5,PRO-02 CAT-03 CAT-06
+bm25,U169_en,en,Can I get an invoice for my company?,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-08
+bm25,U170_fr,fr,Y a-t-il une promo sur les montre connectee ?,POL-10 FAQ-08,3,FAQ-03 CAT-05 FAQ-08
+bm25,U171_fr,fr,Mon powerbank chauffe beaucoup,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-04
+bm25,U172_fr,fr,Accetpez-vous le paiement en espèces ?,POL-05 FAQ-03,2,FAQ-04 FAQ-03 POL-05
+bm25,U173_fr,fr,Puis-je retourner un article ouvert svp,POL-01 PRO-02 FAQ-04,1,FAQ-04 POL-01 POL-03
+bm25,U174_en,en,Black Friday: what offers on wireless mouse 3afak,POL-10 FAQ-08,1,POL-10 CAT-04 FAQ-08
+bm25,U175_en,en,what payment methods do youaccept?,POL-05 FAQ-03,1,FAQ-03 POL-02 POL-05
+bm25,U176_fr,fr,J'ai une carte cadeau commentl'utiliser,POL-10 FAQ-08,2,FAQ-03 POL-10 FAQ-08
+bm25,U177_en,en,I want to track my order stp,PRO-01 OPS-03 FAQ-01,1,PRO-01 FAQ-01 OPS-02
+bm25,U178_en,en,I'm waiting for the refund for my USB-C cable,POL-02 FAQ-04,10,CAT-06 CAT-02 CAT-01
+bm25,U179_fr,fr,Avez-vous une réduction pour les étudiants ?,POL-10 FAQ-08,2,CAT-03 POL-10 FAQ-08
+bm25,U180_fr,fr,Comment puis-je retourner mon powerbank ?,POL-01 PRO-02 FAQ-04,1,FAQ-04 FAQ-06 POL-01
+bm25,U181_fr,fr,Mon montre connectée redémarre tout seul,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-05 CAT-06 POL-01
+bm25,U182_en,en,The bluetooth on my USB-C cable won't connect,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 CAT-04 CAT-02
+bm25,U183_fr,fr,Batterie de mon montre connectée défectueuse garantie 3afak,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 CAT-05 POL-04
+bm25,U184_en,en,The box of my smartphone was open when dleivered,POL-09 POL-03 FAQ-02,3,CAT-01 CAT-06 POL-03
+bm25,U185_fr,fr,Ce écran 24 pouces est-il compatible avec iPhone ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-03 CAT-01 FAQ-06
+bm25,U186_en,en,I want to dispute a charge on my card,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-08
+bm25,U187_en,en,It's been 10 days and nothing arrived,POL-09 POL-03 FAQ-02,3,FAQ-04 POL-04 POL-09
+bm25,U188_fr,fr,Quel odrinateur portable me recommandez-vous pour un budget limité ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,FAQ-06 CAT-02 CAT-01
+bm25,U189_en,en,The wifi on my laptop doesn't work,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-02 FAQ-08 CAT-04
+bm25,U190_fr,fr,Quels moyens de paiement acceptez-vous,POL-05 FAQ-03,1,FAQ-03 POL-05 POL-07
+bm25,U191_fr,fr,Je n'arrive pas à me connecter à mon compte 3afak,POL-06 REG-03 FAQ-07,2,FAQ-04 FAQ-07 FAQ-02
+bm25,U192_fr,fr,Comment suis-je rembourse ?,POL-02 FAQ-04,1,FAQ-04 POL-02 FAQ-02
+bm25,U193_fr,fr,Comment faire jouer la garantie,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 FAQ-07 FAQ-02
+bm25,U194_fr,fr,J'ai été débité deux fois pour la même commande,POL-05 FAQ-03,1,FAQ-03 FAQ-01 POL-05
+bm25,U195_en,en,Has my package been shipped?,PRO-01 OPS-03 FAQ-01,9,FAQ-02 POL-09 POL-03
+bm25,U196_en,en,When will I get my refund?,POL-02 FAQ-04,4,FAQ-08 FAQ-03 FAQ-05
+bm25,U197_en,en,I want to get my fast charger repaired under warranty,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 PRO-03 CAT-04
+bm25,U198_fr,fr,Black Friday : quelles offres sur les ecran 24 pouces merci,POL-10 FAQ-08,1,POL-10 FAQ-08 CAT-06
+bm25,U199_en,en,Does the warranty cover a cracked screen?,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 CAT-06 POL-04
+bm25,U200_fr,fr,J'ai commandé un tablette il y a 12 jours et je n'ai rien reçu,POL-09 POL-03 FAQ-02,1,POL-09 CAT-06 POL-04
+bm25,U201_en,en,I received a damaged wireless mouse and want to return it,POL-01 PRO-02 FAQ-04,4,CAT-04 PRO-03 POL-09
+bm25,U202_fr,fr,Où trouver le mode d'emploi de mon écran 24 pouces ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,4,FAQ-08 POL-02 PRO-01
+bm25,U203_fr,fr,Combien de temps pour un remboursement ?,POL-02 FAQ-04,1,FAQ-04 FAQ-05 FAQ-07
+bm25,U204_fr,fr,quelle est la duree de garantie de ce cable usb-c ?,POL-04 PRO-03 REG-02 FAQ-05,5,CAT-06 CAT-02 CAT-04
+bm25,U205_en,en,"I ordered a smartwatch yesterday, when will it be delivered?",PRO-01 OPS-03 FAQ-01,2,FAQ-02 PRO-01 OPS-03
+bm25,U206_fr,fr,Y a-t-il une étiquette de retour ?,POL-01 PRO-02 FAQ-04,2,FAQ-03 PRO-02 PRO-03
+bm25,U207_fr,fr,quelle est la durée de garantie de ce clavier mécanique,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 POL-04 PRO-03
+bm25,U208_fr,fr,Avez-vous le montre connectee en noir ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-05 POL-01 FAQ-05
+bm25,U209_en,en,Can I pay cash on delivery,POL-05 FAQ-03,1,POL-05 FAQ-03 POL-02
+bm25,U210_en,en,how do i start a return 3afak,POL-01 PRO-02 FAQ-04,1,PRO-02 CAT-03 POL-01
+bm25,U211_en,en,How do I reset my tablet,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 FAQ-07 CAT-02
+bm25,U212_fr,fr,Ma carte a ete refusee au paiement merci,POL-05 FAQ-03,1,FAQ-03 FAQ-04 POL-05
+bm25,U213_fr,fr,Le montant dbite est incorrect,POL-05 FAQ-03,2,POL-03 FAQ-03 POL-05
+bm25,U214_en,en,"My wireless headphones broke after 3 months, is it covered?",POL-04 PRO-03 REG-02 FAQ-05,1,POL-04 CAT-03 FAQ-05
+bm25,U215_en,en,My wireless mouse is frozen,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-04 CAT-06
+bm25,U216_en,en,I forgot my password,POL-06 REG-03 FAQ-07,1,FAQ-07 POL-06
+bm25,U217_fr,fr,Mon colis est perdu,POL-09 POL-03 FAQ-02,1,POL-09 FAQ-02 PRO-01
+bm25,U218_en,en,How do I start a return?,POL-01 PRO-02 FAQ-04,1,PRO-02 CAT-03 POL-01
+bm25,U219_fr,fr,Est-il encoe possible d'annuler ma commande,POL-08 FAQ-01,1,POL-08 FAQ-03 FAQ-01
+bm25,U220_fr,fr,mon montre connectée redémarre tout seul please,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-05 CAT-06 POL-01
+bm25,U221_en,en,My promotion wasn't applied,POL-10 FAQ-08,1,FAQ-08 POL-10 FAQ-06
+bm25,U222_en,en,Do you have a loyalty program?,POL-10 FAQ-08,1,POL-10 FAQ-08 FAQ-01
+bm25,U223_fr,fr,Mon colis est arrivé acssé,POL-09 POL-03 FAQ-02,1,FAQ-02 FAQ-04 POL-09
+bm25,U224_fr,fr,Comment puis-je retourner mon smartphone svp,POL-01 PRO-02 FAQ-04,1,FAQ-04 FAQ-06 CAT-01
+bm25,U225_fr,fr,où est mon chargeur rapide,PRO-01 OPS-03 FAQ-01,,CAT-04 POL-09 CAT-06
+bm25,U226_fr,fr,Quel est le prix du écran 24 pouces ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,2,POL-07 FAQ-06 POL-05
+bm25,U227_en,en,I ordered a 24-inch monitor 12 days ago and received nothing,POL-09 POL-03 FAQ-02,1,POL-09 REG-02 REG-03
+bm25,U228_en,en,I received a damaged laptop and want to return it merci,POL-01 PRO-02 FAQ-04,4,CAT-02 PRO-03 POL-09
+bm25,U229_fr,fr,Combien de jours pour retourner un produit,POL-01 PRO-02 FAQ-04,1,FAQ-04 POL-02 FAQ-06
+bm25,U230_fr,fr,Comment changer mon mot de passe ?,POL-06 REG-03 FAQ-07,1,FAQ-07 POL-06 POL-08
+bm25,U231_fr,fr,Puis-je cumuler deux codes promo,POL-10 FAQ-08,2,FAQ-03 FAQ-08 POL-10
+bm25,U232_fr,fr,mon remboursement n'est pas arrivé sur ma carte svp,POL-02 FAQ-04,1,FAQ-04 POL-02 FAQ-02
+bm25,U233_en,en,I'd like to exchange my laptop,POL-01 PRO-02 FAQ-04,1,POL-01 OPS-02 POL-06
+bm25,U234_fr,fr,Quand vais-je recevoir mon smartphone ?,PRO-01 OPS-03 FAQ-01,,PRO-02 CAT-01 CAT-06
+bm25,U235_fr,fr,j'ai ublié mon mot de passe,POL-06 REG-03 FAQ-07,1,FAQ-07 POL-06 OPS-02
+bm25,U236_fr,fr,Comment payer ma commande 3afak,POL-05 FAQ-03,2,POL-07 FAQ-03 POL-05
+bm25,U237_en,en,I want to get my 24-inch monitor repaired under warranty,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 PRO-03 REG-02
+bm25,U238_fr,fr,Comment puis-je retourner mon casque Bluetooth 3afak,POL-01 PRO-02 FAQ-04,2,CAT-03 FAQ-04 FAQ-06
+bm25,U239_en,en,What's the difference between these two wireless headphones?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,8,FAQ-01 FAQ-02 OPS-05
+bm25,U240_en,en,What are the specs of this USB-C cable?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-06 CAT-02 CAT-01
+bm25,U241_fr,fr,Le remboursement est-il fait ?,POL-02 FAQ-04,1,FAQ-04 FAQ-03 FAQ-08
+bm25,U242_en,en,How many loyalty points do I have?,POL-10 FAQ-08,1,FAQ-08 POL-10 FAQ-01
+bm25,U243_en,en,I ordered a fast charger 12 days ago and received nothing svp,POL-09 POL-03 FAQ-02,2,CAT-04 POL-09 FAQ-02
+bm25,U244_fr,fr,Je veux parler à un conseiller,PRO-04 OPS-01,1,PRO-04 FAQ-06 CAT-01
+bm25,U245_fr,fr,Pouvez-vous me conseiller un casque Bluetooth pour le gaming,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-03 FAQ-06 OPS-02
+bm25,U246_en,en,How long does a refund take?,POL-02 FAQ-04,1,FAQ-04 FAQ-05 FAQ-07
+bm25,U247_en,en,My apyment was declined why,POL-05 FAQ-03,1,FAQ-03 FAQ-01 POL-05
+bm25,U248_en,en,My wireless headphones gets very hot,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,3,FAQ-03 FAQ-08 CAT-04
+bm25,U249_en,en,I'd like to exchange my wireless headphones svp,POL-01 PRO-02 FAQ-04,1,POL-01 OPS-02 POL-06
+bm25,U250_fr,fr,J'ai commandé un powerbank hier quand sera-t-il livré,PRO-01 OPS-03 FAQ-01,3,FAQ-06 FAQ-02 PRO-01
+bm25,U251_fr,fr,"Le souris sans fil ne me convient pas, je voudrais le retourner",POL-01 PRO-02 FAQ-04,2,CAT-06 FAQ-04 POL-01
+bm25,U252_en,en,My card was declined at checkout,POL-05 FAQ-03,1,FAQ-03 FAQ-01 FAQ-08
+bm25,U253_en,en,The wifi on my laptop doesn't work please,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-02 FAQ-08 CAT-04
+bm25,U254_en,en,I don't want to talk to a bot,PRO-04 OPS-01,,
+bm25,U255_en,en,I'd rather speak to a real person,PRO-04 OPS-01,2,REG-04 PRO-04 OPS-02
+bm25,U256_fr,fr,Le carton de mon ordinateur portable etait ouvert a la livraison 3afak,POL-09 POL-03 FAQ-02,1,POL-03 CAT-02 FAQ-04
+bm25,U257_fr,fr,Le remboursement est-ilf ait ?,POL-02 FAQ-04,1,POL-02 FAQ-02 FAQ-04
+bm25,U258_fr,fr,Le livreur n'est psa venu,POL-09 POL-03 FAQ-02,,
+bm25,U259_fr,fr,Y a--til une promo sur les montre connectée,POL-10 FAQ-08,4,CAT-05 POL-01 FAQ-05
+bm25,U260_fr,fr,Ça fait 10 jours et je n'ai rien reçu,POL-09 POL-03 FAQ-02,1,POL-09 OPS-05 FAQ-03
+bm25,U261_fr,fr,Comment payer ma commande ?,POL-05 FAQ-03,2,POL-07 FAQ-03 POL-05
+bm25,U262_en,en,is there a dealon mechanical keyboard?,POL-10 FAQ-08,,CAT-06 CAT-04 REG-04
+bm25,U263_en,en,I'm waiting for the refund for my wireless mouse,POL-02 FAQ-04,6,CAT-04 FAQ-02 OPS-03
+bm25,U264_en,en,I ordered a 24-inch monitor yesterday when will it be delivered,PRO-01 OPS-03 FAQ-01,6,REG-02 REG-03 REG-04
+bm25,U265_en,en,I want to speak to a human agent,PRO-04 OPS-01,1,PRO-04 OPS-01 OPS-02
+bm25,U266_en,en,What personal data do you collect?,POL-06 REG-03 FAQ-07,1,FAQ-07 POL-06 REG-03
+bm25,U267_fr,fr,Peut-on payer en plusieurs fois ?,POL-05 FAQ-03,1,POL-05 FAQ-03 POL-02
+bm25,U268_en,en,"My fast charger stopped working, is itunder warranty?",POL-04 PRO-03 REG-02 FAQ-05,6,CAT-04 FAQ-08 CAT-01
+bm25,U269_en,en,It says delivered but I never got it,POL-09 POL-03 FAQ-02,5,PRO-01 REG-01 REG-03
+bm25,U270_fr,fr,J veux me désinscrire de la newsletter,POL-06 REG-03 FAQ-07,,FAQ-08
+bm25,U271_fr,fr,Ce écran 24 pouces est-il compatible avec iPhone mrci,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-03 CAT-01 FAQ-06
+bm25,U272_fr,fr,J'ai commandé un ordinateur portable il y a 12 jours et je n'ai rien reçu,POL-09 POL-03 FAQ-02,2,CAT-02 POL-09 POL-04
+bm25,U273_en,en,i'm waiting for the refund for my wireless hadphones,POL-02 FAQ-04,5,FAQ-02 OPS-03 CAT-04
+bm25,U274_fr,fr,Où envoyer mon écouteurs sans fil en panne pour le SAV ?,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 CAT-03 PRO-03
+bm25,U275_fr,fr,Le carton de mon souris sans fil etait ouvert a la livraison,POL-09 POL-03 FAQ-02,1,POL-03 FAQ-04 CAT-04
+bm25,U276_fr,fr,Le carton de mon powerbank était ouvert à la livraison,POL-09 POL-03 FAQ-02,1,POL-03 FAQ-04 FAQ-08
+bm25,U277_fr,fr,"Personne ne repond a mes messages, je veux un responsable",PRO-04 OPS-01,4,POL-07 POL-06 OPS-02
+bm25,U278_fr,fr,Quel powerbank me recommandez-vous pour un budget limité please,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,FAQ-06 CAT-01 CAT-06
+bm25,U279_en,en,Do you still have the power bank in stock?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-04 FAQ-06 FAQ-01
+bm25,U280_en,en,Where do I send my faulty tablet for after-sales service merci,POL-04 PRO-03 REG-02 FAQ-05,1,POL-04 OPS-04 FAQ-05
+bm25,U281_en,en,Has my package been shipped,PRO-01 OPS-03 FAQ-01,9,FAQ-02 POL-09 POL-03
+bm25,U282_en,en,An agent please,PRO-04 OPS-01,1,PRO-04 OPS-03 OPS-01
+bm25,U283_en,en,The courier never showed up,POL-09 POL-03 FAQ-02,12,FAQ-08 POL-07 REG-04
+bm25,U284_en,en,What is the price of the wireless mouse?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-04 FAQ-06 POL-05
+bm25,U285_en,en,My parcel is lost,POL-09 POL-03 FAQ-02,1,POL-09 OPS-01 FAQ-02
+bm25,U286_en,en,Order status please,PRO-01 OPS-03 FAQ-01,1,OPS-03 FAQ-01 PRO-01
+bm25,U287_fr,fr,Mon clavier mécanique est planté,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 CAT-04 REG-04
+bm25,U288_fr,fr,Quelles données personnelles collectez-vous ?,POL-06 REG-03 FAQ-07,1,FAQ-07 POL-06 REG-03
+bm25,U289_fr,fr,Quel powerbank me recommandez-vous pour un budget limité ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,FAQ-06 CAT-01 CAT-06
+bm25,U290_en,en,How do I reset my Bluetooth spaker?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,2,FAQ-07 CAT-06 CAT-02
+bm25,U291_fr,fr,J'attends le remboursement de mon casqeu Bluetooth,POL-02 FAQ-04,4,CAT-06 CAT-03 PRO-03
+bm25,U292_fr,fr,"Mon ordinateur portable ne fonctionne plus, il est sous garantie ?",POL-04 PRO-03 REG-02 FAQ-05,2,CAT-02 FAQ-05 CAT-04
+bm25,U293_fr,fr,Je veux parler à un responsable,PRO-04 OPS-01,3,POL-07 POL-06 PRO-04
+bm25,U294_fr,fr,J'ai ee debite deux fois pour la meme commande,POL-05 FAQ-03,1,FAQ-03 FAQ-01 POL-05
+bm25,U295_fr,fr,Acceptez-vous les cartes Visa et Mastercard ?,POL-05 FAQ-03,1,FAQ-03 POL-05 POL-10
+bm25,U296_fr,fr,Comment obtenir ma facture stp,POL-05 FAQ-03,1,FAQ-03 FAQ-05 FAQ-08
+bm25,U297_fr,fr,Quelle différence entre ces deux smartphone ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-01 POL-01 FAQ-04
+bm25,U298_fr,fr,J'ai commande un tablette il y a12 jours et je n'ai rien recu,POL-09 POL-03 FAQ-02,1,POL-09 FAQ-01 PRO-01
+bm25,U299_fr,fr,Passez-moi un agent humain3 afak,PRO-04 OPS-01,1,PRO-04 FAQ-07 OPS-03
+bm25,U300_en,en,Do you use cookies?,POL-06 REG-03 FAQ-07,1,POL-06 FAQ-07 FAQ-08
+bm25,U301_fr,fr,Comment supprimer mon compte ?,POL-06 REG-03 FAQ-07,1,FAQ-07 FAQ-01 CAT-03
+bm25,U302_en,en,My package is late,POL-09 POL-03 FAQ-02,1,FAQ-02 POL-09 OPS-02
+bm25,U303_fr,fr,Quelle différence entre ces deux écran 24 pouces 3afak,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,8,POL-01 FAQ-04 OPS-05
+bm25,U304_fr,fr,quelle est l'autonomie de la batterie du ordinateur portable,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-02 FAQ-05 CAT-05
+bm25,U305_fr,fr,Y a-t-il une promo sur les montre connectée ?,POL-10 FAQ-08,5,CAT-05 FAQ-03 POL-01
+bm25,U306_en,en,Black Friday: what offers on smartwatch merci,POL-10 FAQ-08,1,POL-10 CAT-05 FAQ-08
+bm25,U307_en,en,My card is blocked on your site,POL-05 FAQ-03,1,FAQ-03 REG-04 FAQ-06
+bm25,U308_en,en,What does the warranty cover 3afak,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 REG-02 FAQ-06
+bm25,U309_fr,fr,Comment obtenir ma facture ?,POL-05 FAQ-03,1,FAQ-03 FAQ-05 FAQ-08
+bm25,U310_en,en,how do i change my password,POL-06 REG-03 FAQ-07,1,FAQ-07 POL-06 POL-07
+bm25,U311_en,en,Is there a deal on smartwatch?,POL-10 FAQ-08,,CAT-05 POL-01 FAQ-05
+bm25,U312_en,en,Let me talk to a representative,PRO-04 OPS-01,,OPS-04 FAQ-07
+bm25,U313_en,en,I want to dispute a hcarge on my card,POL-05 FAQ-03,1,FAQ-03 FAQ-08 POL-05
+bm25,U314_fr,fr,Combien coûte el smartphone 3afak,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-01 FAQ-02 FAQ-04
+bm25,U315_fr,fr,Je veux un échange sous garantie pour mon chargeur rapide,POL-04 PRO-03 REG-02 FAQ-05,11,CAT-04 POL-01 POL-09
+bm25,U316_en,en,Is the tablet availble,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-06 POL-01 FAQ-05
+bm25,U317_fr,fr,Je veux me désinscrire de la newsletter,POL-06 REG-03 FAQ-07,,FAQ-08
+bm25,U318_fr,fr,J'attends le remboursement de mon chargeur rapide 3afak,POL-02 FAQ-04,7,CAT-04 POL-09 CAT-06
+bm25,U319_en,en,Black Friday: what offers on laptop 3afak,POL-10 FAQ-08,1,POL-10 CAT-02 FAQ-08
+bm25,U320_en,en,The wifi on my Bluetooth speaker doesn't work,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-03 PRO-03 FAQ-08
+bm25,U321_fr,fr,Mon cols est en retard,POL-09 POL-03 FAQ-02,1,FAQ-02 POL-03 POL-02
+bm25,U322_fr,fr,Y a-t-il une promo sur les écouteurs sans fil ?,POL-10 FAQ-08,3,FAQ-03 CAT-03 FAQ-08
+bm25,U323_fr,fr,le wifi de mon écouteurs sans fil ne marche pas 3afak,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-03 FAQ-06 PRO-04
+bm25,U324_fr,fr,Combien de temps pour un remboursement stp,POL-02 FAQ-04,1,FAQ-04 FAQ-05 FAQ-07
+bm25,U325_fr,fr,Utilisez-vous des cokies,POL-06 REG-03 FAQ-07,12,FAQ-08 FAQ-03 POL-08
+bm25,U326_fr,fr,Le câble USB-C est-il étanche please,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-06 CAT-02 CAT-01
+bm25,U327_fr,fr,Le colis est marqué livré mais je ne l'ai pas reçu,POL-09 POL-03 FAQ-02,1,POL-09 PRO-01 OPS-03
+bm25,U328_fr,fr,J'ai reçu un ordinateur portable défectueux je veux le renvoyer,POL-01 PRO-02 FAQ-04,3,CAT-02 POL-09 POL-01
+bm25,U329_fr,fr,Proposez-vous le paiement en 3 fois pour un montre connectée ?,POL-05 FAQ-03,3,CAT-05 FAQ-06 FAQ-03
+bm25,U330_fr,fr,Le tablette est arrivé endommagé,POL-09 POL-03 FAQ-02,1,FAQ-02 FAQ-04 CAT-06
+bm25,U331_fr,fr,Le livreur n'est pas venu,POL-09 POL-03 FAQ-02,21,PRO-02 FAQ-04 PRO-04
+bm25,U332_en,en,I received a damaged USB-C cable and want to return it,POL-01 PRO-02 FAQ-04,7,CAT-06 CAT-02 CAT-01
+bm25,U333_fr,fr,"Mon paiement a été refusé, pourquoi ?",POL-05 FAQ-03,1,FAQ-03 FAQ-08 FAQ-01
+bm25,U334_fr,fr,"Personne ne répond à mes messages, je veux un responsable",PRO-04 OPS-01,4,POL-07 POL-06 OPS-02
+bm25,U335_en,en,I entered the wrong address can I fix it,POL-08 FAQ-01,2,PRO-01 FAQ-01 FAQ-06
+bm25,U336_en,en,Do you offer installments for a wireless mouse?,POL-05 FAQ-03,1,FAQ-03 POL-05 CAT-04
+bm25,U337_en,en,Do you have a student discount?,POL-10 FAQ-08,1,FAQ-08 POL-10 POL-02
+bm25,U338_fr,fr,Pouvez-vous me transférer à un humain ?,PRO-04 OPS-01,1,PRO-04 OPS-02 FAQ-05
+bm25,U339_en,en,What's the storage capacity of this power bank,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-04 FAQ-03 FAQ-05
+bm25,U340_en,en,Let me talk to a representative 3afak,PRO-04 OPS-01,,OPS-04 FAQ-07
+bm25,U341_fr,fr,avez-vous encore du stock de casque bluetooth merci,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-03 FAQ-06 CAT-06
+bm25,U342_fr,fr,Comment modifier l'adresse email de mon compte ?,POL-06 REG-03 FAQ-07,3,FAQ-02 PRO-01 FAQ-07
+bm25,U343_en,en,Do you offer installments for a fas charger please,POL-05 FAQ-03,1,FAQ-03 POL-05 CAT-02
+bm25,U344_en,en,How do I pair my fast charger?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-04 CAT-03 CAT-01
+bm25,U345_fr,fr,Comment puis-je retourner mon montre connectée,POL-01 PRO-02 FAQ-04,2,CAT-05 POL-01 FAQ-04
+bm25,U346_fr,fr,Je veux renvoyer monmontre connectée,POL-01 PRO-02 FAQ-04,6,OPS-01 CAT-05 CAT-06
+bm25,U347_en,en,How do I change the email o nmy account?,POL-06 REG-03 FAQ-07,1,FAQ-07 POL-02 FAQ-01
+bm25,U348_en,en,I have a gift card how do I use it stp,POL-10 FAQ-08,2,FAQ-03 FAQ-08 POL-10
+bm25,U349_en,en,Is card payment secure?,POL-05 FAQ-03,1,POL-05 FAQ-03 FAQ-04
+bm25,U350_en,en,I want my data deleted,POL-06 REG-03 FAQ-07,1,FAQ-07 POL-06 REG-03
+bm25,U351_en,en,Return my mechanical keyboard,POL-01 PRO-02 FAQ-04,5,CAT-06 CAT-04 REG-04
+bm25,U352_en,en,Black Friday: what offers on tablet?,POL-10 FAQ-08,1,POL-10 CAT-06 FAQ-08
+bm25,U353_fr,fr,Y a-t-il des promotions en ce moment ?,POL-10 FAQ-08,3,FAQ-03 POL-05 POL-10
+bm25,U354_en,en,When will the USB-C cable be back in stock stp,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-06 CAT-02 CAT-01
+bm25,U355_fr,fr,un agent s'il vous plaît please,PRO-04 OPS-01,1,PRO-04 OPS-03 OPS-01
+bm25,U356_en,en,How mayn days do I have to return an item?,POL-01 PRO-02 FAQ-04,1,FAQ-04 POL-01 POL-09
+bm25,U357_en,en,What is the price of the laptop,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,FAQ-06 POL-05 POL-07
+bm25,U358_en,en,Is this smartphone compatible with iPhone?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,FAQ-06 CAT-01 CAT-04
+bm25,U359_fr,fr,J'attends le remboursement de mon casque Bluetooth,POL-02 FAQ-04,4,CAT-03 CAT-06 PRO-03
+bm25,U360_en,en,Do you offer installments for a fast charger?,POL-05 FAQ-03,1,FAQ-03 POL-05 CAT-04
+bm25,U361_en,en,Return my fast charger,POL-01 PRO-02 FAQ-04,4,CAT-04 CAT-01 CAT-02
+bm25,U362_fr,fr,Comment suis-je remboursé ?,POL-02 FAQ-04,1,FAQ-04 POL-02 FAQ-02
+bm25,U363_en,en,Nobody answers my messages I want a manager,PRO-04 OPS-01,2,FAQ-07 OPS-01 OPS-02
+bm25,U364_fr,fr,Le clavier mécanique est-il disponible ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,2,FAQ-03 CAT-04 FAQ-04
+bm25,U365_en,en,I can't log into my account,POL-06 REG-03 FAQ-07,1,POL-06 FAQ-07 FAQ-01
+bm25,U366_en,en,What's the difference between these two 24-inch monitor?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,13,REG-02 REG-03 REG-04
+bm25,U367_en,en,How do I change the email on my account?,POL-06 REG-03 FAQ-07,1,FAQ-07 POL-02 FAQ-01
+bm25,U368_en,en,Does th ewarranty cover a cracked screen,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 POL-04 CAT-06
+bm25,U369_fr,fr,Mon code promo ne fonctione pas,POL-10 FAQ-08,1,POL-10 FAQ-08 FAQ-03
+bm25,U370_en,en,The box of my tablet was open when delivered,POL-09 POL-03 FAQ-02,4,CAT-06 PRO-01 CAT-01
+bm25,U371_fr,fr,Comment je peux suivre mon colis please,PRO-01 OPS-03 FAQ-01,3,FAQ-02 OPS-02 OPS-03
+bm25,U372_fr,fr,Ce ordinateur portable est-il neuf ou reconditionné please,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,FAQ-06 CAT-02 POL-01
+bm25,U373_en,en,I want to unsubscribe from the newsletter,POL-06 REG-03 FAQ-07,1,FAQ-07 FAQ-08
+bm25,U374_en,en,How do I delete my account,POL-06 REG-03 FAQ-07,1,FAQ-07 FAQ-01 POL-06
+bm25,U375_fr,fr,Black Friday : quelles offres sur les écran 24 pouces ?,POL-10 FAQ-08,1,POL-10 FAQ-08 CAT-06
+bm25,U376_en,en,Can I change the delivery address of m yorder stp,POL-08 FAQ-01,3,FAQ-02 PRO-01 POL-08
+bm25,U377_en,en,How long is the warranty n this fast charger,POL-04 PRO-03 REG-02 FAQ-05,2,CAT-04 FAQ-05 FAQ-04
+bm25,U378_en,en,I received a damaged smartwatcha nd want to return it,POL-01 PRO-02 FAQ-04,3,PRO-03 POL-09 PRO-02
+bm25,U379_en,en,Where do I send my faulty fast charger for after-sales service 3afak,POL-04 PRO-03 REG-02 FAQ-05,1,POL-04 OPS-04 FAQ-05
+bm25,U380_en,en,how many loyalty points do i have,POL-10 FAQ-08,1,FAQ-08 POL-10 FAQ-01
+bm25,U381_fr,fr,Je n'arrive pas à me connecter à mon compte,POL-06 REG-03 FAQ-07,2,FAQ-04 FAQ-07 FAQ-02
+bm25,U382_en,en,I want to track my order,PRO-01 OPS-03 FAQ-01,1,PRO-01 FAQ-01 OPS-02
+bm25,U383_fr,fr,Passez-moi quelqu'un de reel,PRO-04 OPS-01,,REG-04 PRO-01 POL-01
+bm25,U384_en,en,how much does the smartwatch cost stp,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,5,FAQ-02 FAQ-04 POL-01
+bm25,U385_fr,fr,Mon smartphone est tombé en panne après 3 mois c'estc ouvert,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 POL-03 POL-04
+bm25,U386_en,en,Is cardpayment secure?,POL-05 FAQ-03,1,FAQ-03 POL-05 POL-06
+bm25,U387_fr,fr,"J'ai commande un cable USB-C hier, quand sera-t-il livre ?",PRO-01 OPS-03 FAQ-01,7,CAT-01 FAQ-06 CAT-06
+bm25,U388_en,en,i ordreed a power bank 12 days ago and received nothing,POL-09 POL-03 FAQ-02,1,POL-09 CAT-04 POL-02
+bm25,U389_en,en,How do I reset my wireless headphones?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-04 CAT-03 FAQ-07
+bm25,U390_fr,fr,Où envoyer mon tablette en panne pour le SAV ?,POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 OPS-04 FAQ-05
+bm25,U391_fr,fr,Comment appairer mon tablette,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 CAT-05 POL-01
+bm25,U392_en,en,what's the difference between these two smartphone please,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-01 FAQ-01 FAQ-02
+bm25,U393_en,en,"I ordered by mistake, I wnat to cancel",POL-08 FAQ-01,1,POL-08 FAQ-01 OPS-03
+bm25,U394_en,en,"I ordered a 24-inch monitor yesterday, when will it be delivered?",PRO-01 OPS-03 FAQ-01,6,REG-02 REG-03 REG-04
+bm25,U395_en,en,How do I pair my power bank svp,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-03 CAT-04 FAQ-03
+bm25,U396_fr,fr,Quels moyens de paiement acceptez-vous ?,POL-05 FAQ-03,1,FAQ-03 POL-05 POL-07
+bm25,U397_en,en,I wnat my data deleted,POL-06 REG-03 FAQ-07,1,FAQ-07 POL-06 REG-03
+bm25,U398_en,en,I want to send back my wireless mouse,POL-01 PRO-02 FAQ-04,4,CAT-04 FAQ-07 POL-03
+bm25,U399_fr,fr,Black Firday : quelles offres sur les clavier mécanique stp,POL-10 FAQ-08,1,POL-10 FAQ-08 CAT-06
+bm25,U400_en,en,How do I use a discount code?,POL-10 FAQ-08,1,FAQ-08 POL-10 FAQ-03
+bm25,U401_fr,fr,J'attends e remboursement de mon casque Bluetooth merci,POL-02 FAQ-04,4,CAT-03 CAT-06 PRO-03
+bm25,U402_en,en,Are there any promotions right now?,POL-10 FAQ-08,4,POL-06 REG-01 POL-07
+bm25,U403_fr,fr,Black Friday : quelles offres sur les câble USB-C merci,POL-10 FAQ-08,1,POL-10 CAT-06 CAT-02
+bm25,U404_fr,fr,Mon ordinateur portable est planté,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-02 POL-01 FAQ-05
+bm25,U405_fr,fr,Je conteste un prélèvement sur ma carte,POL-05 FAQ-03,1,FAQ-03 POL-10 FAQ-08
+bm25,U406_en,en,I ordered a tablet 12 days ago and received nothing,POL-09 POL-03 FAQ-02,1,POL-09 CAT-06 POL-04
+bm25,U407_en,en,How do I make a warranty claim?,POL-04 PRO-03 REG-02 FAQ-05,2,POL-09 POL-04 POL-05
+bm25,U408_fr,fr,Comment utiliser un code de réduction ?,POL-10 FAQ-08,1,FAQ-08 POL-10 CAT-03
+bm25,U409_en,en,Can I combine two promo codes?,POL-10 FAQ-08,2,FAQ-03 FAQ-08 POL-10
+bm25,U410_en,en,What personal data do you cllect?,POL-06 REG-03 FAQ-07,1,POL-06 REG-03 POL-07
+bm25,U411_fr,fr,Quand vais-je recevoir mon écouteurs sans fil,PRO-01 OPS-03 FAQ-01,5,PRO-02 CAT-03 CAT-06
+bm25,U412_en,en,"My Bluetooth speaker stopped working, is it under warranty?",POL-04 PRO-03 REG-02 FAQ-05,2,CAT-03 PRO-03 FAQ-05
+bm25,U413_fr,fr,Le tablette estarrivé endommagé,POL-09 POL-03 FAQ-02,2,CAT-06 FAQ-02 POL-03
+bm25,U414_fr,fr,Je veux que mes odnnées soient supprimées,POL-06 REG-03 FAQ-07,1,FAQ-07 CAT-03
+bm25,U415_en,en,My mechanical keyboard won't charge anymore,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-04 CAT-06 FAQ-03
+bm25,U416_fr,fr,Ma carte a été refusée au paiement,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-04
+bm25,U417_en,en,I was charged twice,POL-05 FAQ-03,1,FAQ-03 FAQ-01 PRO-04
+bm25,U418_fr,fr,Quelle est la durée de garantie de ce câble USB-C ?,POL-04 PRO-03 REG-02 FAQ-05,5,CAT-06 CAT-02 CAT-04
+bm25,U419_fr,fr,Utilisez-vous des cookies ?,POL-06 REG-03 FAQ-07,1,POL-06 FAQ-07 FAQ-08
+bm25,U420_en,en,When will my latop arrive svp,PRO-01 OPS-03 FAQ-01,7,POL-04 POL-09 FAQ-02
+bm25,U421_fr,fr,Puis-je payer à la livraison ?,POL-05 FAQ-03,2,FAQ-01 FAQ-03 FAQ-02
+bm25,U422_fr,fr,Je souhaite échangr mon ordinateur portable,POL-01 PRO-02 FAQ-04,2,CAT-02 POL-01 FAQ-05
+bm25,U423_fr,fr,Le câble USB-C est arrivé endommagé,POL-09 POL-03 FAQ-02,2,CAT-06 FAQ-02 CAT-02
+bm25,U424_fr,fr,Passez-moi quelqu'un de réel,PRO-04 OPS-01,,REG-04 PRO-01 POL-01
+bm25,U425_en,en,My mechanical keyboard is frozen,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 CAT-04 REG-04
+bm25,U426_en,en,How can I return my tablet stp,POL-01 PRO-02 FAQ-04,2,CAT-06 POL-01 FAQ-05
+bm25,U427_fr,fr,Avez-vous des codes promo ?,POL-10 FAQ-08,1,FAQ-08 FAQ-03 POL-10
+bm25,U428_en,en,How do I delete my account?,POL-06 REG-03 FAQ-07,1,FAQ-07 FAQ-01 POL-06
+bm25,U429_en,en,My mechancal keyboard won't turn on,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 CAT-04
+bm25,U430_fr,fr,"J'ai commandé un souris sans fil hier, quand sera-t-il livré please",PRO-01 OPS-03 FAQ-01,4,FAQ-06 CAT-04 FAQ-02
+bm25,U431_en,en,Where can I find the user manual for my fast charger?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-04 FAQ-08 PRO-01
+bm25,U432_en,en,How do I change my password?,POL-06 REG-03 FAQ-07,1,FAQ-07 POL-06 POL-07
+bm25,U433_en,en,I received a damaged smartwatch and want to return it,POL-01 PRO-02 FAQ-04,4,CAT-05 PRO-03 POL-09
+bm25,U434_fr,fr,Où trouver mon lien de suivi ?,PRO-01 OPS-03 FAQ-01,1,PRO-01 FAQ-08 FAQ-01
+bm25,U435_en,en,Do you offre installments for a Bluetooth speaker please,POL-05 FAQ-03,2,CAT-03 FAQ-03 CAT-02
+bm25,U436_en,en,Error when paying for orde rORD825,POL-05 FAQ-03,1,FAQ-03 FAQ-06 POL-10
+bm25,U437_fr,fr,Mon souris sans fil ne charge plus please,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,2,PRO-03 CAT-04 FAQ-01
+bm25,U438_en,en,How can I access my personal data?,POL-06 REG-03 FAQ-07,1,POL-06 FAQ-07 REG-03
+bm25,U439_en,en,"I entered the wrong address, can I fix it?",POL-08 FAQ-01,2,PRO-01 FAQ-01 FAQ-06
+bm25,U440_fr,fr,Acceptez-vous le paiement en espèces ?,POL-05 FAQ-03,1,FAQ-03 POL-05 POL-07
+bm25,U441_fr,fr,J'attends le remboursement de mon chargeur rapide,POL-02 FAQ-04,7,CAT-04 POL-09 CAT-06
+bm25,U442_en,en,Can I return an opened product?,POL-01 PRO-02 FAQ-04,2,OPS-02 PRO-02 POL-03
+bm25,U443_fr,fr,Quelle est l'autonomie de la batterie du câble USB-C ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-02 CAT-06 CAT-04
+bm25,U444_fr,fr,Comment annuler ma commande ?,POL-08 FAQ-01,1,POL-08 FAQ-01 OPS-03
+bm25,U445_fr,fr,"Je me suis trompé d'adresse, puis-je la corriger ?",POL-08 FAQ-01,2,FAQ-02 FAQ-01 POL-03
+bm25,U446_en,en,I want to send back my Bluetooth speaker,POL-01 PRO-02 FAQ-04,6,CAT-03 PRO-03 FAQ-07
+bm25,U447_en,en,"My payment was declined, why?",POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-01
+bm25,U448_fr,fr,Puis-je modifier l'adresse de livraison de ma commande ?,POL-08 FAQ-01,2,FAQ-02 FAQ-01 PRO-01
+dense,U001_en,en,When are the sales?,POL-10 FAQ-08,2,POL-07 POL-10 POL-04
+dense,U002_fr,fr,Quand vis-je être remboursé stp,POL-02 FAQ-04,1,POL-02 FAQ-03 POL-05
+dense,U003_en,en,When will Iget my refund 3afak,POL-02 FAQ-04,1,FAQ-04 POL-02 POL-05
+dense,U004_fr,fr,Le bluetooth de mon écouteurs sans fil ne se connecte plus,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-03 PRO-03 FAQ-07
+dense,U005_en,en,My refund hasn't shown up on my card,POL-02 FAQ-04,1,FAQ-04 POL-02 FAQ-03
+dense,U006_fr,fr,Je veux un échange sous garantie pour mon écran 24 pouces svp,POL-04 PRO-03 REG-02 FAQ-05,2,CAT-06 POL-04 FAQ-05
+dense,U007_fr,fr,Mon remboursement n'est pas arrivé sur ma carte,POL-02 FAQ-04,1,POL-02 FAQ-03 FAQ-04
+dense,U008_fr,fr,"mon paiement a ete refuse, pourquoi ?",POL-05 FAQ-03,1,FAQ-03 FAQ-04 POL-05
+dense,U009_fr,fr,"Mon ordinateur portable ne fonctionne plus, il est sous garantie 3afak",POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 POL-04 CAT-02
+dense,U010_fr,fr,"Batterie de mon powerbank défectueuse, garantie merci",POL-04 PRO-03 REG-02 FAQ-05,1,POL-04 FAQ-05 PRO-03
+dense,U011_en,en,I want a warranty exchange for my power bank,POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 CAT-04 CAT-01
+dense,U012_en,en,Is there a deal on mechanical keyboard?,POL-10 FAQ-08,4,CAT-06 CAT-02 POL-07
+dense,U013_fr,fr,Acceptez-vous les cartes isa et Mastercard merci,POL-05 FAQ-03,1,FAQ-03 POL-05 PRO-04
+dense,U014_en,en,"Defective batery on my laptop, warranty?",POL-04 PRO-03 REG-02 FAQ-05,2,CAT-04 POL-04 CAT-02
+dense,U015_fr,fr,Le carton de mon ontre connectée était ouvert à la livraison,POL-09 POL-03 FAQ-02,1,POL-03 POL-01 OPS-03
+dense,U016_en,en,The box of my mechanical keyboard was open when delivered,POL-09 POL-03 FAQ-02,1,POL-03 POL-01 CAT-06
+dense,U017_fr,fr,Quel ordinateur portable me recommandez-vous pour un budget limité ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-02 CAT-04 CAT-01
+dense,U018_en,en,My package was delivered to the wrong address,POL-09 POL-03 FAQ-02,1,POL-03 POL-09 FAQ-02
+dense,U019_fr,fr,Comment changer mon mot de passe svp,POL-06 REG-03 FAQ-07,1,FAQ-07 REG-03 PRO-03
+dense,U020_fr,fr,Comment annuler ma commande,POL-08 FAQ-01,1,POL-08 FAQ-01 PRO-02
+dense,U021_fr,fr,mon ordinateu rportable ne s'allume plus,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,2,PRO-03 CAT-02 FAQ-07
+dense,U022_fr,fr,pouvez-vous me conseiller un smartphone our le gaming ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-01 CAT-02 CAT-04
+dense,U023_fr,fr,Comment acceder a mes donnees personnelles ?,POL-06 REG-03 FAQ-07,1,FAQ-07 REG-03 POL-06
+dense,U024_fr,fr,Proposez-vous le paiement en 3 fois opur un powerbank ?,POL-05 FAQ-03,1,FAQ-03 POL-05 PRO-02
+dense,U025_en,en,How do I pay for my order?,POL-05 FAQ-03,2,FAQ-01 FAQ-03 PRO-01
+dense,U026_fr,fr,Comment puis-je retourner mon montre connectée ?,POL-01 PRO-02 FAQ-04,2,CAT-05 PRO-02 FAQ-07
+dense,U027_en,en,My card is blocked on your site 3afak,POL-05 FAQ-03,1,FAQ-03 OPS-03 FAQ-07
+dense,U028_fr,fr,Passez-moi un agent humain,PRO-04 OPS-01,1,PRO-04 OPS-01 OPS-02
+dense,U029_en,en,do you offer installments for awireless mouse?,POL-05 FAQ-03,3,CAT-04 CAT-02 POL-05
+dense,U030_en,en,How long does a refund take,POL-02 FAQ-04,1,FAQ-04 PRO-02 POL-02
+dense,U031_fr,fr,je veuxr envoyer mon ordinateur portable,POL-01 PRO-02 FAQ-04,9,CAT-02 CAT-04 FAQ-07
+dense,U032_fr,fr,Le montant débité est incorrect,POL-05 FAQ-03,1,FAQ-03 POL-10 POL-09
+dense,U033_en,en,My payment won't go trhough,POL-05 FAQ-03,1,FAQ-03 POL-05 PRO-01
+dense,U034_en,en,The bo of my tablet was open when delivered,POL-09 POL-03 FAQ-02,1,POL-03 CAT-06 POL-01
+dense,U035_en,en,Put me through to a real person,PRO-04 OPS-01,3,FAQ-07 OPS-02 PRO-04
+dense,U036_fr,fr,"J'ai commande par erreur, je veux annuler",POL-08 FAQ-01,1,FAQ-01 OPS-03 POL-08
+dense,U037_en,en,Payment failed but I was charged,POL-05 FAQ-03,1,FAQ-03 PRO-01 FAQ-04
+dense,U038_en,en,"defective abttery on my 24-inch monitor, warranty?",POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 PRO-03 POL-04
+dense,U039_en,en,Still no refund,POL-02 FAQ-04,1,POL-02 FAQ-04 FAQ-02
+dense,U040_fr,fr,Je veux un échange sous garantie pour mon ordinateur portable,POL-04 PRO-03 REG-02 FAQ-05,2,CAT-02 PRO-03 CAT-04
+dense,U041_en,en,How can I access m ypersonal data?,POL-06 REG-03 FAQ-07,1,REG-03 POL-06 FAQ-07
+dense,U042_fr,fr,Comment accéder à mes données personnelles ?,POL-06 REG-03 FAQ-07,1,FAQ-07 POL-06 REG-03
+dense,U043_fr,fr,Je souhaite échanger mon powerbank,POL-01 PRO-02 FAQ-04,4,PRO-03 FAQ-07 REG-03
+dense,U044_fr,fr,où est mon clavier mécanique svp,PRO-01 OPS-03 FAQ-01,9,FAQ-05 FAQ-07 CAT-06
+dense,U045_en,en,Has my refund been processed,POL-02 FAQ-04,1,FAQ-04 POL-02 POL-05
+dense,U046_en,en,How do I reset my tablet?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 FAQ-07 PRO-02
+dense,U047_fr,fr,mon colis a ete livre au mauvais endroit,POL-09 POL-03 FAQ-02,1,FAQ-02 POL-09 PRO-02
+dense,U048_fr,fr,Où trouver le mode d'emploi de mon écran2 4 pouces stp,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,3,OPS-02 PRO-01 CAT-06
+dense,U049_fr,fr,Quand vais-je être remboursé ?,POL-02 FAQ-04,1,FAQ-04 FAQ-03 FAQ-02
+dense,U050_en,en,I want to send back my smartwatch,POL-01 PRO-02 FAQ-04,2,CAT-05 PRO-02 POL-01
+dense,U051_en,en,How do I pay for m order?,POL-05 FAQ-03,2,FAQ-01 FAQ-03 PRO-01
+dense,U052_en,en,"I ordered by mistake, I want to cancel",POL-08 FAQ-01,1,POL-08 POL-10 FAQ-01
+dense,U053_en,en,Is the 24-inch monitor waterproof,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-05 CAT-03 POL-04
+dense,U054_fr,fr,Où envoyer mon ordinateur portable en panne pour le SAV ?,POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 FAQ-05 PRO-04
+dense,U055_en,en,How long is the warranty on this fast charger,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 CAT-04 REG-02
+dense,U056_fr,fr,Mon powerbank ne s'allume plus,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,3,PRO-03 FAQ-07 CAT-04
+dense,U057_en,en,Is this tablet compatible with iPhone?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-05 CAT-06 CAT-04
+dense,U058_fr,fr,Le smartphone est arrivé endommagé,POL-09 POL-03 FAQ-02,2,PRO-03 POL-09 CAT-01
+dense,U059_fr,fr,Le bluetooth de mon ordinateur portable ne se connecte plus,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-03 PRO-03 FAQ-07
+dense,U060_fr,fr,Mon écouteurs sans fil redémarre tout seul,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,2,PRO-03 CAT-03 PRO-02
+dense,U061_en,en,My power bank is frozen,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-04 POL-04 CAT-01
+dense,U062_en,en,I want to send back my laptop 3afak,POL-01 PRO-02 FAQ-04,2,CAT-02 PRO-02 CAT-04
+dense,U063_fr,fr,Un agent s'il vous plaît,PRO-04 OPS-01,1,PRO-04 OPS-02 OPS-01
+dense,U064_fr,fr,J'ai oublié mon mot de passe,POL-06 REG-03 FAQ-07,1,FAQ-07 REG-03 FAQ-01
+dense,U065_fr,fr,Le paiement par carte est-il sécurisé ?,POL-05 FAQ-03,1,POL-05 FAQ-03 FAQ-04
+dense,U066_fr,fr,Quand vais-je recevoir mon clavier mécanique merci,PRO-01 OPS-03 FAQ-01,4,PRO-02 POL-01 FAQ-05
+dense,U067_fr,fr,Quelles donnees personnelles colelctez-vous ?,POL-06 REG-03 FAQ-07,1,REG-03 POL-07 POL-06
+dense,U068_en,en,How can I return my Bluetooth speaker,POL-01 PRO-02 FAQ-04,2,CAT-03 PRO-02 POL-01
+dense,U069_fr,fr,Combien coûte le écran 24 pouces ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-06 POL-04 CAT-02
+dense,U070_en,en,When will my wireless mouse arrive?,PRO-01 OPS-03 FAQ-01,4,CAT-04 CAT-06 FAQ-05
+dense,U071_fr,fr,Je préfère parler à une vraie personne,PRO-04 OPS-01,3,OPS-02 REG-04 PRO-04
+dense,U072_en,en,I want to speak to a humana gent stp,PRO-04 OPS-01,1,PRO-04 OPS-01 OPS-02
+dense,U073_en,en,How long is the warranty on this fast charger?,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 CAT-04 REG-02
+dense,U074_fr,fr,"J'ai commandé un tablette hier, quand sera-t-il livré ?",PRO-01 OPS-03 FAQ-01,2,FAQ-02 FAQ-01 CAT-06
+dense,U075_fr,fr,Pouvez-vou sme conseiller un casque Bluetooth pour le gaming ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-03 CAT-04 PRO-03
+dense,U076_fr,fr,"Mon écran 24 pouces ne fonctionne plus, il est sous garantie ?",POL-04 PRO-03 REG-02 FAQ-05,1,POL-04 FAQ-05 CAT-06
+dense,U077_fr,fr,Où envoyer mon câble USB-C en panne pour le SAV ?,POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 CAT-04 CAT-02
+dense,U078_fr,fr,Comment utiliser un code de reduction ?,POL-10 FAQ-08,1,POL-10 FAQ-08 OPS-04
+dense,U079_en,en,Black Friday: what offers on wireless mouse?,POL-10 FAQ-08,2,CAT-04 POL-10 CAT-06
+dense,U080_fr,fr,Quand le ordinateur portable sera-t-il de nouveau en stock ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-02 CAT-04 FAQ-05
+dense,U081_en,en,I'm waiting for the refund for my wireless headphones,POL-02 FAQ-04,2,CAT-03 FAQ-04 PRO-03
+dense,U082_fr,fr,je veux parler a un responsable,PRO-04 OPS-01,1,OPS-01 PRO-04 OPS-02
+dense,U083_fr,fr,Le bluetooth de mon tablette ne se connecte plus please,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 CAT-03 PRO-03
+dense,U084_en,en,Do you offer installments for a mechanical keyboard?,POL-05 FAQ-03,2,CAT-02 POL-05 CAT-06
+dense,U085_fr,fr,Où est mon écouteurs sans fil ?,PRO-01 OPS-03 FAQ-01,6,CAT-03 FAQ-06 CAT-06
+dense,U086_fr,fr,Où est mon clavier mécanique ?,PRO-01 OPS-03 FAQ-01,5,CAT-06 CAT-04 FAQ-07
+dense,U087_en,en,My laptop won't charge anymore 3afak,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-04 POL-04 CAT-02
+dense,U088_en,en,Do you offer installments for a Bluetooth speaker?,POL-05 FAQ-03,6,CAT-03 FAQ-06 CAT-06
+dense,U089_en,en,Do you have any promo codes please,POL-10 FAQ-08,1,POL-10 FAQ-08 FAQ-03
+dense,U090_en,en,The amount charged is wrong,POL-05 FAQ-03,2,POL-03 FAQ-03 POL-10
+dense,U091_fr,fr,Comment je peux suivre mon colis ?,PRO-01 OPS-03 FAQ-01,2,FAQ-02 FAQ-01 PRO-01
+dense,U092_en,en,Can I change the delivery address of my order?,POL-08 FAQ-01,3,FAQ-02 PRO-01 POL-08
+dense,U093_fr,fr,Pouvez-vous me donner le numéro de suivi de ma commande ?,PRO-01 OPS-03 FAQ-01,1,FAQ-01 PRO-01 OPS-03
+dense,U094_en,en,Do you accept Visa and Mastercard?,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-07
+dense,U095_en,en,Is there a deal on smartwatch,POL-10 FAQ-08,9,CAT-05 CAT-01 CAT-06
+dense,U096_en,en,Can you transfer me to a human merci,PRO-04 OPS-01,1,OPS-01 OPS-02 FAQ-07
+dense,U097_en,en,I want a warranty exchange for my fast charger,POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 CAT-04 FAQ-05
+dense,U098_en,en,Can I pay cash on delivery?,POL-05 FAQ-03,1,POL-05 FAQ-03 FAQ-04
+dense,U099_fr,fr,Est-ce que ma commande a été expédiée,PRO-01 OPS-03 FAQ-01,1,FAQ-01 PRO-01 POL-03
+dense,U100_en,en,I want to get my 24-inch monitor repaired under warranty merci,POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 FAQ-05 CAT-06
+dense,U101_fr,fr,Le câble USB-C ne me convient pas je voudrais le retourner please,POL-01 PRO-02 FAQ-04,1,POL-01 CAT-04 PRO-03
+dense,U102_en,en,How do I cancel my order?,POL-08 FAQ-01,1,POL-08 FAQ-01 POL-10
+dense,U103_fr,fr,Le wifi de mon tablette ne marche pas,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 PRO-03 FAQ-05
+dense,U104_fr,fr,Je ne veux pas parler à un robot,PRO-04 OPS-01,7,REG-03 OPS-02 PRO-02
+dense,U105_en,en,I haven't received my refund yet,POL-02 FAQ-04,1,FAQ-04 POL-02 FAQ-02
+dense,U106_en,en,"Defective battery on my 24-inch monitor, warranty?",POL-04 PRO-03 REG-02 FAQ-05,1,POL-04 FAQ-05 CAT-06
+dense,U107_en,en,Black Friday: what offers on tablet please,POL-10 FAQ-08,2,CAT-06 POL-10 OPS-04
+dense,U108_fr,fr,Je veux que mes données soient supprimées,POL-06 REG-03 FAQ-07,1,FAQ-07 REG-03 POL-06
+dense,U109_fr,fr,où envoyer mon câble usb-c en panne pour le sav,POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 FAQ-05 PRO-04
+dense,U110_en,en,My tablet won't charge anymore,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 POL-04 FAQ-03
+dense,U111_en,en,do you offer installments for a mechaical keyboard?,POL-05 FAQ-03,2,CAT-02 POL-05 CAT-04
+dense,U112_en,en,How do I get my invoice?,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-05
+dense,U113_fr,fr,Mon paiement ne passe pas merci,POL-05 FAQ-03,1,FAQ-03 FAQ-04 POL-05
+dense,U114_en,en,Where do I send my faulty laptop for after-sales service?,POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 FAQ-05 CAT-02
+dense,U115_fr,fr,Est-il encore possible d'annuler ma commande ?,POL-08 FAQ-01,1,FAQ-01 POL-08 FAQ-07
+dense,U116_en,en,My payment won't go through,POL-05 FAQ-03,1,FAQ-03 PRO-01 POL-05
+dense,U117_fr,fr,Je n'ai pas encore recu mon remboursement,POL-02 FAQ-04,1,FAQ-04 POL-02 FAQ-03
+dense,U118_en,en,I want to talk to a manager merci,PRO-04 OPS-01,1,OPS-01 OPS-02 POL-07
+dense,U119_fr,fr,Je veux renvoyer mon montre connectée,POL-01 PRO-02 FAQ-04,3,CAT-05 FAQ-07 POL-01
+dense,U120_fr,fr,quand le écouteurs sans fil sera-t-il de nouveau en stock please,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-03 FAQ-05 FAQ-06
+dense,U121_en,en,Where can I find my tracking link?,PRO-01 OPS-03 FAQ-01,1,FAQ-01 PRO-01 FAQ-02
+dense,U122_fr,fr,Puis-je payer par virement bancaire ?,POL-05 FAQ-03,1,FAQ-03 FAQ-04 POL-02
+dense,U123_fr,fr,Mon écran 24 pouces ne fonctionne plus il est sous garantie stp,POL-04 PRO-03 REG-02 FAQ-05,1,POL-04 CAT-06 PRO-03
+dense,U124_fr,fr,Je souhaite échanger mon écouteurs sans fil merci,POL-01 PRO-02 FAQ-04,4,PRO-03 CAT-03 POL-10
+dense,U125_fr,fr,Peut-on payer en plusieurs fois,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-04
+dense,U126_fr,fr,Proposez-vous le paiement en 3 fois pour un powerbank ?,POL-05 FAQ-03,1,FAQ-03 POL-05 PRO-02
+dense,U127_fr,fr,Avez-vous le powerbank en noir ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,2,PRO-03 CAT-02 CAT-04
+dense,U128_fr,fr,J'attends le remboursement de mon ordinateur portable,POL-02 FAQ-04,4,CAT-02 FAQ-07 PRO-03
+dense,U129_fr,fr,Le paiement a échoué mais j'ai été débité,POL-05 FAQ-03,1,FAQ-03 FAQ-04 POL-09
+dense,U130_fr,fr,Comment appairer mon souris sans fil ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-04 CAT-06 CAT-03
+dense,U131_fr,fr,Proposez-vous le paiement en 3 fois pour un casque Bluetooth,POL-05 FAQ-03,2,CAT-03 POL-05 FAQ-03
+dense,U132_en,en,Can I get a invoice for my company please,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-05
+dense,U133_en,en,How can I return my tablet?,POL-01 PRO-02 FAQ-04,2,CAT-06 PRO-02 POL-01
+dense,U134_en,en,I ordered a fast charger 12 days ago and received nothing,POL-09 POL-03 FAQ-02,4,FAQ-01 FAQ-03 PRO-04
+dense,U135_en,en,The amount harged is wrong,POL-05 FAQ-03,3,POL-09 POL-03 POL-05
+dense,U136_fr,fr,ma promotion n'a pas été appliquée merci,POL-10 FAQ-08,1,FAQ-08 POL-10 POL-02
+dense,U137_fr,fr,Comment supprimer mon compte stp,POL-06 REG-03 FAQ-07,1,FAQ-07 REG-03 FAQ-03
+dense,U138_en,en,How can I return my power bank please,POL-01 PRO-02 FAQ-04,1,PRO-02 CAT-04 POL-01
+dense,U139_fr,fr,puis-je ajouter un article a ma commande ?,POL-08 FAQ-01,1,FAQ-01 PRO-01 POL-08
+dense,U140_fr,fr,Mon tablette ne charge plus,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 POL-04 PRO-02
+dense,U141_fr,fr,Je n'ai pas encore reçu mon remboursement,POL-02 FAQ-04,1,POL-02 FAQ-04 FAQ-03
+dense,U142_fr,fr,Puis-je cumuler deux codes promo ?,POL-10 FAQ-08,1,FAQ-08 FAQ-03 POL-10
+dense,U143_fr,fr,Mon paiement ne passe pas,POL-05 FAQ-03,1,FAQ-03 FAQ-07 FAQ-04
+dense,U144_fr,fr,Ma carte est bloquée sur votre site,POL-05 FAQ-03,1,FAQ-03 FAQ-07 OPS-02
+dense,U145_en,en,"Nobody answers my messages, I want a manager",PRO-04 OPS-01,1,PRO-04 OPS-02 OPS-01
+dense,U146_fr,fr,"J'ai commandé par erreur, je veux annuler",POL-08 FAQ-01,1,FAQ-01 OPS-02 OPS-03
+dense,U147_fr,fr,Le carton de mon souris sans fil était ouvert à la livraison,POL-09 POL-03 FAQ-02,5,PRO-02 CAT-06 POL-01
+dense,U148_en,en,My mechanical keyboard won't turn on,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,2,PRO-03 CAT-02 OPS-02
+dense,U149_fr,fr,Je veux prler à un conseiller,PRO-04 OPS-01,2,OPS-02 PRO-04 OPS-01
+dense,U150_fr,fr,J'ai commandé un smartphone il y a 12 jours et je n'ai rien reçu,POL-09 POL-03 FAQ-02,4,FAQ-01 CAT-01 POL-01
+dense,U151_en,en,How can I track my parcel?,PRO-01 OPS-03 FAQ-01,3,FAQ-02 OPS-02 PRO-01
+dense,U152_fr,fr,Le wifi de mon powerbank ne marche pas,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,3,PRO-03 FAQ-07 CAT-04
+dense,U153_fr,fr,J'a icommandé un smartphone il y a 12 jours et je n'ai rien reçu,POL-09 POL-03 FAQ-02,10,FAQ-01 POL-01 FAQ-08
+dense,U154_fr,fr,Mon code promo ne fonctionne pas,POL-10 FAQ-08,1,FAQ-08 POL-10 PRO-02
+dense,U155_fr,fr,Puis-je payer a la livraison stp,POL-05 FAQ-03,2,FAQ-01 FAQ-03 POL-05
+dense,U156_fr,fr,Le clavier mécanique est arrivé endommagé,POL-09 POL-03 FAQ-02,2,PRO-03 POL-09 FAQ-05
+dense,U157_en,en,When will my laptop arrive?,PRO-01 OPS-03 FAQ-01,2,CAT-02 FAQ-01 CAT-04
+dense,U158_fr,fr,Ce câble USB-C est-il compatible avec iPhone ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-03 CAT-04 CAT-06
+dense,U159_en,en,I want to talk to a manager,PRO-04 OPS-01,1,OPS-01 PRO-04 REG-03
+dense,U160_en,en,The box of my mechanical keyboard was open when delivered svp,POL-09 POL-03 FAQ-02,1,POL-03 PRO-02 FAQ-02
+dense,U161_fr,fr,"J'ai reçu un ordinateur portable défectueux, je veux le renvoyer",POL-01 PRO-02 FAQ-04,2,CAT-02 POL-01 PRO-03
+dense,U162_fr,fr,Je souhaite échanger mon souris sans fil,POL-01 PRO-02 FAQ-04,3,PRO-03 CAT-06 PRO-02
+dense,U163_en,en,Can I pay in installments?,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-01
+dense,U164_en,en,Can you transfer me to a human?,PRO-04 OPS-01,1,OPS-01 OPS-02 PRO-04
+dense,U165_en,en,Payment faield but I was charged,POL-05 FAQ-03,1,FAQ-03 FAQ-04 POL-05
+dense,U166_fr,fr,Ma commande OD664 n'est toujours pas arrivée,POL-09 POL-03 FAQ-02,4,PRO-01 FAQ-01 OPS-03
+dense,U167_fr,fr,Le powerbank est-il étanche 3afak,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-03 CAT-04 CAT-05
+dense,U168_fr,fr,Quand vais-je recevoir mon écouteurs sans fil ?,PRO-01 OPS-03 FAQ-01,5,CAT-03 PRO-02 FAQ-02
+dense,U169_en,en,Can I get an invoice for my company?,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-05
+dense,U170_fr,fr,Y a-t-il une promo sur les montre connectee ?,POL-10 FAQ-08,1,POL-10 CAT-05 FAQ-08
+dense,U171_fr,fr,Mon powerbank chauffe beaucoup,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-04 PRO-03 CAT-01
+dense,U172_fr,fr,Accetpez-vous le paiement en espèces ?,POL-05 FAQ-03,2,FAQ-04 FAQ-03 FAQ-08
+dense,U173_fr,fr,Puis-je retourner un article ouvert svp,POL-01 PRO-02 FAQ-04,1,POL-01 REG-01 PRO-02
+dense,U174_en,en,Black Friday: what offers on wireless mouse 3afak,POL-10 FAQ-08,2,CAT-06 POL-10 CAT-04
+dense,U175_en,en,what payment methods do youaccept?,POL-05 FAQ-03,1,FAQ-03 POL-07 POL-05
+dense,U176_fr,fr,J'ai une carte cadeau commentl'utiliser,POL-10 FAQ-08,1,FAQ-08 POL-10 FAQ-03
+dense,U177_en,en,I want to track my order stp,PRO-01 OPS-03 FAQ-01,1,FAQ-01 PRO-01 OPS-02
+dense,U178_en,en,I'm waiting for the refund for my USB-C cable,POL-02 FAQ-04,3,CAT-04 POL-01 FAQ-04
+dense,U179_fr,fr,Avez-vous une réduction pour les étudiants ?,POL-10 FAQ-08,1,POL-10 FAQ-08 FAQ-04
+dense,U180_fr,fr,Comment puis-je retourner mon powerbank ?,POL-01 PRO-02 FAQ-04,1,PRO-02 FAQ-07 FAQ-04
+dense,U181_fr,fr,Mon montre connectée redémarre tout seul,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-05 FAQ-07 PRO-03
+dense,U182_en,en,The bluetooth on my USB-C cable won't connect,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 CAT-03 PRO-03
+dense,U183_fr,fr,Batterie de mon montre connectée défectueuse garantie 3afak,POL-04 PRO-03 REG-02 FAQ-05,1,POL-04 PRO-03 CAT-04
+dense,U184_en,en,The box of my smartphone was open when dleivered,POL-09 POL-03 FAQ-02,4,CAT-01 POL-01 POL-04
+dense,U185_fr,fr,Ce écran 24 pouces est-il compatible avec iPhone ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-05 FAQ-06 CAT-06
+dense,U186_en,en,I want to dispute a charge on my card,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-07
+dense,U187_en,en,It's been 10 days and nothing arrived,POL-09 POL-03 FAQ-02,6,FAQ-01 FAQ-04 PRO-04
+dense,U188_fr,fr,Quel odrinateur portable me recommandez-vous pour un budget limité ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-02 FAQ-06 CAT-06
+dense,U189_en,en,The wifi on my laptop doesn't work,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-02 CAT-04 PRO-03
+dense,U190_fr,fr,Quels moyens de paiement acceptez-vous,POL-05 FAQ-03,1,FAQ-03 POL-07 POL-05
+dense,U191_fr,fr,Je n'arrive pas à me connecter à mon compte 3afak,POL-06 REG-03 FAQ-07,1,FAQ-07 REG-03 OPS-02
+dense,U192_fr,fr,Comment suis-je rembourse ?,POL-02 FAQ-04,1,FAQ-04 POL-02 FAQ-02
+dense,U193_fr,fr,Comment faire jouer la garantie,POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 REG-02 FAQ-05
+dense,U194_fr,fr,J'ai été débité deux fois pour la même commande,POL-05 FAQ-03,2,FAQ-01 FAQ-03 FAQ-05
+dense,U195_en,en,Has my package been shipped?,PRO-01 OPS-03 FAQ-01,4,FAQ-02 POL-09 POL-03
+dense,U196_en,en,When will I get my refund?,POL-02 FAQ-04,1,FAQ-04 POL-02 OPS-02
+dense,U197_en,en,I want to get my fast charger repaired under warranty,POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 FAQ-05 POL-04
+dense,U198_fr,fr,Black Friday : quelles offres sur les ecran 24 pouces merci,POL-10 FAQ-08,1,POL-10 POL-04 FAQ-08
+dense,U199_en,en,Does the warranty cover a cracked screen?,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 CAT-06 POL-04
+dense,U200_fr,fr,J'ai commandé un tablette il y a 12 jours et je n'ai rien reçu,POL-09 POL-03 FAQ-02,6,FAQ-01 CAT-06 POL-01
+dense,U201_en,en,I received a damaged wireless mouse and want to return it,POL-01 PRO-02 FAQ-04,2,PRO-03 POL-01 FAQ-04
+dense,U202_fr,fr,Où trouver le mode d'emploi de mon écran 24 pouces ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,2,OPS-02 CAT-06 FAQ-01
+dense,U203_fr,fr,Combien de temps pour un remboursement ?,POL-02 FAQ-04,1,FAQ-04 POL-05 POL-02
+dense,U204_fr,fr,quelle est la duree de garantie de ce cable usb-c ?,POL-04 PRO-03 REG-02 FAQ-05,2,CAT-04 FAQ-05 REG-02
+dense,U205_en,en,"I ordered a smartwatch yesterday, when will it be delivered?",PRO-01 OPS-03 FAQ-01,2,FAQ-02 FAQ-01 CAT-05
+dense,U206_fr,fr,Y a-t-il une étiquette de retour ?,POL-01 PRO-02 FAQ-04,1,FAQ-04 POL-01 PRO-02
+dense,U207_fr,fr,quelle est la durée de garantie de ce clavier mécanique,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 CAT-03 REG-02
+dense,U208_fr,fr,Avez-vous le montre connectee en noir ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-05 CAT-04 FAQ-07
+dense,U209_en,en,Can I pay cash on delivery,POL-05 FAQ-03,1,POL-05 FAQ-03 FAQ-04
+dense,U210_en,en,how do i start a return 3afak,POL-01 PRO-02 FAQ-04,1,PRO-02 FAQ-04 POL-01
+dense,U211_en,en,How do I reset my tablet,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 FAQ-07 PRO-02
+dense,U212_fr,fr,Ma carte a ete refusee au paiement merci,POL-05 FAQ-03,1,FAQ-03 FAQ-04 OPS-03
+dense,U213_fr,fr,Le montant dbite est incorrect,POL-05 FAQ-03,3,OPS-02 OPS-01 FAQ-03
+dense,U214_en,en,"My wireless headphones broke after 3 months, is it covered?",POL-04 PRO-03 REG-02 FAQ-05,2,CAT-03 FAQ-05 POL-04
+dense,U215_en,en,My wireless mouse is frozen,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-04 PRO-03 POL-04
+dense,U216_en,en,I forgot my password,POL-06 REG-03 FAQ-07,1,FAQ-07 REG-03 OPS-02
+dense,U217_fr,fr,Mon colis est perdu,POL-09 POL-03 FAQ-02,1,FAQ-02 POL-09 POL-03
+dense,U218_en,en,How do I start a return?,POL-01 PRO-02 FAQ-04,1,PRO-02 POL-01 FAQ-04
+dense,U219_fr,fr,Est-il encoe possible d'annuler ma commande,POL-08 FAQ-01,1,POL-08 FAQ-01 FAQ-07
+dense,U220_fr,fr,mon montre connectée redémarre tout seul please,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-05 FAQ-07 PRO-03
+dense,U221_en,en,My promotion wasn't applied,POL-10 FAQ-08,1,FAQ-08 POL-10 OPS-02
+dense,U222_en,en,Do you have a loyalty program?,POL-10 FAQ-08,1,POL-10 FAQ-08 POL-04
+dense,U223_fr,fr,Mon colis est arrivé acssé,POL-09 POL-03 FAQ-02,1,FAQ-02 OPS-03 POL-09
+dense,U224_fr,fr,Comment puis-je retourner mon smartphone svp,POL-01 PRO-02 FAQ-04,1,PRO-02 POL-01 CAT-01
+dense,U225_fr,fr,où est mon chargeur rapide,PRO-01 OPS-03 FAQ-01,9,CAT-04 CAT-06 CAT-01
+dense,U226_fr,fr,Quel est le prix du écran 24 pouces ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-06 POL-04 CAT-02
+dense,U227_en,en,I ordered a 24-inch monitor 12 days ago and received nothing,POL-09 POL-03 FAQ-02,3,FAQ-01 FAQ-03 POL-09
+dense,U228_en,en,I received a damaged laptop and want to return it merci,POL-01 PRO-02 FAQ-04,2,CAT-02 FAQ-04 PRO-03
+dense,U229_fr,fr,Combien de jours pour retourner un produit,POL-01 PRO-02 FAQ-04,1,FAQ-04 POL-09 POL-07
+dense,U230_fr,fr,Comment changer mon mot de passe ?,POL-06 REG-03 FAQ-07,1,FAQ-07 FAQ-08 REG-03
+dense,U231_fr,fr,Puis-je cumuler deux codes promo,POL-10 FAQ-08,1,FAQ-08 FAQ-03 POL-10
+dense,U232_fr,fr,mon remboursement n'est pas arrivé sur ma carte svp,POL-02 FAQ-04,1,POL-02 FAQ-03 FAQ-04
+dense,U233_en,en,I'd like to exchange my laptop,POL-01 PRO-02 FAQ-04,4,CAT-02 CAT-04 CAT-06
+dense,U234_fr,fr,Quand vais-je recevoir mon smartphone ?,PRO-01 OPS-03 FAQ-01,7,CAT-01 FAQ-05 POL-01
+dense,U235_fr,fr,j'ai ublié mon mot de passe,POL-06 REG-03 FAQ-07,1,FAQ-07 REG-03 FAQ-05
+dense,U236_fr,fr,Comment payer ma commande 3afak,POL-05 FAQ-03,1,POL-05 FAQ-03 FAQ-01
+dense,U237_en,en,I want to get my 24-inch monitor repaired under warranty,POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 FAQ-05 CAT-06
+dense,U238_fr,fr,Comment puis-je retourner mon casque Bluetooth 3afak,POL-01 PRO-02 FAQ-04,2,CAT-03 POL-01 PRO-02
+dense,U239_en,en,What's the difference between these two wireless headphones?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-03 CAT-05 CAT-06
+dense,U240_en,en,What are the specs of this USB-C cable?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-06 CAT-04 CAT-02
+dense,U241_fr,fr,Le remboursement est-il fait ?,POL-02 FAQ-04,2,FAQ-08 FAQ-04 POL-02
+dense,U242_en,en,How many loyalty points do I have?,POL-10 FAQ-08,1,FAQ-08 POL-10 POL-03
+dense,U243_en,en,I ordered a fast charger 12 days ago and received nothing svp,POL-09 POL-03 FAQ-02,3,FAQ-01 FAQ-03 POL-09
+dense,U244_fr,fr,Je veux parler à un conseiller,PRO-04 OPS-01,2,OPS-02 PRO-04 OPS-01
+dense,U245_fr,fr,Pouvez-vous me conseiller un casque Bluetooth pour le gaming,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-03 CAT-04 PRO-03
+dense,U246_en,en,How long does a refund take?,POL-02 FAQ-04,1,FAQ-04 PRO-02 POL-02
+dense,U247_en,en,My apyment was declined why,POL-05 FAQ-03,1,FAQ-03 POL-10 FAQ-08
+dense,U248_en,en,My wireless headphones gets very hot,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-03 PRO-03 CAT-04
+dense,U249_en,en,I'd like to exchange my wireless headphones svp,POL-01 PRO-02 FAQ-04,10,CAT-03 PRO-03 CAT-05
+dense,U250_fr,fr,J'ai commandé un powerbank hier quand sera-t-il livré,PRO-01 OPS-03 FAQ-01,2,FAQ-02 FAQ-01 FAQ-05
+dense,U251_fr,fr,"Le souris sans fil ne me convient pas, je voudrais le retourner",POL-01 PRO-02 FAQ-04,1,PRO-02 PRO-03 POL-01
+dense,U252_en,en,My card was declined at checkout,POL-05 FAQ-03,1,FAQ-03 POL-10 FAQ-04
+dense,U253_en,en,The wifi on my laptop doesn't work please,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-02 PRO-03 CAT-04
+dense,U254_en,en,I don't want to talk to a bot,PRO-04 OPS-01,2,OPS-02 OPS-01 REG-03
+dense,U255_en,en,I'd rather speak to a real person,PRO-04 OPS-01,2,OPS-02 PRO-04 FAQ-07
+dense,U256_fr,fr,Le carton de mon ordinateur portable etait ouvert a la livraison 3afak,POL-09 POL-03 FAQ-02,2,PRO-02 POL-09 POL-03
+dense,U257_fr,fr,Le remboursement est-ilf ait ?,POL-02 FAQ-04,1,POL-02 FAQ-04 FAQ-08
+dense,U258_fr,fr,Le livreur n'est psa venu,POL-09 POL-03 FAQ-02,2,PRO-01 FAQ-02 FAQ-01
+dense,U259_fr,fr,Y a--til une promo sur les montre connectée,POL-10 FAQ-08,1,POL-10 CAT-05 FAQ-08
+dense,U260_fr,fr,Ça fait 10 jours et je n'ai rien reçu,POL-09 POL-03 FAQ-02,4,FAQ-01 FAQ-04 FAQ-03
+dense,U261_fr,fr,Comment payer ma commande ?,POL-05 FAQ-03,3,FAQ-01 PRO-01 FAQ-03
+dense,U262_en,en,is there a dealon mechanical keyboard?,POL-10 FAQ-08,6,CAT-06 CAT-02 CAT-04
+dense,U263_en,en,I'm waiting for the refund for my wireless mouse,POL-02 FAQ-04,2,PRO-03 POL-02 FAQ-04
+dense,U264_en,en,I ordered a 24-inch monitor yesterday when will it be delivered,PRO-01 OPS-03 FAQ-01,1,FAQ-01 FAQ-04 FAQ-02
+dense,U265_en,en,I want to speak to a human agent,PRO-04 OPS-01,1,PRO-04 OPS-02 OPS-01
+dense,U266_en,en,What personal data do you collect?,POL-06 REG-03 FAQ-07,1,FAQ-07 POL-06 REG-03
+dense,U267_fr,fr,Peut-on payer en plusieurs fois ?,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-04
+dense,U268_en,en,"My fast charger stopped working, is itunder warranty?",POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 FAQ-05 POL-04
+dense,U269_en,en,It says delivered but I never got it,POL-09 POL-03 FAQ-02,3,FAQ-01 PRO-01 FAQ-02
+dense,U270_fr,fr,J veux me désinscrire de la newsletter,POL-06 REG-03 FAQ-07,1,FAQ-07 OPS-02 OPS-03
+dense,U271_fr,fr,Ce écran 24 pouces est-il compatible avec iPhone mrci,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-05 FAQ-06 CAT-06
+dense,U272_fr,fr,J'ai commandé un ordinateur portable il y a 12 jours et je n'ai rien reçu,POL-09 POL-03 FAQ-02,3,FAQ-01 CAT-02 POL-09
+dense,U273_en,en,i'm waiting for the refund for my wireless hadphones,POL-02 FAQ-04,2,PRO-03 FAQ-04 POL-02
+dense,U274_fr,fr,Où envoyer mon écouteurs sans fil en panne pour le SAV ?,POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 FAQ-05 CAT-03
+dense,U275_fr,fr,Le carton de mon souris sans fil etait ouvert a la livraison,POL-09 POL-03 FAQ-02,4,PRO-02 CAT-06 POL-01
+dense,U276_fr,fr,Le carton de mon powerbank était ouvert à la livraison,POL-09 POL-03 FAQ-02,7,POL-01 OPS-03 PRO-02
+dense,U277_fr,fr,"Personne ne repond a mes messages, je veux un responsable",PRO-04 OPS-01,4,OPS-02 FAQ-01 FAQ-07
+dense,U278_fr,fr,Quel powerbank me recommandez-vous pour un budget limité please,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-01 CAT-02 CAT-04
+dense,U279_en,en,Do you still have the power bank in stock?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-02 FAQ-05 FAQ-06
+dense,U280_en,en,Where do I send my faulty tablet for after-sales service merci,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 PRO-03 CAT-06
+dense,U281_en,en,Has my package been shipped,PRO-01 OPS-03 FAQ-01,3,FAQ-02 POL-09 PRO-01
+dense,U282_en,en,An agent please,PRO-04 OPS-01,3,OPS-03 OPS-02 OPS-01
+dense,U283_en,en,The courier never showed up,POL-09 POL-03 FAQ-02,1,POL-09 PRO-01 FAQ-01
+dense,U284_en,en,What is the price of the wireless mouse?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-04 CAT-06 CAT-05
+dense,U285_en,en,My parcel is lost,POL-09 POL-03 FAQ-02,1,POL-09 FAQ-02 PRO-01
+dense,U286_en,en,Order status please,PRO-01 OPS-03 FAQ-01,1,OPS-03 FAQ-01 OPS-02
+dense,U287_fr,fr,Mon clavier mécanique est planté,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,3,PRO-03 FAQ-07 FAQ-05
+dense,U288_fr,fr,Quelles données personnelles collectez-vous ?,POL-06 REG-03 FAQ-07,1,FAQ-07 POL-06 POL-07
+dense,U289_fr,fr,Quel powerbank me recommandez-vous pour un budget limité ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-01 CAT-04 CAT-02
+dense,U290_en,en,How do I reset my Bluetooth spaker?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-03 FAQ-07 PRO-03
+dense,U291_fr,fr,J'attends le remboursement de mon casqeu Bluetooth,POL-02 FAQ-04,3,PRO-03 CAT-03 FAQ-04
+dense,U292_fr,fr,"Mon ordinateur portable ne fonctionne plus, il est sous garantie ?",POL-04 PRO-03 REG-02 FAQ-05,2,CAT-02 PRO-03 POL-04
+dense,U293_fr,fr,Je veux parler à un responsable,PRO-04 OPS-01,1,OPS-01 PRO-04 OPS-02
+dense,U294_fr,fr,J'ai ee debite deux fois pour la meme commande,POL-05 FAQ-03,2,FAQ-01 FAQ-03 PRO-01
+dense,U295_fr,fr,Acceptez-vous les cartes Visa et Mastercard ?,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-07
+dense,U296_fr,fr,Comment obtenir ma facture stp,POL-05 FAQ-03,1,FAQ-03 FAQ-07 POL-05
+dense,U297_fr,fr,Quelle différence entre ces deux smartphone ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-01 FAQ-06 CAT-05
+dense,U298_fr,fr,J'ai commande un tablette il y a12 jours et je n'ai rien recu,POL-09 POL-03 FAQ-02,7,CAT-06 PRO-02 POL-01
+dense,U299_fr,fr,Passez-moi un agent humain3 afak,PRO-04 OPS-01,1,PRO-04 OPS-01 PRO-02
+dense,U300_en,en,Do you use cookies?,POL-06 REG-03 FAQ-07,1,POL-06 FAQ-07 PRO-01
+dense,U301_fr,fr,Comment supprimer mon compte ?,POL-06 REG-03 FAQ-07,1,FAQ-07 FAQ-03 FAQ-08
+dense,U302_en,en,My package is late,POL-09 POL-03 FAQ-02,1,FAQ-02 POL-03 POL-09
+dense,U303_fr,fr,Quelle différence entre ces deux écran 24 pouces 3afak,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,2,POL-04 CAT-02 CAT-04
+dense,U304_fr,fr,quelle est l'autonomie de la batterie du ordinateur portable,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-02 CAT-04 CAT-05
+dense,U305_fr,fr,Y a-t-il une promo sur les montre connectée ?,POL-10 FAQ-08,1,POL-10 CAT-05 FAQ-08
+dense,U306_en,en,Black Friday: what offers on smartwatch merci,POL-10 FAQ-08,2,CAT-05 POL-10 POL-04
+dense,U307_en,en,My card is blocked on your site,POL-05 FAQ-03,1,FAQ-03 FAQ-07 POL-05
+dense,U308_en,en,What does the warranty cover 3afak,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 POL-04 CAT-05
+dense,U309_fr,fr,Comment obtenir ma facture ?,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-05
+dense,U310_en,en,how do i change my password,POL-06 REG-03 FAQ-07,1,FAQ-07 REG-03 POL-08
+dense,U311_en,en,Is there a deal on smartwatch?,POL-10 FAQ-08,9,CAT-05 CAT-01 FAQ-05
+dense,U312_en,en,Let me talk to a representative,PRO-04 OPS-01,5,FAQ-07 OPS-04 OPS-02
+dense,U313_en,en,I want to dispute a hcarge on my card,POL-05 FAQ-03,1,FAQ-03 POL-05 POL-10
+dense,U314_fr,fr,Combien coûte el smartphone 3afak,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,FAQ-06 CAT-01 FAQ-03
+dense,U315_fr,fr,Je veux un échange sous garantie pour mon chargeur rapide,POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 FAQ-05 CAT-04
+dense,U316_en,en,Is the tablet availble,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-06 FAQ-06 CAT-02
+dense,U317_fr,fr,Je veux me désinscrire de la newsletter,POL-06 REG-03 FAQ-07,1,FAQ-07 OPS-02 OPS-03
+dense,U318_fr,fr,J'attends le remboursement de mon chargeur rapide 3afak,POL-02 FAQ-04,3,PRO-02 OPS-03 FAQ-04
+dense,U319_en,en,Black Friday: what offers on laptop 3afak,POL-10 FAQ-08,1,POL-10 CAT-02 CAT-04
+dense,U320_en,en,The wifi on my Bluetooth speaker doesn't work,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-03 PRO-03 CAT-06
+dense,U321_fr,fr,Mon cols est en retard,POL-09 POL-03 FAQ-02,1,FAQ-02 POL-03 OPS-03
+dense,U322_fr,fr,Y a-t-il une promo sur les écouteurs sans fil ?,POL-10 FAQ-08,1,POL-10 FAQ-08 CAT-03
+dense,U323_fr,fr,le wifi de mon écouteurs sans fil ne marche pas 3afak,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,2,PRO-03 CAT-03 PRO-02
+dense,U324_fr,fr,Combien de temps pour un remboursement stp,POL-02 FAQ-04,2,POL-05 POL-02 FAQ-04
+dense,U325_fr,fr,Utilisez-vous des cokies,POL-06 REG-03 FAQ-07,1,FAQ-07 FAQ-08 POL-06
+dense,U326_fr,fr,Le câble USB-C est-il étanche please,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-04 CAT-02 CAT-03
+dense,U327_fr,fr,Le colis est marqué livré mais je ne l'ai pas reçu,POL-09 POL-03 FAQ-02,1,POL-09 PRO-01 FAQ-01
+dense,U328_fr,fr,J'ai reçu un ordinateur portable défectueux je veux le renvoyer,POL-01 PRO-02 FAQ-04,2,CAT-02 POL-01 PRO-03
+dense,U329_fr,fr,Proposez-vous le paiement en 3 fois pour un montre connectée ?,POL-05 FAQ-03,1,POL-05 FAQ-03 CAT-05
+dense,U330_fr,fr,Le tablette est arrivé endommagé,POL-09 POL-03 FAQ-02,1,POL-09 CAT-06 FAQ-02
+dense,U331_fr,fr,Le livreur n'est pas venu,POL-09 POL-03 FAQ-02,2,PRO-01 FAQ-02 POL-09
+dense,U332_en,en,I received a damaged USB-C cable and want to return it,POL-01 PRO-02 FAQ-04,1,POL-01 CAT-04 PRO-03
+dense,U333_fr,fr,"Mon paiement a été refusé, pourquoi ?",POL-05 FAQ-03,1,FAQ-03 FAQ-04 POL-02
+dense,U334_fr,fr,"Personne ne répond à mes messages, je veux un responsable",PRO-04 OPS-01,4,OPS-02 FAQ-07 FAQ-01
+dense,U335_en,en,I entered the wrong address can I fix it,POL-08 FAQ-01,7,FAQ-07 POL-03 FAQ-02
+dense,U336_en,en,Do you offer installments for a wireless mouse?,POL-05 FAQ-03,4,CAT-04 CAT-02 CAT-06
+dense,U337_en,en,Do you have a student discount?,POL-10 FAQ-08,1,FAQ-08 POL-10 POL-02
+dense,U338_fr,fr,Pouvez-vous me transférer à un humain ?,PRO-04 OPS-01,2,OPS-02 OPS-01 PRO-04
+dense,U339_en,en,What's the storage capacity of this power bank,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-01 CAT-04 CAT-02
+dense,U340_en,en,Let me talk to a representative 3afak,PRO-04 OPS-01,1,OPS-01 REG-01 OPS-02
+dense,U341_fr,fr,avez-vous encore du stock de casque bluetooth merci,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-03 PRO-03 CAT-06
+dense,U342_fr,fr,Comment modifier l'adresse email de mon compte ?,POL-06 REG-03 FAQ-07,1,FAQ-07 FAQ-02 FAQ-01
+dense,U343_en,en,Do you offer installments for a fas charger please,POL-05 FAQ-03,1,POL-05 CAT-01 CAT-02
+dense,U344_en,en,How do I pair my fast charger?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-03 CAT-04 FAQ-06
+dense,U345_fr,fr,Comment puis-je retourner mon montre connectée,POL-01 PRO-02 FAQ-04,2,CAT-05 PRO-02 FAQ-07
+dense,U346_fr,fr,Je veux renvoyer monmontre connectée,POL-01 PRO-02 FAQ-04,2,FAQ-07 PRO-02 OPS-03
+dense,U347_en,en,How do I change the email o nmy account?,POL-06 REG-03 FAQ-07,1,FAQ-07 PRO-01 FAQ-01
+dense,U348_en,en,I have a gift card how do I use it stp,POL-10 FAQ-08,1,POL-10 FAQ-08 FAQ-03
+dense,U349_en,en,Is card payment secure?,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-04
+dense,U350_en,en,I want my data deleted,POL-06 REG-03 FAQ-07,1,FAQ-07 REG-03 POL-06
+dense,U351_en,en,Return my mechanical keyboard,POL-01 PRO-02 FAQ-04,1,PRO-02 FAQ-04 PRO-03
+dense,U352_en,en,Black Friday: what offers on tablet?,POL-10 FAQ-08,2,CAT-06 POL-10 OPS-04
+dense,U353_fr,fr,Y a-t-il des promotions en ce moment ?,POL-10 FAQ-08,1,POL-10 FAQ-08 FAQ-06
+dense,U354_en,en,When will the USB-C cable be back in stock stp,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,FAQ-06 CAT-04 POL-01
+dense,U355_fr,fr,un agent s'il vous plaît please,PRO-04 OPS-01,1,PRO-04 OPS-01 OPS-02
+dense,U356_en,en,How mayn days do I have to return an item?,POL-01 PRO-02 FAQ-04,1,FAQ-04 POL-01 POL-07
+dense,U357_en,en,What is the price of the laptop,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-02 CAT-04 CAT-06
+dense,U358_en,en,Is this smartphone compatible with iPhone?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,FAQ-06 CAT-05 CAT-01
+dense,U359_fr,fr,J'attends le remboursement de mon casque Bluetooth,POL-02 FAQ-04,3,CAT-03 PRO-03 FAQ-04
+dense,U360_en,en,Do you offer installments for a fast charger?,POL-05 FAQ-03,3,CAT-04 CAT-01 POL-05
+dense,U361_en,en,Return my fast charger,POL-01 PRO-02 FAQ-04,2,CAT-04 PRO-02 POL-01
+dense,U362_fr,fr,Comment suis-je remboursé ?,POL-02 FAQ-04,1,FAQ-04 FAQ-02 POL-02
+dense,U363_en,en,Nobody answers my messages I want a manager,PRO-04 OPS-01,1,PRO-04 OPS-02 OPS-01
+dense,U364_fr,fr,Le clavier mécanique est-il disponible ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-04 CAT-06 CAT-02
+dense,U365_en,en,I can't log into my account,POL-06 REG-03 FAQ-07,1,FAQ-07 FAQ-03 FAQ-01
+dense,U366_en,en,What's the difference between these two 24-inch monitor?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-04 CAT-02 CAT-06
+dense,U367_en,en,How do I change the email on my account?,POL-06 REG-03 FAQ-07,1,FAQ-07 FAQ-01 FAQ-02
+dense,U368_en,en,Does th ewarranty cover a cracked screen,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 POL-04 CAT-06
+dense,U369_fr,fr,Mon code promo ne fonctione pas,POL-10 FAQ-08,1,FAQ-08 POL-10 PRO-02
+dense,U370_en,en,The box of my tablet was open when delivered,POL-09 POL-03 FAQ-02,2,CAT-06 POL-03 POL-01
+dense,U371_fr,fr,Comment je peux suivre mon colis please,PRO-01 OPS-03 FAQ-01,2,FAQ-02 PRO-01 FAQ-01
+dense,U372_fr,fr,Ce ordinateur portable est-il neuf ou reconditionné please,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-02 FAQ-06 PRO-03
+dense,U373_en,en,I want to unsubscribe from the newsletter,POL-06 REG-03 FAQ-07,1,FAQ-07 OPS-02 OPS-03
+dense,U374_en,en,How do I delete my account,POL-06 REG-03 FAQ-07,1,FAQ-07 FAQ-05 FAQ-03
+dense,U375_fr,fr,Black Friday : quelles offres sur les écran 24 pouces ?,POL-10 FAQ-08,1,POL-10 FAQ-08 POL-04
+dense,U376_en,en,Can I change the delivery address of m yorder stp,POL-08 FAQ-01,2,FAQ-02 POL-08 PRO-01
+dense,U377_en,en,How long is the warranty n this fast charger,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 CAT-04 REG-02
+dense,U378_en,en,I received a damaged smartwatcha nd want to return it,POL-01 PRO-02 FAQ-04,3,CAT-05 POL-09 PRO-02
+dense,U379_en,en,Where do I send my faulty fast charger for after-sales service 3afak,POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 FAQ-05 CAT-04
+dense,U380_en,en,how many loyalty points do i have,POL-10 FAQ-08,1,FAQ-08 POL-10 POL-03
+dense,U381_fr,fr,Je n'arrive pas à me connecter à mon compte,POL-06 REG-03 FAQ-07,1,FAQ-07 FAQ-01 FAQ-03
+dense,U382_en,en,I want to track my order,PRO-01 OPS-03 FAQ-01,1,FAQ-01 PRO-01 OPS-02
+dense,U383_fr,fr,Passez-moi quelqu'un de reel,PRO-04 OPS-01,5,PRO-02 OPS-04 OPS-02
+dense,U384_en,en,how much does the smartwatch cost stp,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-05 CAT-01 CAT-06
+dense,U385_fr,fr,Mon smartphone est tombé en panne après 3 mois c'estc ouvert,POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 CAT-01 POL-04
+dense,U386_en,en,Is cardpayment secure?,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-07
+dense,U387_fr,fr,"J'ai commande un cable USB-C hier, quand sera-t-il livre ?",PRO-01 OPS-03 FAQ-01,6,FAQ-02 CAT-06 POL-01
+dense,U388_en,en,i ordreed a power bank 12 days ago and received nothing,POL-09 POL-03 FAQ-02,9,FAQ-01 OPS-03 PRO-04
+dense,U389_en,en,How do I reset my wireless headphones?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-03 FAQ-07 PRO-03
+dense,U390_fr,fr,Où envoyer mon tablette en panne pour le SAV ?,POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 FAQ-05 OPS-04
+dense,U391_fr,fr,Comment appairer mon tablette,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 PRO-04 FAQ-06
+dense,U392_en,en,what's the difference between these two smartphone please,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-01 FAQ-06 CAT-02
+dense,U393_en,en,"I ordered by mistake, I wnat to cancel",POL-08 FAQ-01,1,POL-08 POL-10 FAQ-01
+dense,U394_en,en,"I ordered a 24-inch monitor yesterday, when will it be delivered?",PRO-01 OPS-03 FAQ-01,1,FAQ-01 FAQ-05 FAQ-04
+dense,U395_en,en,How do I pair my power bank svp,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-03 CAT-04 CAT-05
+dense,U396_fr,fr,Quels moyens de paiement acceptez-vous ?,POL-05 FAQ-03,1,FAQ-03 POL-05 POL-07
+dense,U397_en,en,I wnat my data deleted,POL-06 REG-03 FAQ-07,1,FAQ-07 REG-03 FAQ-05
+dense,U398_en,en,I want to send back my wireless mouse,POL-01 PRO-02 FAQ-04,2,CAT-04 PRO-02 PRO-03
+dense,U399_fr,fr,Black Firday : quelles offres sur les clavier mécanique stp,POL-10 FAQ-08,1,POL-10 CAT-04 CAT-02
+dense,U400_en,en,How do I use a discount code?,POL-10 FAQ-08,1,FAQ-08 POL-10 FAQ-03
+dense,U401_fr,fr,J'attends e remboursement de mon casque Bluetooth merci,POL-02 FAQ-04,4,CAT-03 PRO-03 OPS-03
+dense,U402_en,en,Are there any promotions right now?,POL-10 FAQ-08,1,POL-10 FAQ-08 POL-07
+dense,U403_fr,fr,Black Friday : quelles offres sur les câble USB-C merci,POL-10 FAQ-08,2,CAT-04 POL-10 CAT-02
+dense,U404_fr,fr,Mon ordinateur portable est planté,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-02 FAQ-07 FAQ-05
+dense,U405_fr,fr,Je conteste un prélèvement sur ma carte,POL-05 FAQ-03,1,FAQ-03 OPS-05 POL-05
+dense,U406_en,en,I ordered a tablet 12 days ago and received nothing,POL-09 POL-03 FAQ-02,7,FAQ-01 CAT-06 FAQ-04
+dense,U407_en,en,How do I make a warranty claim?,POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 FAQ-05 POL-04
+dense,U408_fr,fr,Comment utiliser un code de réduction ?,POL-10 FAQ-08,1,FAQ-08 POL-10 OPS-04
+dense,U409_en,en,Can I combine two promo codes?,POL-10 FAQ-08,2,FAQ-03 FAQ-08 POL-10
+dense,U410_en,en,What personal data do you cllect?,POL-06 REG-03 FAQ-07,2,POL-07 REG-03 POL-06
+dense,U411_fr,fr,Quand vais-je recevoir mon écouteurs sans fil,PRO-01 OPS-03 FAQ-01,4,CAT-03 PRO-02 POL-01
+dense,U412_en,en,"My Bluetooth speaker stopped working, is it under warranty?",POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 CAT-03 FAQ-05
+dense,U413_fr,fr,Le tablette estarrivé endommagé,POL-09 POL-03 FAQ-02,1,POL-09 CAT-06 POL-04
+dense,U414_fr,fr,Je veux que mes odnnées soient supprimées,POL-06 REG-03 FAQ-07,1,FAQ-07 REG-03 OPS-02
+dense,U415_en,en,My mechanical keyboard won't charge anymore,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-04 POL-04 CAT-06
+dense,U416_fr,fr,Ma carte a été refusée au paiement,POL-05 FAQ-03,1,FAQ-03 FAQ-04 POL-05
+dense,U417_en,en,I was charged twice,POL-05 FAQ-03,1,FAQ-03 FAQ-01 FAQ-02
+dense,U418_fr,fr,Quelle est la durée de garantie de ce câble USB-C ?,POL-04 PRO-03 REG-02 FAQ-05,2,CAT-04 FAQ-05 CAT-03
+dense,U419_fr,fr,Utilisez-vous des cookies ?,POL-06 REG-03 FAQ-07,1,FAQ-07 POL-06 FAQ-08
+dense,U420_en,en,When will my latop arrive svp,PRO-01 OPS-03 FAQ-01,13,POL-03 PRO-02 POL-09
+dense,U421_fr,fr,Puis-je payer à la livraison ?,POL-05 FAQ-03,1,FAQ-03 FAQ-01 POL-05
+dense,U422_fr,fr,Je souhaite échangr mon ordinateur portable,POL-01 PRO-02 FAQ-04,9,CAT-02 FAQ-07 POL-10
+dense,U423_fr,fr,Le câble USB-C est arrivé endommagé,POL-09 POL-03 FAQ-02,4,CAT-04 PRO-03 CAT-06
+dense,U424_fr,fr,Passez-moi quelqu'un de réel,PRO-04 OPS-01,9,REG-04 OPS-04 OPS-02
+dense,U425_en,en,My mechanical keyboard is frozen,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-02 PRO-03 CAT-04
+dense,U426_en,en,How can I return my tablet stp,POL-01 PRO-02 FAQ-04,1,PRO-02 CAT-06 POL-01
+dense,U427_fr,fr,Avez-vous des codes promo ?,POL-10 FAQ-08,1,POL-10 FAQ-08 FAQ-03
+dense,U428_en,en,How do I delete my account?,POL-06 REG-03 FAQ-07,1,FAQ-07 FAQ-05 FAQ-03
+dense,U429_en,en,My mechancal keyboard won't turn on,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,2,PRO-03 CAT-02 OPS-02
+dense,U430_fr,fr,"J'ai commandé un souris sans fil hier, quand sera-t-il livré please",PRO-01 OPS-03 FAQ-01,2,FAQ-02 FAQ-01 FAQ-05
+dense,U431_en,en,Where can I find the user manual for my fast charger?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-04 FAQ-06 CAT-06
+dense,U432_en,en,How do I change my password?,POL-06 REG-03 FAQ-07,1,FAQ-07 REG-03 FAQ-01
+dense,U433_en,en,I received a damaged smartwatch and want to return it,POL-01 PRO-02 FAQ-04,4,CAT-05 PRO-03 POL-09
+dense,U434_fr,fr,Où trouver mon lien de suivi ?,PRO-01 OPS-03 FAQ-01,1,PRO-01 FAQ-01 FAQ-02
+dense,U435_en,en,Do you offre installments for a Bluetooth speaker please,POL-05 FAQ-03,3,CAT-03 POL-10 POL-05
+dense,U436_en,en,Error when paying for orde rORD825,POL-05 FAQ-03,7,OPS-03 POL-10 PRO-02
+dense,U437_fr,fr,Mon souris sans fil ne charge plus please,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,4,POL-04 PRO-03 PRO-02
+dense,U438_en,en,How can I access my personal data?,POL-06 REG-03 FAQ-07,1,REG-03 POL-06 FAQ-07
+dense,U439_en,en,"I entered the wrong address, can I fix it?",POL-08 FAQ-01,7,FAQ-07 FAQ-02 POL-03
+dense,U440_fr,fr,Acceptez-vous le paiement en espèces ?,POL-05 FAQ-03,1,FAQ-03 FAQ-04 POL-05
+dense,U441_fr,fr,J'attends le remboursement de mon chargeur rapide,POL-02 FAQ-04,1,FAQ-04 POL-02 PRO-03
+dense,U442_en,en,Can I return an opened product?,POL-01 PRO-02 FAQ-04,1,FAQ-04 PRO-02 POL-01
+dense,U443_fr,fr,Quelle est l'autonomie de la batterie du câble USB-C ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-02 CAT-04 CAT-03
+dense,U444_fr,fr,Comment annuler ma commande ?,POL-08 FAQ-01,1,POL-08 FAQ-01 PRO-02
+dense,U445_fr,fr,"Je me suis trompé d'adresse, puis-je la corriger ?",POL-08 FAQ-01,3,FAQ-02 FAQ-07 FAQ-01
+dense,U446_en,en,I want to send back my Bluetooth speaker,POL-01 PRO-02 FAQ-04,3,CAT-03 PRO-03 PRO-02
+dense,U447_en,en,"My payment was declined, why?",POL-05 FAQ-03,1,FAQ-03 FAQ-08 POL-10
+dense,U448_fr,fr,Puis-je modifier l'adresse de livraison de ma commande ?,POL-08 FAQ-01,2,FAQ-02 FAQ-01 POL-08
+hybrid,U001_en,en,When are the sales?,POL-10 FAQ-08,3,POL-07 POL-04 FAQ-08
+hybrid,U002_fr,fr,Quand vis-je être remboursé stp,POL-02 FAQ-04,1,POL-02 POL-05 FAQ-04
+hybrid,U003_en,en,When will Iget my refund 3afak,POL-02 FAQ-04,1,FAQ-04 POL-02 POL-05
+hybrid,U004_fr,fr,Le bluetooth de mon écouteurs sans fil ne se connecte plus,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-03 PRO-03 CAT-06
+hybrid,U005_en,en,My refund hasn't shown up on my card,POL-02 FAQ-04,1,FAQ-04 FAQ-03 POL-02
+hybrid,U006_fr,fr,Je veux un échange sous garantie pour mon écran 24 pouces svp,POL-04 PRO-03 REG-02 FAQ-05,2,CAT-06 FAQ-05 POL-04
+hybrid,U007_fr,fr,Mon remboursement n'est pas arrivé sur ma carte,POL-02 FAQ-04,1,FAQ-04 FAQ-03 POL-02
+hybrid,U008_fr,fr,"mon paiement a ete refuse, pourquoi ?",POL-05 FAQ-03,1,FAQ-03 FAQ-04 POL-05
+hybrid,U009_fr,fr,"Mon ordinateur portable ne fonctionne plus, il est sous garantie 3afak",POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 CAT-02 CAT-04
+hybrid,U010_fr,fr,"Batterie de mon powerbank défectueuse, garantie merci",POL-04 PRO-03 REG-02 FAQ-05,1,POL-04 FAQ-05 PRO-03
+hybrid,U011_en,en,I want a warranty exchange for my power bank,POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 CAT-04 POL-04
+hybrid,U012_en,en,Is there a deal on mechanical keyboard?,POL-10 FAQ-08,6,CAT-06 CAT-04 POL-07
+hybrid,U013_fr,fr,Acceptez-vous les cartes isa et Mastercard merci,POL-05 FAQ-03,1,FAQ-03 POL-05 POL-02
+hybrid,U014_en,en,"Defective batery on my laptop, warranty?",POL-04 PRO-03 REG-02 FAQ-05,1,POL-04 CAT-02 FAQ-05
+hybrid,U015_fr,fr,Le carton de mon ontre connectée était ouvert à la livraison,POL-09 POL-03 FAQ-02,1,POL-03 POL-09 POL-01
+hybrid,U016_en,en,The box of my mechanical keyboard was open when delivered,POL-09 POL-03 FAQ-02,1,POL-03 CAT-06 POL-01
+hybrid,U017_fr,fr,Quel ordinateur portable me recommandez-vous pour un budget limité ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-02 CAT-01 FAQ-06
+hybrid,U018_en,en,My package was delivered to the wrong address,POL-09 POL-03 FAQ-02,1,POL-09 POL-03 FAQ-02
+hybrid,U019_fr,fr,Comment changer mon mot de passe svp,POL-06 REG-03 FAQ-07,1,FAQ-07 FAQ-01 FAQ-02
+hybrid,U020_fr,fr,Comment annuler ma commande,POL-08 FAQ-01,1,POL-08 FAQ-01 OPS-03
+hybrid,U021_fr,fr,mon ordinateu rportable ne s'allume plus,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,3,PRO-03 POL-08 CAT-02
+hybrid,U022_fr,fr,pouvez-vous me conseiller un smartphone our le gaming ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-01 FAQ-06 CAT-04
+hybrid,U023_fr,fr,Comment acceder a mes donnees personnelles ?,POL-06 REG-03 FAQ-07,1,FAQ-07 POL-06 REG-03
+hybrid,U024_fr,fr,Proposez-vous le paiement en 3 fois opur un powerbank ?,POL-05 FAQ-03,1,FAQ-03 POL-05 PRO-03
+hybrid,U025_en,en,How do I pay for my order?,POL-05 FAQ-03,3,FAQ-01 PRO-01 POL-05
+hybrid,U026_fr,fr,Comment puis-je retourner mon montre connectée ?,POL-01 PRO-02 FAQ-04,2,CAT-05 FAQ-04 PRO-02
+hybrid,U027_en,en,My card is blocked on your site 3afak,POL-05 FAQ-03,1,FAQ-03 POL-05 POL-06
+hybrid,U028_fr,fr,Passez-moi un agent humain,PRO-04 OPS-01,1,PRO-04 OPS-01 OPS-02
+hybrid,U029_en,en,do you offer installments for awireless mouse?,POL-05 FAQ-03,2,CAT-02 POL-05 FAQ-03
+hybrid,U030_en,en,How long does a refund take,POL-02 FAQ-04,1,FAQ-04 POL-02 PRO-02
+hybrid,U031_fr,fr,je veuxr envoyer mon ordinateur portable,POL-01 PRO-02 FAQ-04,5,CAT-02 CAT-04 POL-10
+hybrid,U032_fr,fr,Le montant débité est incorrect,POL-05 FAQ-03,1,FAQ-03 POL-03 POL-02
+hybrid,U033_en,en,My payment won't go trhough,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-04
+hybrid,U034_en,en,The bo of my tablet was open when delivered,POL-09 POL-03 FAQ-02,1,POL-03 CAT-06 PRO-01
+hybrid,U035_en,en,Put me through to a real person,PRO-04 OPS-01,5,FAQ-07 POL-06 REG-03
+hybrid,U036_fr,fr,"J'ai commande par erreur, je veux annuler",POL-08 FAQ-01,1,FAQ-01 POL-10 POL-08
+hybrid,U037_en,en,Payment failed but I was charged,POL-05 FAQ-03,1,FAQ-03 PRO-01 POL-05
+hybrid,U038_en,en,"defective abttery on my 24-inch monitor, warranty?",POL-04 PRO-03 REG-02 FAQ-05,1,POL-04 PRO-03 REG-02
+hybrid,U039_en,en,Still no refund,POL-02 FAQ-04,1,POL-02 FAQ-04 FAQ-02
+hybrid,U040_fr,fr,Je veux un échange sous garantie pour mon ordinateur portable,POL-04 PRO-03 REG-02 FAQ-05,3,CAT-02 POL-10 PRO-03
+hybrid,U041_en,en,How can I access m ypersonal data?,POL-06 REG-03 FAQ-07,1,REG-03 POL-06 FAQ-07
+hybrid,U042_fr,fr,Comment accéder à mes données personnelles ?,POL-06 REG-03 FAQ-07,1,FAQ-07 POL-06 REG-03
+hybrid,U043_fr,fr,Je souhaite échanger mon powerbank,POL-01 PRO-02 FAQ-04,1,POL-01 OPS-02 FAQ-04
+hybrid,U044_fr,fr,où est mon clavier mécanique svp,PRO-01 OPS-03 FAQ-01,9,CAT-06 CAT-04 FAQ-05
+hybrid,U045_en,en,Has my refund been processed,POL-02 FAQ-04,2,POL-05 FAQ-04 POL-02
+hybrid,U046_en,en,How do I reset my tablet?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 FAQ-07 CAT-02
+hybrid,U047_fr,fr,mon colis a ete livre au mauvais endroit,POL-09 POL-03 FAQ-02,1,POL-09 FAQ-02 PRO-02
+hybrid,U048_fr,fr,Où trouver le mode d'emploi de mon écran2 4 pouces stp,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,6,OPS-02 PRO-01 POL-04
+hybrid,U049_fr,fr,Quand vais-je être remboursé ?,POL-02 FAQ-04,1,FAQ-04 FAQ-02 POL-02
+hybrid,U050_en,en,I want to send back my smartwatch,POL-01 PRO-02 FAQ-04,2,CAT-05 PRO-02 POL-01
+hybrid,U051_en,en,How do I pay for m order?,POL-05 FAQ-03,2,FAQ-01 POL-05 PRO-01
+hybrid,U052_en,en,"I ordered by mistake, I want to cancel",POL-08 FAQ-01,1,POL-08 FAQ-01 POL-10
+hybrid,U053_en,en,Is the 24-inch monitor waterproof,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-05 CAT-03 POL-04
+hybrid,U054_fr,fr,Où envoyer mon ordinateur portable en panne pour le SAV ?,POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 FAQ-05 CAT-02
+hybrid,U055_en,en,How long is the warranty on this fast charger,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 REG-02 CAT-01
+hybrid,U056_fr,fr,Mon powerbank ne s'allume plus,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,3,PRO-03 POL-08 CAT-02
+hybrid,U057_en,en,Is this tablet compatible with iPhone?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-05 CAT-06 CAT-04
+hybrid,U058_fr,fr,Le smartphone est arrivé endommagé,POL-09 POL-03 FAQ-02,1,POL-09 FAQ-02 CAT-01
+hybrid,U059_fr,fr,Le bluetooth de mon ordinateur portable ne se connecte plus,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,2,PRO-03 CAT-03 CAT-06
+hybrid,U060_fr,fr,Mon écouteurs sans fil redémarre tout seul,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-03 CAT-04 PRO-03
+hybrid,U061_en,en,My power bank is frozen,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-04 POL-04 FAQ-03
+hybrid,U062_en,en,I want to send back my laptop 3afak,POL-01 PRO-02 FAQ-04,2,CAT-02 FAQ-04 PRO-02
+hybrid,U063_fr,fr,Un agent s'il vous plaît,PRO-04 OPS-01,1,PRO-04 OPS-01 OPS-03
+hybrid,U064_fr,fr,J'ai oublié mon mot de passe,POL-06 REG-03 FAQ-07,1,FAQ-07 FAQ-01 PRO-01
+hybrid,U065_fr,fr,Le paiement par carte est-il sécurisé ?,POL-05 FAQ-03,1,POL-05 FAQ-03 FAQ-04
+hybrid,U066_fr,fr,Quand vais-je recevoir mon clavier mécanique merci,PRO-01 OPS-03 FAQ-01,5,CAT-04 PRO-02 POL-01
+hybrid,U067_fr,fr,Quelles donnees personnelles colelctez-vous ?,POL-06 REG-03 FAQ-07,1,REG-03 POL-07 POL-06
+hybrid,U068_en,en,How can I return my Bluetooth speaker,POL-01 PRO-02 FAQ-04,3,CAT-03 PRO-03 PRO-02
+hybrid,U069_fr,fr,Combien coûte le écran 24 pouces ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-06 POL-04 FAQ-05
+hybrid,U070_en,en,When will my wireless mouse arrive?,PRO-01 OPS-03 FAQ-01,2,CAT-04 FAQ-01 FAQ-05
+hybrid,U071_fr,fr,Je préfère parler à une vraie personne,PRO-04 OPS-01,2,OPS-02 PRO-04 REG-04
+hybrid,U072_en,en,I want to speak to a humana gent stp,PRO-04 OPS-01,1,PRO-04 OPS-01 OPS-02
+hybrid,U073_en,en,How long is the warranty on this fast charger?,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 CAT-01 REG-02
+hybrid,U074_fr,fr,"J'ai commandé un tablette hier, quand sera-t-il livré ?",PRO-01 OPS-03 FAQ-01,3,FAQ-02 CAT-06 FAQ-01
+hybrid,U075_fr,fr,Pouvez-vou sme conseiller un casque Bluetooth pour le gaming ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-03 PRO-03 FAQ-06
+hybrid,U076_fr,fr,"Mon écran 24 pouces ne fonctionne plus, il est sous garantie ?",POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 PRO-03 CAT-06
+hybrid,U077_fr,fr,Où envoyer mon câble USB-C en panne pour le SAV ?,POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 CAT-02 CAT-04
+hybrid,U078_fr,fr,Comment utiliser un code de reduction ?,POL-10 FAQ-08,1,FAQ-08 POL-10 OPS-04
+hybrid,U079_en,en,Black Friday: what offers on wireless mouse?,POL-10 FAQ-08,1,POL-10 CAT-04 CAT-06
+hybrid,U080_fr,fr,Quand le ordinateur portable sera-t-il de nouveau en stock ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-02 FAQ-06 FAQ-05
+hybrid,U081_en,en,I'm waiting for the refund for my wireless headphones,POL-02 FAQ-04,2,CAT-03 FAQ-04 POL-02
+hybrid,U082_fr,fr,je veux parler a un responsable,PRO-04 OPS-01,1,PRO-04 OPS-01 OPS-05
+hybrid,U083_fr,fr,Le bluetooth de mon tablette ne se connecte plus please,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 PRO-03 CAT-03
+hybrid,U084_en,en,Do you offer installments for a mechanical keyboard?,POL-05 FAQ-03,2,CAT-02 POL-05 CAT-06
+hybrid,U085_fr,fr,Où est mon écouteurs sans fil ?,PRO-01 OPS-03 FAQ-01,4,CAT-03 FAQ-06 CAT-04
+hybrid,U086_fr,fr,Où est mon clavier mécanique ?,PRO-01 OPS-03 FAQ-01,5,CAT-06 CAT-04 FAQ-07
+hybrid,U087_en,en,My laptop won't charge anymore 3afak,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-04 PRO-03 CAT-02
+hybrid,U088_en,en,Do you offer installments for a Bluetooth speaker?,POL-05 FAQ-03,3,CAT-03 CAT-06 POL-05
+hybrid,U089_en,en,Do you have any promo codes please,POL-10 FAQ-08,1,FAQ-08 POL-10 FAQ-03
+hybrid,U090_en,en,The amount charged is wrong,POL-05 FAQ-03,1,FAQ-03 POL-05 POL-03
+hybrid,U091_fr,fr,Comment je peux suivre mon colis ?,PRO-01 OPS-03 FAQ-01,2,FAQ-02 FAQ-01 OPS-02
+hybrid,U092_en,en,Can I change the delivery address of my order?,POL-08 FAQ-01,3,FAQ-02 PRO-01 POL-08
+hybrid,U093_fr,fr,Pouvez-vous me donner le numéro de suivi de ma commande ?,PRO-01 OPS-03 FAQ-01,1,PRO-01 FAQ-01 OPS-02
+hybrid,U094_en,en,Do you accept Visa and Mastercard?,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-07
+hybrid,U095_en,en,Is there a deal on smartwatch,POL-10 FAQ-08,10,CAT-05 FAQ-05 POL-04
+hybrid,U096_en,en,Can you transfer me to a human merci,PRO-04 OPS-01,1,OPS-01 OPS-02 OPS-03
+hybrid,U097_en,en,I want a warranty exchange for my fast charger,POL-04 PRO-03 REG-02 FAQ-05,2,CAT-04 PRO-03 FAQ-05
+hybrid,U098_en,en,Can I pay cash on delivery?,POL-05 FAQ-03,1,POL-05 FAQ-03 FAQ-04
+hybrid,U099_fr,fr,Est-ce que ma commande a été expédiée,PRO-01 OPS-03 FAQ-01,1,FAQ-01 POL-03 PRO-01
+hybrid,U100_en,en,I want to get my 24-inch monitor repaired under warranty merci,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 PRO-03 POL-04
+hybrid,U101_fr,fr,Le câble USB-C ne me convient pas je voudrais le retourner please,POL-01 PRO-02 FAQ-04,3,CAT-04 CAT-06 POL-01
+hybrid,U102_en,en,How do I cancel my order?,POL-08 FAQ-01,1,POL-08 FAQ-01 POL-10
+hybrid,U103_fr,fr,Le wifi de mon tablette ne marche pas,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 OPS-02 CAT-04
+hybrid,U104_fr,fr,Je ne veux pas parler à un robot,PRO-04 OPS-01,4,REG-03 OPS-02 REG-01
+hybrid,U105_en,en,I haven't received my refund yet,POL-02 FAQ-04,1,FAQ-04 POL-02 FAQ-01
+hybrid,U106_en,en,"Defective battery on my 24-inch monitor, warranty?",POL-04 PRO-03 REG-02 FAQ-05,1,POL-04 FAQ-05 CAT-04
+hybrid,U107_en,en,Black Friday: what offers on tablet please,POL-10 FAQ-08,2,CAT-06 POL-10 FAQ-06
+hybrid,U108_fr,fr,Je veux que mes données soient supprimées,POL-06 REG-03 FAQ-07,1,FAQ-07 REG-03 POL-06
+hybrid,U109_fr,fr,où envoyer mon câble usb-c en panne pour le sav,POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 FAQ-05 CAT-04
+hybrid,U110_en,en,My tablet won't charge anymore,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 FAQ-03 PRO-03
+hybrid,U111_en,en,do you offer installments for a mechaical keyboard?,POL-05 FAQ-03,2,CAT-02 POL-05 FAQ-03
+hybrid,U112_en,en,How do I get my invoice?,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-05
+hybrid,U113_fr,fr,Mon paiement ne passe pas merci,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-07
+hybrid,U114_en,en,Where do I send my faulty laptop for after-sales service?,POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 FAQ-05 POL-04
+hybrid,U115_fr,fr,Est-il encore possible d'annuler ma commande ?,POL-08 FAQ-01,1,FAQ-01 POL-08 POL-10
+hybrid,U116_en,en,My payment won't go through,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-04
+hybrid,U117_fr,fr,Je n'ai pas encore recu mon remboursement,POL-02 FAQ-04,1,FAQ-04 POL-02 PRO-02
+hybrid,U118_en,en,I want to talk to a manager merci,PRO-04 OPS-01,1,OPS-01 PRO-04 OPS-02
+hybrid,U119_fr,fr,Je veux renvoyer mon montre connectée,POL-01 PRO-02 FAQ-04,2,CAT-05 PRO-02 PRO-03
+hybrid,U120_fr,fr,quand le écouteurs sans fil sera-t-il de nouveau en stock please,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-03 FAQ-06 FAQ-05
+hybrid,U121_en,en,Where can I find my tracking link?,PRO-01 OPS-03 FAQ-01,1,FAQ-01 PRO-01 FAQ-02
+hybrid,U122_fr,fr,Puis-je payer par virement bancaire ?,POL-05 FAQ-03,1,FAQ-03 FAQ-04 POL-02
+hybrid,U123_fr,fr,Mon écran 24 pouces ne fonctionne plus il est sous garantie stp,POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 CAT-06 FAQ-05
+hybrid,U124_fr,fr,Je souhaite échanger mon écouteurs sans fil merci,POL-01 PRO-02 FAQ-04,4,CAT-03 OPS-02 FAQ-07
+hybrid,U125_fr,fr,Peut-on payer en plusieurs fois,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-04
+hybrid,U126_fr,fr,Proposez-vous le paiement en 3 fois pour un powerbank ?,POL-05 FAQ-03,1,FAQ-03 POL-05 PRO-03
+hybrid,U127_fr,fr,Avez-vous le powerbank en noir ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,2,PRO-03 CAT-02 CAT-04
+hybrid,U128_fr,fr,J'attends le remboursement de mon ordinateur portable,POL-02 FAQ-04,3,CAT-02 FAQ-05 FAQ-04
+hybrid,U129_fr,fr,Le paiement a échoué mais j'ai été débité,POL-05 FAQ-03,1,FAQ-03 FAQ-04 POL-05
+hybrid,U130_fr,fr,Comment appairer mon souris sans fil ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-04 CAT-06 PRO-01
+hybrid,U131_fr,fr,Proposez-vous le paiement en 3 fois pour un casque Bluetooth,POL-05 FAQ-03,2,CAT-03 POL-05 FAQ-03
+hybrid,U132_en,en,Can I get a invoice for my company please,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-05
+hybrid,U133_en,en,How can I return my tablet?,POL-01 PRO-02 FAQ-04,2,CAT-06 PRO-02 POL-01
+hybrid,U134_en,en,I ordered a fast charger 12 days ago and received nothing,POL-09 POL-03 FAQ-02,2,FAQ-01 POL-09 FAQ-03
+hybrid,U135_en,en,The amount harged is wrong,POL-05 FAQ-03,2,POL-09 POL-05 FAQ-03
+hybrid,U136_fr,fr,ma promotion n'a pas été appliquée merci,POL-10 FAQ-08,1,FAQ-08 POL-02 POL-10
+hybrid,U137_fr,fr,Comment supprimer mon compte stp,POL-06 REG-03 FAQ-07,1,FAQ-07 FAQ-01 PRO-01
+hybrid,U138_en,en,How can I return my power bank please,POL-01 PRO-02 FAQ-04,2,CAT-04 PRO-02 FAQ-04
+hybrid,U139_fr,fr,puis-je ajouter un article a ma commande ?,POL-08 FAQ-01,1,FAQ-01 POL-08 FAQ-06
+hybrid,U140_fr,fr,Mon tablette ne charge plus,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 POL-03 PRO-03
+hybrid,U141_fr,fr,Je n'ai pas encore reçu mon remboursement,POL-02 FAQ-04,1,POL-02 FAQ-04 FAQ-01
+hybrid,U142_fr,fr,Puis-je cumuler deux codes promo ?,POL-10 FAQ-08,1,FAQ-08 FAQ-03 POL-10
+hybrid,U143_fr,fr,Mon paiement ne passe pas,POL-05 FAQ-03,1,FAQ-03 FAQ-07 POL-05
+hybrid,U144_fr,fr,Ma carte est bloquée sur votre site,POL-05 FAQ-03,1,FAQ-03 FAQ-01 OPS-04
+hybrid,U145_en,en,"Nobody answers my messages, I want a manager",PRO-04 OPS-01,1,OPS-01 PRO-04 OPS-02
+hybrid,U146_fr,fr,"J'ai commandé par erreur, je veux annuler",POL-08 FAQ-01,1,FAQ-01 POL-08 OPS-03
+hybrid,U147_fr,fr,Le carton de mon souris sans fil était ouvert à la livraison,POL-09 POL-03 FAQ-02,3,CAT-06 FAQ-07 POL-03
+hybrid,U148_en,en,My mechanical keyboard won't turn on,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-04 CAT-06 PRO-03
+hybrid,U149_fr,fr,Je veux prler à un conseiller,PRO-04 OPS-01,2,OPS-02 OPS-01 PRO-04
+hybrid,U150_fr,fr,J'ai commandé un smartphone il y a 12 jours et je n'ai rien reçu,POL-09 POL-03 FAQ-02,3,FAQ-01 CAT-01 POL-09
+hybrid,U151_en,en,How can I track my parcel?,PRO-01 OPS-03 FAQ-01,3,FAQ-02 OPS-02 PRO-01
+hybrid,U152_fr,fr,Le wifi de mon powerbank ne marche pas,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-04 OPS-02 PRO-03
+hybrid,U153_fr,fr,J'a icommandé un smartphone il y a 12 jours et je n'ai rien reçu,POL-09 POL-03 FAQ-02,6,FAQ-01 CAT-01 CAT-06
+hybrid,U154_fr,fr,Mon code promo ne fonctionne pas,POL-10 FAQ-08,1,FAQ-08 POL-10 FAQ-03
+hybrid,U155_fr,fr,Puis-je payer a la livraison stp,POL-05 FAQ-03,2,FAQ-01 FAQ-03 POL-05
+hybrid,U156_fr,fr,Le clavier mécanique est arrivé endommagé,POL-09 POL-03 FAQ-02,1,POL-09 CAT-04 FAQ-07
+hybrid,U157_en,en,When will my laptop arrive?,PRO-01 OPS-03 FAQ-01,2,CAT-02 FAQ-01 FAQ-05
+hybrid,U158_fr,fr,Ce câble USB-C est-il compatible avec iPhone ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-03 CAT-04 CAT-06
+hybrid,U159_en,en,I want to talk to a manager,PRO-04 OPS-01,1,OPS-01 PRO-04 REG-03
+hybrid,U160_en,en,The box of my mechanical keyboard was open when delivered svp,POL-09 POL-03 FAQ-02,1,POL-03 PRO-02 POL-01
+hybrid,U161_fr,fr,"J'ai reçu un ordinateur portable défectueux, je veux le renvoyer",POL-01 PRO-02 FAQ-04,3,CAT-02 PRO-03 PRO-02
+hybrid,U162_fr,fr,Je souhaite échanger mon souris sans fil,POL-01 PRO-02 FAQ-04,4,CAT-06 OPS-02 CAT-04
+hybrid,U163_en,en,Can I pay in installments?,POL-05 FAQ-03,1,FAQ-03 POL-05 CAT-02
+hybrid,U164_en,en,Can you transfer me to a human?,PRO-04 OPS-01,1,OPS-01 OPS-02 PRO-04
+hybrid,U165_en,en,Payment faield but I was charged,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-04
+hybrid,U166_fr,fr,Ma commande OD664 n'est toujours pas arrivée,POL-09 POL-03 FAQ-02,9,FAQ-01 PRO-01 FAQ-07
+hybrid,U167_fr,fr,Le powerbank est-il étanche 3afak,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-03 CAT-04 CAT-05
+hybrid,U168_fr,fr,Quand vais-je recevoir mon écouteurs sans fil ?,PRO-01 OPS-03 FAQ-01,3,CAT-03 FAQ-06 FAQ-01
+hybrid,U169_en,en,Can I get an invoice for my company?,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-05
+hybrid,U170_fr,fr,Y a-t-il une promo sur les montre connectee ?,POL-10 FAQ-08,1,POL-10 CAT-05 FAQ-08
+hybrid,U171_fr,fr,Mon powerbank chauffe beaucoup,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-04 PRO-03 CAT-01
+hybrid,U172_fr,fr,Accetpez-vous le paiement en espèces ?,POL-05 FAQ-03,2,FAQ-04 FAQ-03 FAQ-08
+hybrid,U173_fr,fr,Puis-je retourner un article ouvert svp,POL-01 PRO-02 FAQ-04,1,POL-01 FAQ-04 REG-01
+hybrid,U174_en,en,Black Friday: what offers on wireless mouse 3afak,POL-10 FAQ-08,3,CAT-04 CAT-06 POL-10
+hybrid,U175_en,en,what payment methods do youaccept?,POL-05 FAQ-03,1,FAQ-03 POL-07 POL-05
+hybrid,U176_fr,fr,J'ai une carte cadeau commentl'utiliser,POL-10 FAQ-08,1,FAQ-08 POL-10 FAQ-03
+hybrid,U177_en,en,I want to track my order stp,PRO-01 OPS-03 FAQ-01,1,FAQ-01 PRO-01 OPS-02
+hybrid,U178_en,en,I'm waiting for the refund for my USB-C cable,POL-02 FAQ-04,2,CAT-04 FAQ-04 POL-01
+hybrid,U179_fr,fr,Avez-vous une réduction pour les étudiants ?,POL-10 FAQ-08,1,FAQ-08 POL-10 CAT-03
+hybrid,U180_fr,fr,Comment puis-je retourner mon powerbank ?,POL-01 PRO-02 FAQ-04,1,FAQ-04 FAQ-06 POL-01
+hybrid,U181_fr,fr,Mon montre connectée redémarre tout seul,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-05 PRO-03 FAQ-07
+hybrid,U182_en,en,The bluetooth on my USB-C cable won't connect,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 CAT-03 PRO-03
+hybrid,U183_fr,fr,Batterie de mon montre connectée défectueuse garantie 3afak,POL-04 PRO-03 REG-02 FAQ-05,1,POL-04 PRO-03 CAT-05
+hybrid,U184_en,en,The box of my smartphone was open when dleivered,POL-09 POL-03 FAQ-02,2,CAT-01 POL-03 POL-01
+hybrid,U185_fr,fr,Ce écran 24 pouces est-il compatible avec iPhone ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,FAQ-06 CAT-05 CAT-03
+hybrid,U186_en,en,I want to dispute a charge on my card,POL-05 FAQ-03,1,FAQ-03 POL-05 POL-10
+hybrid,U187_en,en,It's been 10 days and nothing arrived,POL-09 POL-03 FAQ-02,6,FAQ-04 FAQ-01 FAQ-03
+hybrid,U188_fr,fr,Quel odrinateur portable me recommandez-vous pour un budget limité ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-02 FAQ-06 CAT-06
+hybrid,U189_en,en,The wifi on my laptop doesn't work,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-02 CAT-04 PRO-03
+hybrid,U190_fr,fr,Quels moyens de paiement acceptez-vous,POL-05 FAQ-03,1,FAQ-03 POL-07 POL-05
+hybrid,U191_fr,fr,Je n'arrive pas à me connecter à mon compte 3afak,POL-06 REG-03 FAQ-07,1,FAQ-07 PRO-03 POL-06
+hybrid,U192_fr,fr,Comment suis-je rembourse ?,POL-02 FAQ-04,1,FAQ-04 POL-02 FAQ-02
+hybrid,U193_fr,fr,Comment faire jouer la garantie,POL-04 PRO-03 REG-02 FAQ-05,1,REG-02 FAQ-05 PRO-03
+hybrid,U194_fr,fr,J'ai été débité deux fois pour la même commande,POL-05 FAQ-03,2,FAQ-01 FAQ-03 POL-05
+hybrid,U195_en,en,Has my package been shipped?,PRO-01 OPS-03 FAQ-01,4,FAQ-02 POL-09 POL-03
+hybrid,U196_en,en,When will I get my refund?,POL-02 FAQ-04,1,FAQ-04 POL-02 FAQ-08
+hybrid,U197_en,en,I want to get my fast charger repaired under warranty,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 PRO-03 REG-02
+hybrid,U198_fr,fr,Black Friday : quelles offres sur les ecran 24 pouces merci,POL-10 FAQ-08,1,POL-10 POL-04 CAT-06
+hybrid,U199_en,en,Does the warranty cover a cracked screen?,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 CAT-06 POL-04
+hybrid,U200_fr,fr,J'ai commandé un tablette il y a 12 jours et je n'ai rien reçu,POL-09 POL-03 FAQ-02,3,FAQ-01 CAT-06 POL-09
+hybrid,U201_en,en,I received a damaged wireless mouse and want to return it,POL-01 PRO-02 FAQ-04,4,POL-02 CAT-04 CAT-02
+hybrid,U202_fr,fr,Où trouver le mode d'emploi de mon écran 24 pouces ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 FAQ-01 PRO-01
+hybrid,U203_fr,fr,Combien de temps pour un remboursement ?,POL-02 FAQ-04,1,FAQ-04 POL-05 POL-02
+hybrid,U204_fr,fr,quelle est la duree de garantie de ce cable usb-c ?,POL-04 PRO-03 REG-02 FAQ-05,2,CAT-04 FAQ-05 REG-02
+hybrid,U205_en,en,"I ordered a smartwatch yesterday, when will it be delivered?",PRO-01 OPS-03 FAQ-01,3,FAQ-02 CAT-05 FAQ-01
+hybrid,U206_fr,fr,Y a-t-il une étiquette de retour ?,POL-01 PRO-02 FAQ-04,1,PRO-02 POL-01 OPS-04
+hybrid,U207_fr,fr,quelle est la durée de garantie de ce clavier mécanique,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 POL-04 PRO-03
+hybrid,U208_fr,fr,Avez-vous le montre connectee en noir ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-05 CAT-04 FAQ-07
+hybrid,U209_en,en,Can I pay cash on delivery,POL-05 FAQ-03,1,POL-05 FAQ-03 FAQ-04
+hybrid,U210_en,en,how do i start a return 3afak,POL-01 PRO-02 FAQ-04,1,PRO-02 POL-01 FAQ-04
+hybrid,U211_en,en,How do I reset my tablet,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 FAQ-07 CAT-02
+hybrid,U212_fr,fr,Ma carte a ete refusee au paiement merci,POL-05 FAQ-03,1,FAQ-03 FAQ-04 POL-05
+hybrid,U213_fr,fr,Le montant dbite est incorrect,POL-05 FAQ-03,1,FAQ-03 POL-03 OPS-01
+hybrid,U214_en,en,"My wireless headphones broke after 3 months, is it covered?",POL-04 PRO-03 REG-02 FAQ-05,2,CAT-03 FAQ-05 POL-04
+hybrid,U215_en,en,My wireless mouse is frozen,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-04 CAT-06 PRO-03
+hybrid,U216_en,en,I forgot my password,POL-06 REG-03 FAQ-07,1,FAQ-07 REG-03 OPS-02
+hybrid,U217_fr,fr,Mon colis est perdu,POL-09 POL-03 FAQ-02,1,FAQ-02 POL-09 POL-03
+hybrid,U218_en,en,How do I start a return?,POL-01 PRO-02 FAQ-04,1,PRO-02 POL-01 FAQ-04
+hybrid,U219_fr,fr,Est-il encoe possible d'annuler ma commande,POL-08 FAQ-01,1,POL-08 FAQ-01 OPS-03
+hybrid,U220_fr,fr,mon montre connectée redémarre tout seul please,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-05 PRO-03 CAT-03
+hybrid,U221_en,en,My promotion wasn't applied,POL-10 FAQ-08,1,FAQ-08 POL-10 POL-02
+hybrid,U222_en,en,Do you have a loyalty program?,POL-10 FAQ-08,1,POL-10 FAQ-08 FAQ-01
+hybrid,U223_fr,fr,Mon colis est arrivé acssé,POL-09 POL-03 FAQ-02,1,FAQ-02 OPS-03 POL-09
+hybrid,U224_fr,fr,Comment puis-je retourner mon smartphone svp,POL-01 PRO-02 FAQ-04,1,POL-01 FAQ-04 FAQ-06
+hybrid,U225_fr,fr,où est mon chargeur rapide,PRO-01 OPS-03 FAQ-01,9,CAT-04 CAT-06 CAT-01
+hybrid,U226_fr,fr,Quel est le prix du écran 24 pouces ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-06 POL-04 CAT-02
+hybrid,U227_en,en,I ordered a 24-inch monitor 12 days ago and received nothing,POL-09 POL-03 FAQ-02,1,POL-09 FAQ-01 OPS-03
+hybrid,U228_en,en,I received a damaged laptop and want to return it merci,POL-01 PRO-02 FAQ-04,2,CAT-02 PRO-02 POL-09
+hybrid,U229_fr,fr,Combien de jours pour retourner un produit,POL-01 PRO-02 FAQ-04,1,FAQ-04 POL-07 OPS-02
+hybrid,U230_fr,fr,Comment changer mon mot de passe ?,POL-06 REG-03 FAQ-07,1,FAQ-07 FAQ-01 PRO-02
+hybrid,U231_fr,fr,Puis-je cumuler deux codes promo,POL-10 FAQ-08,1,FAQ-08 FAQ-03 POL-10
+hybrid,U232_fr,fr,mon remboursement n'est pas arrivé sur ma carte svp,POL-02 FAQ-04,1,FAQ-04 FAQ-03 POL-02
+hybrid,U233_en,en,I'd like to exchange my laptop,POL-01 PRO-02 FAQ-04,3,CAT-02 CAT-04 POL-01
+hybrid,U234_fr,fr,Quand vais-je recevoir mon smartphone ?,PRO-01 OPS-03 FAQ-01,8,CAT-01 FAQ-05 FAQ-06
+hybrid,U235_fr,fr,j'ai ublié mon mot de passe,POL-06 REG-03 FAQ-07,1,FAQ-07 FAQ-01 FAQ-02
+hybrid,U236_fr,fr,Comment payer ma commande 3afak,POL-05 FAQ-03,1,POL-05 FAQ-03 FAQ-01
+hybrid,U237_en,en,I want to get my 24-inch monitor repaired under warranty,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 PRO-03 POL-04
+hybrid,U238_fr,fr,Comment puis-je retourner mon casque Bluetooth 3afak,POL-01 PRO-02 FAQ-04,2,CAT-03 POL-01 FAQ-04
+hybrid,U239_en,en,What's the difference between these two wireless headphones?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-03 CAT-04 CAT-05
+hybrid,U240_en,en,What are the specs of this USB-C cable?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-06 CAT-04 CAT-02
+hybrid,U241_fr,fr,Le remboursement est-il fait ?,POL-02 FAQ-04,1,FAQ-04 FAQ-08 POL-02
+hybrid,U242_en,en,How many loyalty points do I have?,POL-10 FAQ-08,1,FAQ-08 POL-10 POL-03
+hybrid,U243_en,en,I ordered a fast charger 12 days ago and received nothing svp,POL-09 POL-03 FAQ-02,2,FAQ-01 POL-09 OPS-03
+hybrid,U244_fr,fr,Je veux parler à un conseiller,PRO-04 OPS-01,2,OPS-02 PRO-04 OPS-01
+hybrid,U245_fr,fr,Pouvez-vous me conseiller un casque Bluetooth pour le gaming,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-03 PRO-03 CAT-06
+hybrid,U246_en,en,How long does a refund take?,POL-02 FAQ-04,1,FAQ-04 PRO-02 POL-02
+hybrid,U247_en,en,My apyment was declined why,POL-05 FAQ-03,1,FAQ-03 POL-10 FAQ-08
+hybrid,U248_en,en,My wireless headphones gets very hot,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-03 CAT-04 CAT-05
+hybrid,U249_en,en,I'd like to exchange my wireless headphones svp,POL-01 PRO-02 FAQ-04,2,CAT-03 POL-01 CAT-04
+hybrid,U250_fr,fr,J'ai commandé un powerbank hier quand sera-t-il livré,PRO-01 OPS-03 FAQ-01,2,FAQ-02 OPS-03 FAQ-01
+hybrid,U251_fr,fr,"Le souris sans fil ne me convient pas, je voudrais le retourner",POL-01 PRO-02 FAQ-04,1,FAQ-04 FAQ-06 POL-02
+hybrid,U252_en,en,My card was declined at checkout,POL-05 FAQ-03,1,FAQ-03 FAQ-04 POL-05
+hybrid,U253_en,en,The wifi on my laptop doesn't work please,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-02 CAT-04 PRO-03
+hybrid,U254_en,en,I don't want to talk to a bot,PRO-04 OPS-01,2,OPS-02 OPS-01 REG-03
+hybrid,U255_en,en,I'd rather speak to a real person,PRO-04 OPS-01,2,OPS-02 PRO-04 FAQ-07
+hybrid,U256_fr,fr,Le carton de mon ordinateur portable etait ouvert a la livraison 3afak,POL-09 POL-03 FAQ-02,1,POL-03 CAT-02 POL-10
+hybrid,U257_fr,fr,Le remboursement est-ilf ait ?,POL-02 FAQ-04,1,POL-02 FAQ-04 FAQ-08
+hybrid,U258_fr,fr,Le livreur n'est psa venu,POL-09 POL-03 FAQ-02,2,PRO-01 FAQ-02 FAQ-01
+hybrid,U259_fr,fr,Y a--til une promo sur les montre connectée,POL-10 FAQ-08,1,POL-10 CAT-05 FAQ-08
+hybrid,U260_fr,fr,Ça fait 10 jours et je n'ai rien reçu,POL-09 POL-03 FAQ-02,2,FAQ-01 POL-09 FAQ-03
+hybrid,U261_fr,fr,Comment payer ma commande ?,POL-05 FAQ-03,1,FAQ-03 FAQ-01 POL-05
+hybrid,U262_en,en,is there a dealon mechanical keyboard?,POL-10 FAQ-08,6,CAT-06 CAT-04 CAT-02
+hybrid,U263_en,en,I'm waiting for the refund for my wireless mouse,POL-02 FAQ-04,1,FAQ-04 POL-02 CAT-04
+hybrid,U264_en,en,I ordered a 24-inch monitor yesterday when will it be delivered,PRO-01 OPS-03 FAQ-01,2,FAQ-02 FAQ-01 OPS-04
+hybrid,U265_en,en,I want to speak to a human agent,PRO-04 OPS-01,1,PRO-04 OPS-02 OPS-01
+hybrid,U266_en,en,What personal data do you collect?,POL-06 REG-03 FAQ-07,1,FAQ-07 POL-06 REG-03
+hybrid,U267_fr,fr,Peut-on payer en plusieurs fois ?,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-04
+hybrid,U268_en,en,"My fast charger stopped working, is itunder warranty?",POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 CAT-01 CAT-04
+hybrid,U269_en,en,It says delivered but I never got it,POL-09 POL-03 FAQ-02,2,PRO-01 FAQ-02 POL-09
+hybrid,U270_fr,fr,J veux me désinscrire de la newsletter,POL-06 REG-03 FAQ-07,1,FAQ-07 OPS-02 OPS-03
+hybrid,U271_fr,fr,Ce écran 24 pouces est-il compatible avec iPhone mrci,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,FAQ-06 CAT-05 CAT-03
+hybrid,U272_fr,fr,J'ai commandé un ordinateur portable il y a 12 jours et je n'ai rien reçu,POL-09 POL-03 FAQ-02,3,CAT-02 FAQ-01 POL-09
+hybrid,U273_en,en,i'm waiting for the refund for my wireless hadphones,POL-02 FAQ-04,1,FAQ-04 POL-02 PRO-03
+hybrid,U274_fr,fr,Où envoyer mon écouteurs sans fil en panne pour le SAV ?,POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 FAQ-05 CAT-03
+hybrid,U275_fr,fr,Le carton de mon souris sans fil etait ouvert a la livraison,POL-09 POL-03 FAQ-02,2,CAT-06 POL-03 FAQ-07
+hybrid,U276_fr,fr,Le carton de mon powerbank était ouvert à la livraison,POL-09 POL-03 FAQ-02,1,POL-03 FAQ-01 POL-01
+hybrid,U277_fr,fr,"Personne ne repond a mes messages, je veux un responsable",PRO-04 OPS-01,1,OPS-01 OPS-02 OPS-05
+hybrid,U278_fr,fr,Quel powerbank me recommandez-vous pour un budget limité please,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-01 CAT-02 CAT-06
+hybrid,U279_en,en,Do you still have the power bank in stock?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,FAQ-06 CAT-04 FAQ-01
+hybrid,U280_en,en,Where do I send my faulty tablet for after-sales service merci,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 PRO-03 CAT-06
+hybrid,U281_en,en,Has my package been shipped,PRO-01 OPS-03 FAQ-01,4,FAQ-02 POL-09 POL-03
+hybrid,U282_en,en,An agent please,PRO-04 OPS-01,2,OPS-03 OPS-01 PRO-04
+hybrid,U283_en,en,The courier never showed up,POL-09 POL-03 FAQ-02,1,POL-09 PRO-01 REG-04
+hybrid,U284_en,en,What is the price of the wireless mouse?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-04 CAT-06 CAT-05
+hybrid,U285_en,en,My parcel is lost,POL-09 POL-03 FAQ-02,1,POL-09 FAQ-02 POL-03
+hybrid,U286_en,en,Order status please,PRO-01 OPS-03 FAQ-01,1,OPS-03 FAQ-01 OPS-02
+hybrid,U287_fr,fr,Mon clavier mécanique est planté,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 CAT-04 PRO-03
+hybrid,U288_fr,fr,Quelles données personnelles collectez-vous ?,POL-06 REG-03 FAQ-07,1,FAQ-07 POL-06 POL-07
+hybrid,U289_fr,fr,Quel powerbank me recommandez-vous pour un budget limité ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-01 FAQ-06 CAT-02
+hybrid,U290_en,en,How do I reset my Bluetooth spaker?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,2,FAQ-07 CAT-03 PRO-03
+hybrid,U291_fr,fr,J'attends le remboursement de mon casqeu Bluetooth,POL-02 FAQ-04,3,PRO-03 CAT-03 FAQ-04
+hybrid,U292_fr,fr,"Mon ordinateur portable ne fonctionne plus, il est sous garantie ?",POL-04 PRO-03 REG-02 FAQ-05,2,CAT-02 PRO-03 FAQ-05
+hybrid,U293_fr,fr,Je veux parler à un responsable,PRO-04 OPS-01,1,PRO-04 OPS-05 OPS-01
+hybrid,U294_fr,fr,J'ai ee debite deux fois pour la meme commande,POL-05 FAQ-03,2,FAQ-01 FAQ-03 POL-05
+hybrid,U295_fr,fr,Acceptez-vous les cartes Visa et Mastercard ?,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-08
+hybrid,U296_fr,fr,Comment obtenir ma facture stp,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-05
+hybrid,U297_fr,fr,Quelle différence entre ces deux smartphone ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-01 FAQ-06 CAT-04
+hybrid,U298_fr,fr,J'ai commande un tablette il y a12 jours et je n'ai rien recu,POL-09 POL-03 FAQ-02,3,CAT-06 FAQ-01 POL-09
+hybrid,U299_fr,fr,Passez-moi un agent humain3 afak,PRO-04 OPS-01,1,PRO-04 OPS-01 FAQ-07
+hybrid,U300_en,en,Do you use cookies?,POL-06 REG-03 FAQ-07,1,POL-06 FAQ-07 PRO-01
+hybrid,U301_fr,fr,Comment supprimer mon compte ?,POL-06 REG-03 FAQ-07,1,FAQ-07 PRO-01 FAQ-01
+hybrid,U302_en,en,My package is late,POL-09 POL-03 FAQ-02,1,FAQ-02 POL-03 POL-09
+hybrid,U303_fr,fr,Quelle différence entre ces deux écran 24 pouces 3afak,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-06 POL-04 CAT-02
+hybrid,U304_fr,fr,quelle est l'autonomie de la batterie du ordinateur portable,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-02 CAT-05 CAT-01
+hybrid,U305_fr,fr,Y a-t-il une promo sur les montre connectée ?,POL-10 FAQ-08,2,CAT-05 POL-10 FAQ-08
+hybrid,U306_en,en,Black Friday: what offers on smartwatch merci,POL-10 FAQ-08,2,CAT-05 POL-10 CAT-06
+hybrid,U307_en,en,My card is blocked on your site,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-07
+hybrid,U308_en,en,What does the warranty cover 3afak,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 POL-04 CAT-05
+hybrid,U309_fr,fr,Comment obtenir ma facture ?,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-05
+hybrid,U310_en,en,how do i change my password,POL-06 REG-03 FAQ-07,1,FAQ-07 POL-08 POL-06
+hybrid,U311_en,en,Is there a deal on smartwatch?,POL-10 FAQ-08,10,CAT-05 FAQ-05 POL-01
+hybrid,U312_en,en,Let me talk to a representative,PRO-04 OPS-01,5,OPS-04 FAQ-07 OPS-02
+hybrid,U313_en,en,I want to dispute a hcarge on my card,POL-05 FAQ-03,1,FAQ-03 POL-05 POL-10
+hybrid,U314_fr,fr,Combien coûte el smartphone 3afak,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-01 FAQ-06 FAQ-02
+hybrid,U315_fr,fr,Je veux un échange sous garantie pour mon chargeur rapide,POL-04 PRO-03 REG-02 FAQ-05,2,CAT-04 FAQ-05 CAT-01
+hybrid,U316_en,en,Is the tablet availble,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-06 CAT-04 FAQ-05
+hybrid,U317_fr,fr,Je veux me désinscrire de la newsletter,POL-06 REG-03 FAQ-07,1,FAQ-07 OPS-02 FAQ-08
+hybrid,U318_fr,fr,J'attends le remboursement de mon chargeur rapide 3afak,POL-02 FAQ-04,1,FAQ-04 POL-02 POL-05
+hybrid,U319_en,en,Black Friday: what offers on laptop 3afak,POL-10 FAQ-08,1,POL-10 CAT-02 CAT-04
+hybrid,U320_en,en,The wifi on my Bluetooth speaker doesn't work,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-03 PRO-03 CAT-06
+hybrid,U321_fr,fr,Mon cols est en retard,POL-09 POL-03 FAQ-02,1,FAQ-02 POL-03 OPS-02
+hybrid,U322_fr,fr,Y a-t-il une promo sur les écouteurs sans fil ?,POL-10 FAQ-08,1,FAQ-08 CAT-03 POL-10
+hybrid,U323_fr,fr,le wifi de mon écouteurs sans fil ne marche pas 3afak,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-03 OPS-02 CAT-04
+hybrid,U324_fr,fr,Combien de temps pour un remboursement stp,POL-02 FAQ-04,1,FAQ-04 POL-05 POL-02
+hybrid,U325_fr,fr,Utilisez-vous des cokies,POL-06 REG-03 FAQ-07,2,FAQ-08 POL-06 FAQ-06
+hybrid,U326_fr,fr,Le câble USB-C est-il étanche please,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-02 CAT-06 CAT-04
+hybrid,U327_fr,fr,Le colis est marqué livré mais je ne l'ai pas reçu,POL-09 POL-03 FAQ-02,1,POL-09 PRO-01 FAQ-01
+hybrid,U328_fr,fr,J'ai reçu un ordinateur portable défectueux je veux le renvoyer,POL-01 PRO-02 FAQ-04,4,CAT-02 PRO-03 POL-09
+hybrid,U329_fr,fr,Proposez-vous le paiement en 3 fois pour un montre connectée ?,POL-05 FAQ-03,1,POL-05 FAQ-03 CAT-05
+hybrid,U330_fr,fr,Le tablette est arrivé endommagé,POL-09 POL-03 FAQ-02,1,POL-09 FAQ-02 CAT-06
+hybrid,U331_fr,fr,Le livreur n'est pas venu,POL-09 POL-03 FAQ-02,6,FAQ-01 PRO-04 FAQ-04
+hybrid,U332_en,en,I received a damaged USB-C cable and want to return it,POL-01 PRO-02 FAQ-04,2,CAT-04 POL-01 POL-09
+hybrid,U333_fr,fr,"Mon paiement a été refusé, pourquoi ?",POL-05 FAQ-03,1,FAQ-03 FAQ-04 FAQ-08
+hybrid,U334_fr,fr,"Personne ne répond à mes messages, je veux un responsable",PRO-04 OPS-01,1,OPS-01 OPS-02 OPS-05
+hybrid,U335_en,en,I entered the wrong address can I fix it,POL-08 FAQ-01,5,POL-03 FAQ-07 FAQ-02
+hybrid,U336_en,en,Do you offer installments for a wireless mouse?,POL-05 FAQ-03,3,CAT-04 CAT-02 POL-05
+hybrid,U337_en,en,Do you have a student discount?,POL-10 FAQ-08,1,FAQ-08 POL-10 POL-02
+hybrid,U338_fr,fr,Pouvez-vous me transférer à un humain ?,PRO-04 OPS-01,2,OPS-02 PRO-04 OPS-01
+hybrid,U339_en,en,What's the storage capacity of this power bank,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-04 CAT-01 CAT-06
+hybrid,U340_en,en,Let me talk to a representative 3afak,PRO-04 OPS-01,2,OPS-04 OPS-01 REG-01
+hybrid,U341_fr,fr,avez-vous encore du stock de casque bluetooth merci,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-03 PRO-03 CAT-06
+hybrid,U342_fr,fr,Comment modifier l'adresse email de mon compte ?,POL-06 REG-03 FAQ-07,1,FAQ-07 FAQ-02 FAQ-01
+hybrid,U343_en,en,Do you offer installments for a fas charger please,POL-05 FAQ-03,1,POL-05 CAT-02 CAT-01
+hybrid,U344_en,en,How do I pair my fast charger?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-03 CAT-04 CAT-01
+hybrid,U345_fr,fr,Comment puis-je retourner mon montre connectée,POL-01 PRO-02 FAQ-04,2,CAT-05 PRO-02 FAQ-04
+hybrid,U346_fr,fr,Je veux renvoyer monmontre connectée,POL-01 PRO-02 FAQ-04,1,PRO-02 CAT-05 FAQ-01
+hybrid,U347_en,en,How do I change the email o nmy account?,POL-06 REG-03 FAQ-07,1,FAQ-07 PRO-01 POL-02
+hybrid,U348_en,en,I have a gift card how do I use it stp,POL-10 FAQ-08,1,POL-10 FAQ-08 FAQ-03
+hybrid,U349_en,en,Is card payment secure?,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-04
+hybrid,U350_en,en,I want my data deleted,POL-06 REG-03 FAQ-07,1,FAQ-07 REG-03 POL-06
+hybrid,U351_en,en,Return my mechanical keyboard,POL-01 PRO-02 FAQ-04,1,FAQ-04 OPS-02 PRO-02
+hybrid,U352_en,en,Black Friday: what offers on tablet?,POL-10 FAQ-08,2,CAT-06 POL-10 FAQ-06
+hybrid,U353_fr,fr,Y a-t-il des promotions en ce moment ?,POL-10 FAQ-08,1,POL-10 FAQ-08 FAQ-07
+hybrid,U354_en,en,When will the USB-C cable be back in stock stp,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,FAQ-06 CAT-04 CAT-06
+hybrid,U355_fr,fr,un agent s'il vous plaît please,PRO-04 OPS-01,1,PRO-04 OPS-01 OPS-03
+hybrid,U356_en,en,How mayn days do I have to return an item?,POL-01 PRO-02 FAQ-04,1,FAQ-04 POL-01 POL-07
+hybrid,U357_en,en,What is the price of the laptop,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-02 FAQ-05 CAT-04
+hybrid,U358_en,en,Is this smartphone compatible with iPhone?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,FAQ-06 CAT-05 CAT-01
+hybrid,U359_fr,fr,J'attends le remboursement de mon casque Bluetooth,POL-02 FAQ-04,3,CAT-03 PRO-03 FAQ-04
+hybrid,U360_en,en,Do you offer installments for a fast charger?,POL-05 FAQ-03,2,CAT-04 POL-05 CAT-01
+hybrid,U361_en,en,Return my fast charger,POL-01 PRO-02 FAQ-04,2,CAT-04 PRO-02 OPS-02
+hybrid,U362_fr,fr,Comment suis-je remboursé ?,POL-02 FAQ-04,1,FAQ-04 FAQ-02 POL-02
+hybrid,U363_en,en,Nobody answers my messages I want a manager,PRO-04 OPS-01,1,OPS-01 PRO-04 OPS-02
+hybrid,U364_fr,fr,Le clavier mécanique est-il disponible ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-04 CAT-06 CAT-03
+hybrid,U365_en,en,I can't log into my account,POL-06 REG-03 FAQ-07,1,FAQ-07 FAQ-01 POL-06
+hybrid,U366_en,en,What's the difference between these two 24-inch monitor?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,2,FAQ-01 CAT-04 REG-03
+hybrid,U367_en,en,How do I change the email on my account?,POL-06 REG-03 FAQ-07,1,FAQ-07 FAQ-02 PRO-04
+hybrid,U368_en,en,Does th ewarranty cover a cracked screen,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 POL-04 CAT-06
+hybrid,U369_fr,fr,Mon code promo ne fonctione pas,POL-10 FAQ-08,1,FAQ-08 POL-10 FAQ-03
+hybrid,U370_en,en,The box of my tablet was open when delivered,POL-09 POL-03 FAQ-02,2,CAT-06 POL-03 POL-01
+hybrid,U371_fr,fr,Comment je peux suivre mon colis please,PRO-01 OPS-03 FAQ-01,2,FAQ-02 OPS-03 FAQ-01
+hybrid,U372_fr,fr,Ce ordinateur portable est-il neuf ou reconditionné please,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-02 FAQ-06 POL-10
+hybrid,U373_en,en,I want to unsubscribe from the newsletter,POL-06 REG-03 FAQ-07,1,FAQ-07 OPS-02 OPS-03
+hybrid,U374_en,en,How do I delete my account,POL-06 REG-03 FAQ-07,1,FAQ-07 FAQ-05 POL-06
+hybrid,U375_fr,fr,Black Friday : quelles offres sur les écran 24 pouces ?,POL-10 FAQ-08,1,POL-10 CAT-06 POL-04
+hybrid,U376_en,en,Can I change the delivery address of m yorder stp,POL-08 FAQ-01,2,FAQ-02 POL-08 PRO-01
+hybrid,U377_en,en,How long is the warranty n this fast charger,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 REG-02 CAT-01
+hybrid,U378_en,en,I received a damaged smartwatcha nd want to return it,POL-01 PRO-02 FAQ-04,6,POL-09 CAT-05 POL-02
+hybrid,U379_en,en,Where do I send my faulty fast charger for after-sales service 3afak,POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 FAQ-05 CAT-04
+hybrid,U380_en,en,how many loyalty points do i have,POL-10 FAQ-08,1,FAQ-08 POL-10 POL-03
+hybrid,U381_fr,fr,Je n'arrive pas à me connecter à mon compte,POL-06 REG-03 FAQ-07,1,FAQ-07 FAQ-01 PRO-01
+hybrid,U382_en,en,I want to track my order,PRO-01 OPS-03 FAQ-01,1,FAQ-01 PRO-01 OPS-02
+hybrid,U383_fr,fr,Passez-moi quelqu'un de reel,PRO-04 OPS-01,8,FAQ-07 REG-04 FAQ-01
+hybrid,U384_en,en,how much does the smartwatch cost stp,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-05 FAQ-05 POL-04
+hybrid,U385_fr,fr,Mon smartphone est tombé en panne après 3 mois c'estc ouvert,POL-04 PRO-03 REG-02 FAQ-05,1,POL-04 FAQ-05 CAT-01
+hybrid,U386_en,en,Is cardpayment secure?,POL-05 FAQ-03,1,FAQ-03 POL-05 POL-06
+hybrid,U387_fr,fr,"J'ai commande un cable USB-C hier, quand sera-t-il livre ?",PRO-01 OPS-03 FAQ-01,8,CAT-06 FAQ-02 CAT-02
+hybrid,U388_en,en,i ordreed a power bank 12 days ago and received nothing,POL-09 POL-03 FAQ-02,6,OPS-03 FAQ-01 FAQ-03
+hybrid,U389_en,en,How do I reset my wireless headphones?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,2,FAQ-07 CAT-03 PRO-03
+hybrid,U390_fr,fr,Où envoyer mon tablette en panne pour le SAV ?,POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 FAQ-05 OPS-04
+hybrid,U391_fr,fr,Comment appairer mon tablette,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 PRO-04 FAQ-05
+hybrid,U392_en,en,what's the difference between these two smartphone please,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-01 FAQ-06 CAT-04
+hybrid,U393_en,en,"I ordered by mistake, I wnat to cancel",POL-08 FAQ-01,1,POL-08 POL-10 FAQ-01
+hybrid,U394_en,en,"I ordered a 24-inch monitor yesterday, when will it be delivered?",PRO-01 OPS-03 FAQ-01,2,FAQ-02 FAQ-01 PRO-01
+hybrid,U395_en,en,How do I pair my power bank svp,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-03 CAT-04 CAT-05
+hybrid,U396_fr,fr,Quels moyens de paiement acceptez-vous ?,POL-05 FAQ-03,1,FAQ-03 POL-05 POL-07
+hybrid,U397_en,en,I wnat my data deleted,POL-06 REG-03 FAQ-07,1,FAQ-07 REG-03 POL-06
+hybrid,U398_en,en,I want to send back my wireless mouse,POL-01 PRO-02 FAQ-04,2,CAT-04 PRO-02 CAT-06
+hybrid,U399_fr,fr,Black Firday : quelles offres sur les clavier mécanique stp,POL-10 FAQ-08,2,CAT-04 POL-10 FAQ-08
+hybrid,U400_en,en,How do I use a discount code?,POL-10 FAQ-08,1,FAQ-08 POL-10 FAQ-03
+hybrid,U401_fr,fr,J'attends e remboursement de mon casque Bluetooth merci,POL-02 FAQ-04,3,CAT-03 PRO-03 FAQ-04
+hybrid,U402_en,en,Are there any promotions right now?,POL-10 FAQ-08,1,POL-10 FAQ-08 FAQ-06
+hybrid,U403_fr,fr,Black Friday : quelles offres sur les câble USB-C merci,POL-10 FAQ-08,4,CAT-04 CAT-02 CAT-06
+hybrid,U404_fr,fr,Mon ordinateur portable est planté,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-02 CAT-04 POL-10
+hybrid,U405_fr,fr,Je conteste un prélèvement sur ma carte,POL-05 FAQ-03,1,FAQ-03 POL-10 POL-05
+hybrid,U406_en,en,I ordered a tablet 12 days ago and received nothing,POL-09 POL-03 FAQ-02,3,CAT-06 FAQ-01 POL-09
+hybrid,U407_en,en,How do I make a warranty claim?,POL-04 PRO-03 REG-02 FAQ-05,1,POL-04 PRO-03 FAQ-05
+hybrid,U408_fr,fr,Comment utiliser un code de réduction ?,POL-10 FAQ-08,1,FAQ-08 POL-10 FAQ-03
+hybrid,U409_en,en,Can I combine two promo codes?,POL-10 FAQ-08,2,FAQ-03 FAQ-08 POL-10
+hybrid,U410_en,en,What personal data do you cllect?,POL-06 REG-03 FAQ-07,2,POL-07 POL-06 REG-03
+hybrid,U411_fr,fr,Quand vais-je recevoir mon écouteurs sans fil,PRO-01 OPS-03 FAQ-01,3,CAT-03 FAQ-05 FAQ-01
+hybrid,U412_en,en,"My Bluetooth speaker stopped working, is it under warranty?",POL-04 PRO-03 REG-02 FAQ-05,1,PRO-03 CAT-03 FAQ-05
+hybrid,U413_fr,fr,Le tablette estarrivé endommagé,POL-09 POL-03 FAQ-02,1,POL-09 CAT-06 FAQ-02
+hybrid,U414_fr,fr,Je veux que mes odnnées soient supprimées,POL-06 REG-03 FAQ-07,1,FAQ-07 REG-03 OPS-02
+hybrid,U415_en,en,My mechanical keyboard won't charge anymore,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-04 CAT-06 PRO-03
+hybrid,U416_fr,fr,Ma carte a été refusée au paiement,POL-05 FAQ-03,1,FAQ-03 FAQ-04 POL-05
+hybrid,U417_en,en,I was charged twice,POL-05 FAQ-03,1,FAQ-03 FAQ-01 PRO-04
+hybrid,U418_fr,fr,Quelle est la durée de garantie de ce câble USB-C ?,POL-04 PRO-03 REG-02 FAQ-05,1,FAQ-05 CAT-04 REG-02
+hybrid,U419_fr,fr,Utilisez-vous des cookies ?,POL-06 REG-03 FAQ-07,1,FAQ-07 POL-06 FAQ-08
+hybrid,U420_en,en,When will my latop arrive svp,PRO-01 OPS-03 FAQ-01,2,POL-04 FAQ-01 POL-03
+hybrid,U421_fr,fr,Puis-je payer à la livraison ?,POL-05 FAQ-03,1,FAQ-03 POL-05 FAQ-01
+hybrid,U422_fr,fr,Je souhaite échangr mon ordinateur portable,POL-01 PRO-02 FAQ-04,6,CAT-02 POL-10 CAT-04
+hybrid,U423_fr,fr,Le câble USB-C est arrivé endommagé,POL-09 POL-03 FAQ-02,3,CAT-04 CAT-06 POL-09
+hybrid,U424_fr,fr,Passez-moi quelqu'un de réel,PRO-04 OPS-01,11,REG-04 FAQ-07 FAQ-02
+hybrid,U425_en,en,My mechanical keyboard is frozen,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-04 CAT-06 CAT-02
+hybrid,U426_en,en,How can I return my tablet stp,POL-01 PRO-02 FAQ-04,2,CAT-06 PRO-02 POL-01
+hybrid,U427_fr,fr,Avez-vous des codes promo ?,POL-10 FAQ-08,1,POL-10 FAQ-08 FAQ-03
+hybrid,U428_en,en,How do I delete my account?,POL-06 REG-03 FAQ-07,1,FAQ-07 FAQ-05 POL-06
+hybrid,U429_en,en,My mechancal keyboard won't turn on,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-06 CAT-04 PRO-03
+hybrid,U430_fr,fr,"J'ai commandé un souris sans fil hier, quand sera-t-il livré please",PRO-01 OPS-03 FAQ-01,3,FAQ-02 FAQ-07 FAQ-01
+hybrid,U431_en,en,Where can I find the user manual for my fast charger?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,1,CAT-04 CAT-01 CAT-02
+hybrid,U432_en,en,How do I change my password?,POL-06 REG-03 FAQ-07,1,FAQ-07 POL-06 POL-08
+hybrid,U433_en,en,I received a damaged smartwatch and want to return it,POL-01 PRO-02 FAQ-04,6,CAT-05 POL-09 FAQ-02
+hybrid,U434_fr,fr,Où trouver mon lien de suivi ?,PRO-01 OPS-03 FAQ-01,1,FAQ-01 PRO-01 FAQ-02
+hybrid,U435_en,en,Do you offre installments for a Bluetooth speaker please,POL-05 FAQ-03,2,CAT-03 POL-05 PRO-03
+hybrid,U436_en,en,Error when paying for orde rORD825,POL-05 FAQ-03,4,POL-10 OPS-03 PRO-04
+hybrid,U437_fr,fr,Mon souris sans fil ne charge plus please,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-05,2,PRO-03 CAT-04 CAT-06
+hybrid,U438_en,en,How can I access my personal data?,POL-06 REG-03 FAQ-07,1,POL-06 REG-03 FAQ-07
+hybrid,U439_en,en,"I entered the wrong address, can I fix it?",POL-08 FAQ-01,5,FAQ-07 FAQ-02 POL-03
+hybrid,U440_fr,fr,Acceptez-vous le paiement en espèces ?,POL-05 FAQ-03,1,FAQ-03 FAQ-04 POL-05
+hybrid,U441_fr,fr,J'attends le remboursement de mon chargeur rapide,POL-02 FAQ-04,1,FAQ-04 POL-02 POL-05
+hybrid,U442_en,en,Can I return an opened product?,POL-01 PRO-02 FAQ-04,1,PRO-02 FAQ-04 REG-01
+hybrid,U443_fr,fr,Quelle est l'autonomie de la batterie du câble USB-C ?,CAT-01 CAT-02 CAT-03 CAT-04 CAT-05 CAT-06 FAQ-06,1,CAT-02 CAT-04 CAT-06
+hybrid,U444_fr,fr,Comment annuler ma commande ?,POL-08 FAQ-01,1,POL-08 FAQ-01 OPS-03
+hybrid,U445_fr,fr,"Je me suis trompé d'adresse, puis-je la corriger ?",POL-08 FAQ-01,2,FAQ-02 FAQ-01 FAQ-07
+hybrid,U446_en,en,I want to send back my Bluetooth speaker,POL-01 PRO-02 FAQ-04,3,CAT-03 PRO-03 PRO-02
+hybrid,U447_en,en,"My payment was declined, why?",POL-05 FAQ-03,1,FAQ-03 FAQ-04 POL-07
+hybrid,U448_fr,fr,Puis-je modifier l'adresse de livraison de ma commande ?,POL-08 FAQ-01,2,FAQ-02 FAQ-01 POL-08

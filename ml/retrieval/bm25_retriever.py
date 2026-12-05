@@ -10,7 +10,7 @@ from typing import Any, Iterable, Optional
 import numpy as np
 from rank_bm25 import BM25Okapi
 
-from .config import DEFAULT_LANGUAGE, LANGUAGES
+from .config import BM25_B, BM25_K1, DEFAULT_LANGUAGE, LANGUAGES
 from .language import detect_language
 from .models import Chunk
 from .preprocessing import tokenize
@@ -31,8 +31,8 @@ class BM25Retriever:
         chunks: Iterable[Chunk],
         stem: bool = True,
         use_title: bool = True,
-        k1: float = 1.5,
-        b: float = 0.75,
+        k1: float = BM25_K1,
+        b: float = BM25_B,
     ) -> None:
         self.stem = stem
         self.use_title = use_title

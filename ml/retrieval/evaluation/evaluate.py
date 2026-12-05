@@ -6,7 +6,7 @@ paired comparisons against the first retriever.
 
     python -m ml.retrieval.evaluation.evaluate
     python -m ml.retrieval.evaluation.evaluate --questions ml/retrieval/evaluation/test_set.jsonl
-    python -m ml.retrieval.evaluation.evaluate --retrievers bm25
+    python -m ml.retrieval.evaluation.evaluate --retrievers bm25 dense hybrid --baseline dense
 
 Adding a retriever (for example the hybrid one) only needs one more entry in
 `build_retrievers`.
@@ -24,13 +24,14 @@ from typing import Any, Optional, Sequence
 import numpy as np
 
 from ..benchmark_embeddings import load_dev_set
-from ..config import ROOT
+from ..config import HYBRID_DENSE_WEIGHT, ROOT, RRF_K
 from ..data_loader import load_chunks
 from .metrics import per_question_scores, unique
 
 KS = (1, 3, 5, 10)
 RETRIEVE_TOP = 50  # chunks retrieved per question, then collapsed to distinct documents
 DEFAULT_QUESTIONS = ROOT / "ml" / "retrieval" / "evaluation" / "dev_set.jsonl"
+TUNING_SET = ROOT / "ml" / "retrieval" / "evaluation" / "tuning_set.jsonl"
 OUT_DIR = ROOT / "experiments" / "retrieval"
 
 
@@ -88,17 +89,19 @@ def column(evaluation: Evaluation, metric: str, mask: Optional[Sequence[bool]] =
 def build_retrievers(names: Sequence[str]) -> dict[str, Any]:
     from ..bm25_retriever import BM25Retriever
     from ..dense_retriever import DenseRetriever
+    from ..hybrid_retriever import HybridRetriever
 
+    unknown = set(names) - {"bm25", "dense", "hybrid"}
+    if unknown:
+        raise ValueError(f"unknown retriever(s) {sorted(unknown)}")
     chunks, _ = load_chunks()
-    retrievers: dict[str, Any] = {}
-    for name in names:
-        if name == "bm25":
-            retrievers[name] = BM25Retriever(chunks)
-        elif name == "dense":
-            retrievers[name] = DenseRetriever()
-        else:
-            raise ValueError(f"unknown retriever {name!r}")
-    return retrievers
+    bm25 = BM25Retriever(chunks) if {"bm25", "hybrid"} & set(names) else None
+    dense = DenseRetriever() if {"dense", "hybrid"} & set(names) else None
+    built = {"bm25": bm25, "dense": dense}
+    if "hybrid" in names:
+        built["hybrid"] = HybridRetriever(  # the model and the index are shared
+            [dense, bm25], weights=[HYBRID_DENSE_WEIGHT, 1.0], k=RRF_K)
+    return {name: built[name] for name in names}
 
 
 def summary_rows(evaluations: list[Evaluation], questions: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -136,24 +139,33 @@ def comparison_rows(evaluations: list[Evaluation], questions: list[dict[str, Any
     return rows
 
 
-def print_report(evaluations: list[Evaluation], questions: list[dict[str, Any]]) -> None:
+def print_summary(evaluations: list[Evaluation], questions: list[dict[str, Any]]) -> None:
     rows = summary_rows(evaluations, questions)
     print(f"\n{len(questions)} questions ({len({topic_of(q['qid']) for q in questions})} topics)\n")
-    header = (f"{'retriever':10} {'MRR [95% CI]':24} {'Hit@1':>6} {'Hit@3':>6} {'P@5':>6} "
-              f"{'R@5':>6} {'R@10':>6} {'MRR en':>7} {'MRR fr':>7} {'ms':>7}")
-    print(header)
+    print(f"{'retriever':16} {'MRR [95% CI]':24} {'Hit@1':>6} {'Hit@3':>6} {'P@5':>6} "
+          f"{'R@5':>6} {'R@10':>6} {'MRR en':>7} {'MRR fr':>7} {'ms':>7}")
     for r in rows:
         mrr = f"{r['mrr']:.3f} [{r['mrr_ci_low']:.3f}, {r['mrr_ci_high']:.3f}]"
-        print(f"{r['retriever']:10} {mrr:24} {r['hit@1']:6.3f} {r['hit@3']:6.3f} {r['precision@5']:6.3f} "
+        print(f"{r['retriever']:16} {mrr:24} {r['hit@1']:6.3f} {r['hit@3']:6.3f} {r['precision@5']:6.3f} "
               f"{r['recall@5']:6.3f} {r['recall@10']:6.3f} {r.get('mrr_en', float('nan')):7.3f} "
               f"{r.get('mrr_fr', float('nan')):7.3f} {r['query_ms']:7.1f}")
-    comparisons = comparison_rows(evaluations, questions)
+
+
+def print_comparisons(comparisons: list[dict[str, Any]]) -> None:
+    print("\nPaired differences (95% CI). 'clear' means the interval does not contain 0:")
+    for c in comparisons:
+        flag = "clear" if c["clear"] else "not clear"
+        print(f"  {c['comparison']:30} {c['metric']:10} {c['difference']:+.3f} "
+              f"[{c['ci_low']:+.3f}, {c['ci_high']:+.3f}]  {flag}")
+
+
+def print_report(evaluations: list[Evaluation], questions: list[dict[str, Any]],
+                 baseline: Optional[str] = None) -> None:
+    print_summary(evaluations, questions)
+    base = next((e for e in evaluations if e.name == baseline), evaluations[0])
+    comparisons = comparison_rows([base] + [e for e in evaluations if e is not base], questions)
     if comparisons:
-        print("\nPaired differences (95% CI). 'clear' means the interval does not contain 0:")
-        for c in comparisons:
-            flag = "clear" if c["clear"] else "not clear"
-            print(f"  {c['comparison']:16} {c['metric']:10} {c['difference']:+.3f} "
-                  f"[{c['ci_low']:+.3f}, {c['ci_high']:+.3f}]  {flag}")
+        print_comparisons(comparisons)
     by_intent = intent_breakdown(evaluations, questions)
     if by_intent:
         names = [ev.name for ev in evaluations]
@@ -205,14 +217,15 @@ def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser()
     parser.add_argument("--questions", type=Path, default=DEFAULT_QUESTIONS)
-    parser.add_argument("--retrievers", nargs="+", default=["bm25", "dense"], choices=["bm25", "dense"],
-                        help="the first one is the baseline of the paired comparisons")
+    parser.add_argument("--retrievers", nargs="+", default=["bm25", "dense", "hybrid"],
+                        choices=["bm25", "dense", "hybrid"])
+    parser.add_argument("--baseline", help="retriever the others are compared with (default: the first)")
     parser.add_argument("--out-dir", type=Path, default=OUT_DIR)
     args = parser.parse_args()
 
     questions = load_dev_set(args.questions)
     evaluations = run_evaluation(build_retrievers(args.retrievers), questions)
-    print_report(evaluations, questions)
+    print_report(evaluations, questions, args.baseline)
     write_csvs(evaluations, questions, args.out_dir, args.questions.stem)
 
 

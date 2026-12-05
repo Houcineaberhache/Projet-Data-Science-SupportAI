@@ -47,19 +47,54 @@ def load_model(key: str) -> tuple[Any, dict[str, str]]:
     return model, spec
 
 
+def _text_key(model_name: str, text: str) -> str:
+    return hashlib.sha1((model_name + "\x00" + text).encode("utf-8")).hexdigest()
+
+
+def _load_store(path) -> dict[str, np.ndarray]:
+    if not path.exists():
+        return {}
+    data = np.load(path)
+    return dict(zip(data["keys"].tolist(), data["vectors"]))
+
+
+def _save_store(path, store: dict[str, np.ndarray]) -> None:
+    np.savez(path, keys=np.array(list(store), dtype=str), vectors=np.stack(list(store.values())))
+
+
 def encode_passages(model, spec: dict[str, str], chunks: list[Chunk]) -> tuple[np.ndarray, Optional[float]]:
-    """Embeddings of every chunk, cached on disk. Returns (embeddings, seconds or None if cached)."""
+    """Embeddings of every chunk. Returns (embeddings, seconds spent encoding or None if nothing was encoded).
+
+    Vectors are cached on disk PER TEXT: changing the chunking only encodes the texts that are new.
+    """
     texts = [spec["passage_prefix"] + chunk_text(c) for c in chunks]
-    digest = hashlib.sha1((spec["name"] + "\n".join(texts)).encode("utf-8")).hexdigest()[:10]
+    keys = [_text_key(spec["name"], t) for t in texts]
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    path = CACHE_DIR / f"{spec['name'].split('/')[-1]}-{digest}.npy"
-    if path.exists():
-        return np.load(path), None
-    start = time.perf_counter()
-    emb = model.encode(texts, batch_size=16, normalize_embeddings=True, show_progress_bar=True)
-    seconds = time.perf_counter() - start
-    np.save(path, emb)
-    return emb, seconds
+    slug = spec["name"].split("/")[-1]
+    store_path = CACHE_DIR / f"{slug}-vectors.npz"
+    store = _load_store(store_path)
+
+    # import the whole-corpus cache written by the first benchmark runs, if it is still there
+    digest = hashlib.sha1((spec["name"] + "\n".join(texts)).encode("utf-8")).hexdigest()[:10]
+    legacy = CACHE_DIR / f"{slug}-{digest}.npy"
+    if legacy.exists() and any(k not in store for k in keys):
+        legacy_vectors = np.load(legacy)
+        if len(legacy_vectors) == len(texts):
+            for key, vector in zip(keys, legacy_vectors):
+                store.setdefault(key, vector)
+            _save_store(store_path, store)
+
+    missing = [i for i, key in enumerate(keys) if key not in store]
+    seconds: Optional[float] = None
+    if missing:
+        start = time.perf_counter()
+        encoded = model.encode([texts[i] for i in missing], batch_size=16,
+                               normalize_embeddings=True, show_progress_bar=True)
+        seconds = time.perf_counter() - start
+        for i, vector in zip(missing, encoded):
+            store[keys[i]] = vector
+        _save_store(store_path, store)
+    return np.stack([store[key] for key in keys]), seconds
 
 
 def encode_queries(model, spec: dict[str, str], queries: list[str]) -> np.ndarray:

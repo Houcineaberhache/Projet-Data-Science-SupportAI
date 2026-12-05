@@ -1,0 +1,11 @@
+# Used when building with the repository root as context (ml/retrieval/Dockerfile).
+.git
+.venv
+**/__pycache__
+**/*.pyc
+frontend/node_modules
+frontend/.next
+ml/retrieval/.chroma
+ml/retrieval/.cache
+ml/retrieval/.experiments
+experiments

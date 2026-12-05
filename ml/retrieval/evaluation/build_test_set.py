@@ -1,6 +1,9 @@
-"""Build an independent retrieval test set from the NLP team's manual test questions.
+"""Build retrieval question sets from the NLP team's labelled questions.
 
-    python -m ml.retrieval.evaluation.build_test_set
+    python -m ml.retrieval.evaluation.build_test_set                 # the TEST set (manual questions)
+    python -m ml.retrieval.evaluation.build_test_set --source ml/nlp/data/train.csv \\
+        --out ml/retrieval/evaluation/tuning_set.jsonl --prefix U \\
+        --exclude ml/retrieval/evaluation/test_set.jsonl --max-per-intent 40   # a TUNING set
 
 The questions come from ml/nlp/data/test_manual.csv (written by someone else, not
 used to choose or tune anything here). The relevant documents of a question are
@@ -15,6 +18,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import random
 import re
 import sys
 from collections import Counter
@@ -56,6 +60,10 @@ def build_questions(
     intents_path: Path = INTENTS_CSV,
     languages: tuple[str, ...] = ("en", "fr"),
     drop_order_ids: bool = True,
+    prefix: str = "T",
+    exclude: set[tuple[str, str]] | None = None,
+    max_per_intent: int | None = None,
+    seed: int = 0,
 ) -> tuple[list[dict[str, Any]], Counter]:
     intent_docs = load_intent_docs(intents_path)
     stats: Counter = Counter()
@@ -63,7 +71,11 @@ def build_questions(
     seen: set[tuple[str, str]] = set()
 
     with open(manual_path, encoding="utf-8-sig", newline="") as f:
-        for row in csv.DictReader(f):
+        reader = csv.DictReader(f)
+        missing = {"text", "intent", "lang"} - set(reader.fieldnames or [])
+        if missing:
+            raise ValueError(f"{manual_path} has no column {sorted(missing)}; columns are {reader.fieldnames}")
+        for row in reader:
             stats["rows"] += 1
             text, intent, lang = row["text"].strip(), row["intent"].strip(), row["lang"].strip()
             if lang not in languages:
@@ -74,27 +86,56 @@ def build_questions(
                 stats["dropped: mentions an order id"] += 1
             elif (text.casefold(), lang) in seen:
                 stats["dropped: duplicate"] += 1
+            elif exclude and (text.casefold(), lang) in exclude:
+                stats["dropped: also in the excluded set"] += 1
             else:
                 seen.add((text.casefold(), lang))
                 questions.append({
-                    "qid": f"T{len(questions) + 1:03d}_{lang}",
                     "language": lang,
                     "question": text,
                     "relevant_doc_ids": intent_docs[intent],
                     "intent": intent,
                 })
+
+    if max_per_intent:  # a balanced, reproducible sample
+        order = list(range(len(questions)))
+        random.Random(seed).shuffle(order)
+        taken: Counter = Counter()
+        keep = set()
+        for i in order:
+            if taken[questions[i]["intent"]] < max_per_intent:
+                taken[questions[i]["intent"]] += 1
+                keep.add(i)
+        stats["dropped: over the per-intent limit"] = len(questions) - len(keep)
+        questions = [q for i, q in enumerate(questions) if i in keep]
+
+    for n, q in enumerate(questions, start=1):
+        q["qid"] = f"{prefix}{n:03d}_{q['language']}"
     stats["kept"] = len(questions)
     return questions, stats
+
+
+def load_excluded(path: Path) -> set[tuple[str, str]]:
+    with open(path, encoding="utf-8") as f:
+        items = [json.loads(line) for line in f if line.strip()]
+    return {(item["question"].strip().casefold(), item["language"]) for item in items}
 
 
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser()
-    parser.add_argument("--keep-order-ids", action="store_true")
+    parser.add_argument("--source", type=Path, default=MANUAL_CSV, help="CSV with text, intent, lang")
     parser.add_argument("--out", type=Path, default=OUT)
+    parser.add_argument("--prefix", default="T", help="question id prefix (T = test, U = tuning)")
+    parser.add_argument("--exclude", type=Path, help="JSONL question set whose questions must not appear")
+    parser.add_argument("--max-per-intent", type=int)
+    parser.add_argument("--keep-order-ids", action="store_true")
     args = parser.parse_args()
 
-    questions, stats = build_questions(drop_order_ids=not args.keep_order_ids)
+    questions, stats = build_questions(
+        args.source, drop_order_ids=not args.keep_order_ids, prefix=args.prefix,
+        exclude=load_excluded(args.exclude) if args.exclude else None,
+        max_per_intent=args.max_per_intent)
     args.out.write_text("\n".join(json.dumps(q, ensure_ascii=False) for q in questions) + "\n",
                         encoding="utf-8")
     for key, value in stats.items():
