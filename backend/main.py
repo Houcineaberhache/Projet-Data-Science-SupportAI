@@ -1,46 +1,79 @@
+import hashlib
+import hmac
 import os
 import re
 import shutil
+import tempfile
 import zipfile
+from contextlib import asynccontextmanager, contextmanager
+from datetime import datetime, timedelta, timezone
 from xml.etree import ElementTree as ET
 
+import jwt
 import psycopg2
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, File, Header, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from psycopg2.extras import Json
 from pydantic import BaseModel
 from services import (
     classify_intent,
     generate_rag_answer,
-    get_order_status,
     search_documents,
 )
 
-app = FastAPI()
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
-# ---------------------------------------------------------------------------
-# Synthetic orders seed data (10 rows)
-# ---------------------------------------------------------------------------
-_SEED_ORDERS = [
-    ("ORD001", "CUST001", "PROD001", "shipped", "2026-11-10"),
-    ("ORD002", "CUST002", "PROD002", "processing", "2026-11-14"),
-    ("ORD003", "CUST003", "PROD003", "delivered", "2026-11-02"),
-    ("ORD004", "CUST004", "PROD004", "shipped", "2026-11-12"),
-    ("ORD005", "CUST005", "PROD005", "processing", "2026-11-16"),
-    ("ORD006", "CUST006", "PROD006", "delivered", "2026-10-28"),
-    ("ORD007", "CUST007", "PROD007", "cancelled", "N/A"),
-    ("ORD008", "CUST008", "PROD008", "shipped", "2026-11-13"),
-    ("ORD009", "CUST009", "PROD009", "processing", "2026-11-18"),
-    ("ORD010", "CUST010", "PROD010", "delivered", "2026-11-05"),
-]
-
 W_NS = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+_SCRYPT_N = 16384
+_SCRYPT_R = 8
+_SCRYPT_P = 1
+_SCRYPT_DKLEN = 32
+_JWT_EXPIRY_HOURS = 24
+
+
+def _get_jwt_secret() -> str:
+    return os.getenv("JWT_SECRET", "dev-secret-change-in-production")
+
+
+def _hash_password(password: str) -> str:
+    salt = os.urandom(16)
+    digest = hashlib.scrypt(
+        password.encode("utf-8"),
+        salt=salt,
+        n=_SCRYPT_N,
+        r=_SCRYPT_R,
+        p=_SCRYPT_P,
+        dklen=_SCRYPT_DKLEN,
+    )
+    return f"{salt.hex()}:{digest.hex()}"
+
+
+def _verify_password(password: str, password_hash: str) -> bool:
+    try:
+        salt_hex, expected_hex = password_hash.split(":", 1)
+        salt = bytes.fromhex(salt_hex)
+        expected = bytes.fromhex(expected_hex)
+    except ValueError:
+        return False
+    actual = hashlib.scrypt(
+        password.encode("utf-8"),
+        salt=salt,
+        n=_SCRYPT_N,
+        r=_SCRYPT_R,
+        p=_SCRYPT_P,
+        dklen=len(expected),
+    )
+    return hmac.compare_digest(actual, expected)
+
+
+def _create_token(user: dict) -> str:
+    now = datetime.now(timezone.utc)
+    payload = {
+        "sub": str(user["id"]),
+        "email": user["email"],
+        "role": user["role"],
+        "iat": now,
+        "exp": now + timedelta(hours=_JWT_EXPIRY_HOURS),
+    }
+    return jwt.encode(payload, _get_jwt_secret(), algorithm="HS256")
 
 
 def clean_text(text: str) -> str:
@@ -112,159 +145,330 @@ def get_conn():
     )
 
 
-def _init_orders_table() -> None:
-    """Create the orders table if absent and upsert the seed rows (idempotent)."""
+@contextmanager
+def get_db(commit: bool = False):
     conn = get_conn()
-    cur = conn.cursor()
-    cur.execute("""
-        CREATE TABLE IF NOT EXISTS orders (
-            order_id           VARCHAR(20) PRIMARY KEY,
-            customer_id        VARCHAR(20),
-            product_id         VARCHAR(20),
-            status             VARCHAR(30),
-            estimated_delivery VARCHAR(20)
+    cur = None
+    try:
+        cur = conn.cursor()
+        yield cur
+        if commit:
+            conn.commit()
+    finally:
+        if cur is not None:
+            cur.close()
+        conn.close()
+
+
+def _seed_admin_user() -> None:
+    admin_email = os.getenv("ADMIN_EMAIL", "").strip().lower()
+    admin_password = os.getenv("ADMIN_PASSWORD", "")
+    if not admin_email or not admin_password:
+        return
+    password_hash = _hash_password(admin_password)
+    with get_db(commit=True) as cur:
+        cur.execute("SELECT id FROM users WHERE email = %s", (admin_email,))
+        if cur.fetchone() is None:
+            cur.execute(
+                "INSERT INTO users (name, email, password_hash, role)"
+                " VALUES (%s, %s, %s, 'admin') ON CONFLICT (email) DO NOTHING",
+                ("Admin", admin_email, password_hash),
+            )
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    _seed_admin_user()
+    yield
+
+
+app = FastAPI(lifespan=lifespan)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+def get_current_user(authorization: str | None = Header(default=None)) -> dict:
+    if not authorization:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    parts = authorization.split(" ", 1)
+    if len(parts) != 2 or parts[0].lower() != "bearer" or not parts[1].strip():
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    token = parts[1].strip()
+    try:
+        payload = jwt.decode(token, _get_jwt_secret(), algorithms=["HS256"])
+        user_id = int(payload["sub"])
+    except (jwt.PyJWTError, KeyError, TypeError, ValueError):
+        raise HTTPException(status_code=401, detail="Invalid or expired token")
+
+    with get_db() as cur:
+        cur.execute(
+            "SELECT id, name, email, role FROM users WHERE id = %s",
+            (user_id,),
         )
-    """)
-    cur.executemany(
-        "INSERT INTO orders VALUES (%s, %s, %s, %s, %s)"
-        " ON CONFLICT (order_id) DO NOTHING",
-        _SEED_ORDERS,
-    )
-    conn.commit()
-    cur.close()
-    conn.close()
+        row = cur.fetchone()
+    if row is None:
+        raise HTTPException(status_code=401, detail="User not found")
+    return {
+        "id": row[0],
+        "name": row[1],
+        "email": row[2],
+        "role": row[3],
+    }
 
 
-@app.on_event("startup")
-def startup() -> None:
-    _init_orders_table()
+def require_admin(current_user: dict = Depends(get_current_user)) -> dict:
+    if current_user["role"] != "admin":
+        raise HTTPException(status_code=403, detail="Admin access required")
+    return current_user
 
 
 @app.get("/health")
 def health():
     try:
-        conn = get_conn()
-        cur = conn.cursor()
-        cur.execute("SELECT 1")
-        cur.close()
-        conn.close()
+        with get_db() as cur:
+            cur.execute("SELECT 1")
         return {"status": "ok", "database": "connected"}
     except Exception as e:
         raise HTTPException(status_code=503, detail=f"Database unreachable: {e!s}")
 
 
 # ---------------------------------------------------------------------------
-# Order tracking endpoint
+# Auth endpoints
 # ---------------------------------------------------------------------------
 
-@app.get("/api/orders/{order_id}")
-def get_order(order_id: str):
-    conn = get_conn()
-    cur = conn.cursor()
-    cur.execute(
-        "SELECT order_id, customer_id, product_id, status, estimated_delivery"
-        " FROM orders WHERE order_id = %s",
-        (order_id.upper(),),
-    )
-    row = cur.fetchone()
-    cur.close()
-    conn.close()
-    if row is None:
-        raise HTTPException(status_code=404, detail=f"Order {order_id.upper()} not found.")
-    return {
-        "order_id": row[0],
-        "customer_id": row[1],
-        "product_id": row[2],
-        "status": row[3],
-        "estimated_delivery": row[4],
+class RegisterRequest(BaseModel):
+    name: str
+    email: str
+    password: str
+
+
+class LoginRequest(BaseModel):
+    email: str
+    password: str
+
+
+@app.post("/api/auth/register")
+def register(req: RegisterRequest):
+    name = req.name.strip()
+    email = req.email.strip().lower()
+    if not name:
+        raise HTTPException(status_code=400, detail="Name is required")
+    if not email or "@" not in email:
+        raise HTTPException(status_code=400, detail="Valid email is required")
+    if len(req.password) < 8:
+        raise HTTPException(status_code=400, detail="Password must be at least 8 characters")
+
+    password_hash = _hash_password(req.password)
+    with get_db(commit=True) as cur:
+        cur.execute("SELECT id FROM users WHERE email = %s", (email,))
+        if cur.fetchone() is not None:
+            raise HTTPException(status_code=409, detail="Email already registered")
+        try:
+            cur.execute(
+                "INSERT INTO users (name, email, password_hash, role)"
+                " VALUES (%s, %s, %s, 'client') RETURNING id, name, email, role",
+                (name, email, password_hash),
+            )
+            row = cur.fetchone()
+        except psycopg2.IntegrityError:
+            raise HTTPException(status_code=409, detail="Email already registered")
+
+    user = {
+        "id": row[0],
+        "name": row[1],
+        "email": row[2],
+        "role": row[3],
     }
+    return {"token": _create_token(user), "user": user}
+
+
+@app.post("/api/auth/login")
+def login(req: LoginRequest):
+    email = req.email.strip().lower()
+    with get_db() as cur:
+        cur.execute(
+            "SELECT id, name, email, password_hash, role FROM users WHERE email = %s",
+            (email,),
+        )
+        row = cur.fetchone()
+    if row is None or not _verify_password(req.password, row[3]):
+        raise HTTPException(status_code=401, detail="Invalid email or password")
+
+    user = {
+        "id": row[0],
+        "name": row[1],
+        "email": row[2],
+        "role": row[4],
+    }
+    return {"token": _create_token(user), "user": user}
+
+
+@app.get("/api/auth/me")
+def me(current_user: dict = Depends(get_current_user)):
+    return current_user
 
 
 # ---------------------------------------------------------------------------
-# Chat endpoint: routed by intent
+# Chat and conversation endpoints
 # ---------------------------------------------------------------------------
 
 class ChatRequest(BaseModel):
     message: str
+    conversation_id: int | None = None
 
 
-_ORDER_ID_RE = re.compile(r"\b(ORD\d+)\b", re.IGNORECASE)
+def _generate_chat_reply(message: str) -> tuple[str, list]:
+    classify_intent(message)
+    try:
+        docs = search_documents(message)
+    except Exception as exc:
+        return (
+            f"Unable to retrieve documents from the knowledge base: {exc!s}",
+            [],
+        )
+
+    rag = generate_rag_answer(message, docs)
+    return rag.get("answer", ""), rag.get("sources", [])
 
 
 @app.post("/api/chat")
-def chat(req: ChatRequest):
-    intent_res = classify_intent(req.message)
-    intent = intent_res.get("intent", "")
-
-    if intent == "order_tracking":
-        match = _ORDER_ID_RE.search(req.message)
-        if not match:
-            return {
-                "answer": "Could you please provide your order ID (e.g. ORD001) so I can check its status?",
-                "sources": [],
-            }
-        order_id = match.group(1).upper()
-        try:
-            order_data = get_order_status(order_id)
-        except Exception as exc:
-            return {
-                "answer": f"Unable to reach the order tracking service: {exc!s}",
-                "sources": [],
-            }
-
-        if order_data.get("status") == "not found":
-            answer = order_data.get("message", f"Order {order_id} not found.")
+def chat(req: ChatRequest, current_user: dict = Depends(get_current_user)):
+    with get_db(commit=True) as cur:
+        if req.conversation_id is not None:
+            cur.execute(
+                "SELECT id FROM conversations WHERE id = %s AND user_id = %s",
+                (req.conversation_id, current_user["id"]),
+            )
+            if cur.fetchone() is None:
+                raise HTTPException(status_code=404, detail="Conversation not found")
+            conv_id = req.conversation_id
         else:
-            status = order_data.get("status", "unknown")
-            est = order_data.get("estimated_delivery", "N/A")
-            answer = f"Order {order_id}: status is **{status}**, estimated delivery {est}."
+            cur.execute(
+                "INSERT INTO conversations (user_id, title) VALUES (%s, %s) RETURNING id",
+                (current_user["id"], req.message[:40]),
+            )
+            conv_id = cur.fetchone()[0]
 
-        return {
-            "answer": answer,
-            "sources": [],
-        }
+        cur.execute(
+            "INSERT INTO messages (conversation_id, role, text, sources)"
+            " VALUES (%s, 'user', %s, %s)",
+            (conv_id, req.message, Json([])),
+        )
 
-    # Any other intent -> search_documents via MCP, pass to RAG client
-    try:
-        docs = search_documents(req.message)
-    except Exception as exc:
-        return {
-            "answer": f"Unable to retrieve documents from the knowledge base: {exc!s}",
-            "sources": [],
-        }
+    answer, sources = _generate_chat_reply(req.message)
 
-    rag = generate_rag_answer(req.message, docs)
+    with get_db(commit=True) as cur:
+        cur.execute(
+            "INSERT INTO messages (conversation_id, role, text, sources)"
+            " VALUES (%s, 'bot', %s, %s)",
+            (conv_id, answer, Json(sources)),
+        )
+
     return {
-        "answer": rag.get("answer", ""),
-        "sources": rag.get("sources", []),
+        "answer": answer,
+        "sources": sources,
+        "conversation_id": conv_id,
     }
 
 
+@app.get("/api/conversations")
+def list_conversations(current_user: dict = Depends(get_current_user)):
+    with get_db() as cur:
+        cur.execute(
+            "SELECT id, title, created_at FROM conversations"
+            " WHERE user_id = %s ORDER BY created_at DESC, id DESC",
+            (current_user["id"],),
+        )
+        rows = cur.fetchall()
+    return [
+        {
+            "id": row[0],
+            "title": row[1],
+            "created_at": row[2].isoformat() if row[2] else None,
+        }
+        for row in rows
+    ]
+
+
+@app.get("/api/conversations/{conversation_id}/messages")
+def get_conversation_messages(conversation_id: int, current_user: dict = Depends(get_current_user)):
+    with get_db() as cur:
+        cur.execute(
+            "SELECT id FROM conversations WHERE id = %s AND user_id = %s",
+            (conversation_id, current_user["id"]),
+        )
+        if cur.fetchone() is None:
+            raise HTTPException(status_code=404, detail="Conversation not found")
+        cur.execute(
+            "SELECT role, text, sources, created_at FROM messages"
+            " WHERE conversation_id = %s ORDER BY id ASC",
+            (conversation_id,),
+        )
+        rows = cur.fetchall()
+    return [
+        {
+            "role": row[0],
+            "text": row[1],
+            "sources": row[2] if row[2] is not None else [],
+            "created_at": row[3].isoformat() if row[3] else None,
+        }
+        for row in rows
+    ]
+
+
 # ---------------------------------------------------------------------------
-# Document upload endpoint
+# Document admin endpoints
 # ---------------------------------------------------------------------------
+
+@app.get("/api/admin/documents")
+def list_documents(current_user: dict = Depends(require_admin)):
+    with get_db() as cur:
+        cur.execute(
+            "SELECT id, title, uploaded_at, COALESCE(LENGTH(content), 0)"
+            " FROM documents ORDER BY uploaded_at DESC, id DESC"
+        )
+        rows = cur.fetchall()
+    return [
+        {
+            "id": row[0],
+            "title": row[1],
+            "uploaded_at": row[2].isoformat() if row[2] else None,
+            "text_length": row[3],
+        }
+        for row in rows
+    ]
+
 
 @app.post("/api/admin/upload")
-def upload(file: UploadFile = File(...)):
+def upload(file: UploadFile = File(...), current_user: dict = Depends(require_admin)):
     name = os.path.basename(file.filename or "")
-    if os.path.splitext(name)[1].lower() not in {".pdf", ".txt", ".docx"}:
+    ext = os.path.splitext(name)[1].lower()
+    if ext not in {".pdf", ".txt", ".docx"}:
         raise HTTPException(400, "Only PDF, TXT, DOCX allowed")
-    os.makedirs("uploads", exist_ok=True)
-    saved_path = os.path.join("uploads", name)
-    with open(saved_path, "wb") as f:
-        shutil.copyfileobj(file.file, f)
 
-    content = extract_text(saved_path)
+    tmp = tempfile.NamedTemporaryFile(suffix=ext, delete=False)
+    try:
+        shutil.copyfileobj(file.file, tmp)
+        tmp.close()
+        content = extract_text(tmp.name)
+    finally:
+        if os.path.exists(tmp.name):
+            try:
+                os.remove(tmp.name)
+            except OSError:
+                pass
+
     chunks_count = 3  # fake
 
-    conn = get_conn()
-    cur = conn.cursor()
-    cur.execute(
-        "INSERT INTO documents (title, content, chunks_count) VALUES (%s, %s, %s) RETURNING id",
-        (name, content, chunks_count),
-    )
-    doc_id = cur.fetchone()[0]
-    conn.commit()
-    cur.close()
-    conn.close()
+    with get_db(commit=True) as cur:
+        cur.execute(
+            "INSERT INTO documents (title, content, chunks_count) VALUES (%s, %s, %s) RETURNING id",
+            (name, content, chunks_count),
+        )
+        doc_id = cur.fetchone()[0]
     return {"document_id": doc_id, "title": name, "chunks_count": chunks_count}

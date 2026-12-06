@@ -28,9 +28,6 @@ ENV PYTHONUNBUFFERED=1
 # Copy application files
 COPY --chown=appuser:appgroup . .
 
-# Ensure upload directory exists and is writable by non-root user
-RUN mkdir -p /app/uploads && chown -R appuser:appgroup /app/uploads
-
 USER appuser
 
 EXPOSE 8000
