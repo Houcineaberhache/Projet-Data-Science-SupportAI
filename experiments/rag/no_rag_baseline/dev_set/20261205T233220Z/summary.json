@@ -1,0 +1,31 @@
+{
+  "total_questions": 50,
+  "succeeded": 50,
+  "failed": 0,
+  "primary_model_count": 35,
+  "fallback_model_count": 15,
+  "latency_ms": {
+    "mean": 929.45,
+    "median": 846.68,
+    "p95": 1803.69
+  },
+  "tokens": {
+    "prompt_tokens": 9998,
+    "completion_tokens": 10343,
+    "total_tokens": 20341
+  },
+  "by_language": {
+    "en": {
+      "total": 25,
+      "succeeded": 25,
+      "failed": 0,
+      "fallback": 7
+    },
+    "fr": {
+      "total": 25,
+      "succeeded": 25,
+      "failed": 0,
+      "fallback": 8
+    }
+  }
+}
