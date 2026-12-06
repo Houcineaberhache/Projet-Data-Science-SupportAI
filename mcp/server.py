@@ -1,4 +1,6 @@
+import json
 import os
+import urllib.request
 import psycopg2
 from starlette.requests import Request
 from starlette.responses import JSONResponse
@@ -31,7 +33,32 @@ async def health(request: Request) -> JSONResponse:
 
 @mcp.tool()
 def search_documents(query: str) -> list[dict]:
-    """Keyword search (ILIKE) in documents.content, returns up to 3 results with title and the matching text."""
+    """Search documents via RETRIEVAL_SERVICE_URL when set, falling back to PostgreSQL ILIKE search."""
+    retrieval_url = os.getenv("RETRIEVAL_SERVICE_URL", "").strip()
+    if retrieval_url:
+        try:
+            body = json.dumps({"query": query, "top_k": 3}).encode("utf-8")
+            req = urllib.request.Request(
+                retrieval_url,
+                data=body,
+                headers={"Content-Type": "application/json", "Accept": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                payload = json.loads(resp.read().decode("utf-8"))
+            if not isinstance(payload, dict) or not isinstance(payload.get("results"), list):
+                raise ValueError("Missing 'results' list in retrieval response")
+            return [
+                {
+                    "doc_name": item["doc_name"],
+                    "snippet": item["snippet"],
+                    "score": item["score"],
+                }
+                for item in payload["results"]
+            ]
+        except Exception as exc:
+            print(f"Warning: retrieval service call failed ({exc!s}), falling back to PostgreSQL", flush=True)
+
     conn = get_conn()
     cur = conn.cursor()
     try:
