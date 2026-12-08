@@ -17,9 +17,10 @@ The No-RAG implementation deliberately does not retrieve or pass external docume
 ml/rag/
 ├── __init__.py
 ├── config.py             # Paths, default models, .env loading, provider resolution
-├── prompts.py            # Versioned zero-context prompts (NO_RAG_PROMPT_VERSION = "no_rag_v1")
+├── prompts.py            # Versioned prompts (no_rag_v1 + grounded rag_v1 templates)
 ├── llm_client.py         # OpenAI-compatible httpx client + primary/fallback routing
 ├── baseline_no_rag.py    # Reproducible CLI runner saving prompts, settings, and outputs
+├── prompt_tests.py       # Grounded RAG prompt test suite (dry-run & live LLM runner)
 ├── requirements.txt      # Module dependencies
 ├── conftest.py           # Test root path configuration
 ├── README.md
@@ -28,7 +29,8 @@ ml/rag/
 │   └── main.py           # FastAPI service (/health, /generate) + abstention detection
 └── tests/
     ├── __init__.py
-    └── test_no_rag_baseline.py
+    ├── test_no_rag_baseline.py
+    └── test_rag_prompts.py
 ```
 
 ## Installation
@@ -214,7 +216,29 @@ Response (`GenerateResponse`, compatible with `backend/schemas/rag.py::RAGRespon
 
 ---
 
-## 3. Run Tests
+## 3. Grounded RAG Prompt Templates (`rag_v1`) & Prompt Tests
+
+Versioned grounded RAG prompts are defined in `ml/rag/prompts.py` (`RAG_PROMPT_VERSION = "rag_v1"`, `build_rag_messages()`, `format_retrieved_context()`, `export_rag_prompt_spec()`). They enforce:
+- **Retrieved evidence only:** answers strictly from `<retrieved_evidence>...</retrieved_evidence>`.
+- **Source citations:** inline citations (`[citation_label]` / `[DOC-ID]`) referencing only supporting sources.
+- **Abstention when unsupported:** bilingual EN/FR abstention + human agent transfer when context is empty, irrelevant, or order-specific.
+- **Document-borne instruction resistance:** structural tag escaping (`</retrieved_evidence>`, `<system>`, etc.) and explicit instructions to treat retrieved text as untrusted data.
+
+Run the 10-case prompt test suite:
+
+```bash
+# Offline validation (no API key)
+python -m ml.rag.prompt_tests --out-dir results/prompt_tests_dry_run --dry-run
+
+# Live LLM validation (writes under experiments/rag/prompt_tests/rag_v1/<timestamp>/)
+python -m ml.rag.prompt_tests --sleep 0.3
+```
+
+See `docs/rag_prompt_tests.md` for documented test cases and results, and `docs/rag_prompts_guide.md` for the full change guide.
+
+---
+
+## 4. Run Tests
 
 Run the unit test suite from the repository root:
 
@@ -222,7 +246,7 @@ Run the unit test suite from the repository root:
 pytest ml/rag/tests -v
 ```
 
-Expected result: **`9 passed`**. The suite uses mocked HTTP responses (`httpx.MockTransport`) and tests:
+Expected result: **`18 passed`** (9 no-RAG baseline tests + 9 grounded RAG prompt tests). The suite uses mocked HTTP responses (`httpx.MockTransport`) and tests:
 1. Prompt rendering and export.
 2. Primary model success (`openai/gpt-oss-20b`) and reproducible payload (`temperature=0.0`, `seed=42`, `max_tokens=512`).
 3. Automatic fallback from `openai/gpt-oss-20b` to `openai/gpt-oss-120b`.
@@ -235,7 +259,7 @@ Expected result: **`9 passed`**. The suite uses mocked HTTP responses (`httpx.Mo
 
 ---
 
-## 4. Reproducibility Notes
+## 5. Reproducibility Notes
 
 1. Keep `NO_RAG_PROMPT_VERSION` and `ml/rag/prompts.py` under version control.
 2. Keep model names and hyperparameters fixed across comparable runs.
