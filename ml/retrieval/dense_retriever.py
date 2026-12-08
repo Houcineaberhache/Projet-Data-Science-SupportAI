@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import Any, Optional
-
+import numpy as np
 from .config import CHROMA_PATH, DEFAULT_LANGUAGE, EMBEDDING_MODEL, LANGUAGES
 from .embedding_models import CANDIDATES, encode_queries, load_model
 from .language import detect_language
@@ -47,7 +47,54 @@ class DenseRetriever:
         if language not in LANGUAGES:
             raise ValueError(f"language must be 'auto', 'fr' or 'en', got {language!r}")
         return language
+    def compute_similarities(
+        self,
+        query: str,
+        chunk_ids: list[str],
+    ) -> dict[str, float]:
 
+        if not chunk_ids:
+            return {}
+
+        query_vector = np.asarray(
+            encode_queries(self.model, self.spec, [query])[0]
+        )
+
+        similarities = {}
+
+        for collection in (
+            self.collection,
+            self.extra_collection
+        ):
+            if collection is None:
+                continue
+
+            stored = collection.get(
+                ids=chunk_ids,
+                include=["embeddings"]
+            )
+
+            for chunk_id, embedding in zip(
+                stored["ids"],
+                stored["embeddings"]
+            ):
+                vector = np.asarray(embedding)
+
+                denominator = (
+                    np.linalg.norm(query_vector)
+                    * np.linalg.norm(vector)
+                )
+
+                if denominator > 0:
+                    similarity = np.dot(
+                        query_vector, vector
+                    ) / denominator
+
+                    similarities[chunk_id] = float(
+                        np.clip(similarity, -1.0, 1.0)
+                    )
+
+        return similarities
     def search(
         self,
         query: str,

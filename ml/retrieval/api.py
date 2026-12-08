@@ -33,8 +33,13 @@ class RetrieveRequest(BaseModel):
 class SourceDocument(BaseModel):
     doc_name: str
     snippet: str
-    score: float      # 0 to 1, for display
-    raw_score: float  # what the retriever computed (depends on the mode)
+    score: float
+    raw_score: float
+    similarity: Optional[float] = Field(
+        default=None,
+        ge=-1.0,
+        le=1.0
+    )
     rank: int
     chunk_id: str
     doc_id: str

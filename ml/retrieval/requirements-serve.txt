@@ -1,10 +1,20 @@
-# Runtime dependencies of the retrieval service (used by the Docker image).
-# PyTorch (CPU) is installed separately in the Dockerfile.
+# Runtime dependencies of the retrieval service.
+# PyTorch CPU is installed separately in the Dockerfile.
+
 rank-bm25
 nltk
 langdetect
-sentence-transformers
-chromadb
+
+# Embedding model dependencies validated locally
+sentence-transformers==6.3.0
+transformers==5.20.2
+huggingface-hub==2.5.0
+tokenizers==0.23.3
+
+# Vector database
+chromadb==1.5.9
+
+# Core dependencies
 numpy
 fastapi
 uvicorn
