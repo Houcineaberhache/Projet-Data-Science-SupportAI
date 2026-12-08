@@ -160,6 +160,11 @@ def get_db(commit: bool = False):
         conn.close()
 
 
+def _ensure_schema() -> None:
+    with get_db(commit=True) as cur:
+        cur.execute("ALTER TABLE messages ADD COLUMN IF NOT EXISTS intent VARCHAR(50)")
+
+
 def _seed_admin_user() -> None:
     admin_email = os.getenv("ADMIN_EMAIL", "").strip().lower()
     admin_password = os.getenv("ADMIN_PASSWORD", "")
@@ -178,6 +183,7 @@ def _seed_admin_user() -> None:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    _ensure_schema()
     _seed_admin_user()
     yield
 
@@ -322,18 +328,29 @@ class ChatRequest(BaseModel):
     conversation_id: int | None = None
 
 
-def _generate_chat_reply(message: str) -> tuple[str, list]:
-    classify_intent(message)
+def _generate_chat_reply(message: str) -> tuple[str, list, str | None]:
+    intent: str | None = None
+    try:
+        intent_res = classify_intent(message)
+        if isinstance(intent_res, dict) and not intent_res.get("is_fallback"):
+            raw_intent = intent_res.get("intent")
+            if isinstance(raw_intent, str) and raw_intent.strip():
+                intent = raw_intent.strip()[:50]
+    except Exception as exc:
+        print(f"Warning: intent classification failed ({exc!s}), intent not saved", flush=True)
+        intent = None
+
     try:
         docs = search_documents(message)
     except Exception as exc:
         return (
             f"Unable to retrieve documents from the knowledge base: {exc!s}",
             [],
+            intent,
         )
 
     rag = generate_rag_answer(message, docs)
-    return rag.get("answer", ""), rag.get("sources", [])
+    return rag.get("answer", ""), rag.get("sources", []), intent
 
 
 @app.post("/api/chat")
@@ -356,13 +373,19 @@ def chat(req: ChatRequest, current_user: dict = Depends(get_current_user)):
 
         cur.execute(
             "INSERT INTO messages (conversation_id, role, text, sources)"
-            " VALUES (%s, 'user', %s, %s)",
+            " VALUES (%s, 'user', %s, %s) RETURNING id",
             (conv_id, req.message, Json([])),
         )
+        user_msg_id = cur.fetchone()[0]
 
-    answer, sources = _generate_chat_reply(req.message)
+    answer, sources, intent = _generate_chat_reply(req.message)
 
     with get_db(commit=True) as cur:
+        if intent is not None:
+            cur.execute(
+                "UPDATE messages SET intent = %s WHERE id = %s",
+                (intent, user_msg_id),
+            )
         cur.execute(
             "INSERT INTO messages (conversation_id, role, text, sources)"
             " VALUES (%s, 'bot', %s, %s)",
@@ -424,6 +447,29 @@ def get_conversation_messages(conversation_id: int, current_user: dict = Depends
 # ---------------------------------------------------------------------------
 # Document admin endpoints
 # ---------------------------------------------------------------------------
+
+@app.get("/api/admin/stats")
+def admin_stats(current_user: dict = Depends(require_admin)):
+    with get_db() as cur:
+        cur.execute(
+            "SELECT intent, COUNT(*) AS cnt"
+            " FROM messages"
+            " WHERE role = 'user' AND intent IS NOT NULL"
+            " GROUP BY intent"
+            " ORDER BY cnt DESC, intent ASC"
+        )
+        rows = cur.fetchall()
+    total = sum(row[1] for row in rows)
+    intents = [
+        {
+            "intent": row[0],
+            "count": row[1],
+            "percentage": round(row[1] * 100.0 / total, 1),
+        }
+        for row in rows
+    ]
+    return {"total": total, "intents": intents}
+
 
 @app.get("/api/admin/documents")
 def list_documents(current_user: dict = Depends(require_admin)):

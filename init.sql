@@ -28,5 +28,6 @@ CREATE TABLE messages (
     role VARCHAR(20) NOT NULL CHECK (role IN ('user', 'bot')),
     text TEXT NOT NULL,
     sources JSONB DEFAULT '[]'::jsonb,
+    intent VARCHAR(50),
     created_at TIMESTAMP DEFAULT NOW()
 );
