@@ -26,6 +26,7 @@ class DenseRetriever:
         spec: Optional[dict[str, str]] = None,
         collection=None,
         warmup: bool = True,
+        extra_collection=None,
     ) -> None:
         """Open the index and load the model ONCE, at start-up (never per request).
 
@@ -35,6 +36,7 @@ class DenseRetriever:
         self.spec = spec or CANDIDATES[model_key]
         # open the index first: a missing or mismatched index fails fast, before the slow model load
         self.collection = collection if collection is not None else open_collection(self.spec["name"], path)
+        self.extra_collection = extra_collection  # documents uploaded at run time (same embedding space)
         self.model = model if model is not None else load_model(model_key)[0]
         if warmup:
             encode_queries(self.model, self.spec, ["warm-up"])  # the first call is always slower
@@ -62,5 +64,9 @@ class DenseRetriever:
         query_embedding = encode_queries(self.model, self.spec, [query])[0]
         hits = query_collection(self.collection, query_embedding, top_k=top_k,
                                 language=lang, filters=filters)
+        if self.extra_collection is not None and self.extra_collection.count() > 0:
+            hits += query_collection(self.extra_collection, query_embedding, top_k=top_k,
+                                     language=lang, filters=filters)
+            hits = sorted(hits, key=lambda hit: -hit[1])[:top_k]  # cosine scores are comparable
         return [SearchResult(rank=rank, score=similarity, chunk=chunk)
                 for rank, (chunk, similarity) in enumerate(hits, start=1)]

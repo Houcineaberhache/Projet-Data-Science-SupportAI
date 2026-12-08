@@ -17,7 +17,7 @@ class SearchResult:
         """Shape used by the /retrieve response (see docs/retrieval_schema.md)."""
         c = self.chunk
         return {
-            "doc_name": f"{c.doc_id} \u00b7 {c.title}",
+            "doc_name": c.title if c.doc_type == "upload" else f"{c.doc_id} \u00b7 {c.title}",
             "snippet": c.text,
             "score": round(self.score, 4),
             "rank": self.rank,

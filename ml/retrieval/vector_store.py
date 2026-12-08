@@ -41,6 +41,18 @@ def _create_collection(client, name: str, model_name: str):
         return client.create_collection(name=name, metadata={**metadata, "hnsw:space": "cosine"})
 
 
+def upsert_chunks(collection, chunks: Sequence[Chunk], embeddings: np.ndarray) -> None:
+    """Add (or replace, by chunk id) chunks with their vectors, by batches."""
+    for start in range(0, len(chunks), BATCH_SIZE):
+        batch = chunks[start:start + BATCH_SIZE]
+        collection.upsert(
+            ids=[c.chunk_id for c in batch],
+            embeddings=np.asarray(embeddings[start:start + BATCH_SIZE], dtype=float).tolist(),
+            documents=[c.text for c in batch],
+            metadatas=[c.chroma_metadata() for c in batch],
+        )
+
+
 def build_collection(
     chunks: Sequence[Chunk],
     embeddings: np.ndarray,
@@ -60,14 +72,7 @@ def build_collection(
         client.delete_collection(name)
     collection = _create_collection(client, name, model_name)
 
-    for start in range(0, len(chunks), BATCH_SIZE):
-        batch = chunks[start:start + BATCH_SIZE]
-        collection.upsert(
-            ids=[c.chunk_id for c in batch],
-            embeddings=np.asarray(embeddings[start:start + BATCH_SIZE], dtype=float).tolist(),
-            documents=[c.text for c in batch],
-            metadatas=[c.chroma_metadata() for c in batch],
-        )
+    upsert_chunks(collection, chunks, embeddings)
     return collection
 
 
@@ -158,3 +163,29 @@ def verify_index(collection, chunks: Sequence[Chunk], embeddings: np.ndarray,
                 raise RuntimeError(
                     f"distance {dist:.4f} != 1 - cosine {expected:.4f}: the index is not using cosine distance"
                 )
+
+
+def open_or_create_collection(model_name: str, path: Path, name: str):
+    """Open a collection that must survive restarts (uploaded documents), creating it the first time."""
+    client = open_client(path)
+    if name not in _collection_names(client):
+        return _create_collection(client, name, model_name)
+    collection = client.get_collection(name)
+    built_with = (collection.metadata or {}).get("embedding_model")
+    if built_with != model_name:
+        raise RuntimeError(f"collection {name!r} was built with {built_with!r}, not {model_name!r}")
+    return collection
+
+
+def list_chunks(collection) -> list[Chunk]:
+    """Every chunk stored in a collection (text and metadata; the vectors are not needed)."""
+    stored = collection.get(include=["documents", "metadatas"])
+    return [chunk_from_stored(meta, doc) for meta, doc in zip(stored["metadatas"], stored["documents"])]
+
+
+def delete_document(collection, doc_id: str) -> int:
+    """Remove every chunk of a document. Returns how many were removed."""
+    ids = collection.get(where={"doc_id": doc_id}, include=["metadatas"])["ids"]
+    if ids:
+        collection.delete(ids=ids)
+    return len(ids)

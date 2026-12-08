@@ -37,3 +37,11 @@ RRF_K = 60
 
 # Retrieval mode used by the API when a request does not choose one: "hybrid", "dense" or "bm25".
 DEFAULT_MODE = os.getenv("RETRIEVAL_MODE", "hybrid")
+
+# Documents uploaded at run time (POST /index). The folder must be a persistent volume in Docker.
+UPLOADS_PATH = Path(os.getenv("RETRIEVAL_UPLOADS_PATH", ROOT / "ml" / "retrieval" / ".uploads"))
+UPLOADS_COLLECTION = "novashop_uploads"
+UPLOAD_CHUNK_WORDS = 180      # target size of a chunk of an uploaded document
+MAX_UPLOAD_CHARS = 500_000    # about 80 000 words
+# If set, /index requests must send it in the X-Admin-Key header.
+ADMIN_KEY = os.getenv("RETRIEVAL_ADMIN_KEY", "")

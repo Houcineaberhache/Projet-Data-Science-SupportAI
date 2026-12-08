@@ -45,7 +45,11 @@ ENV PATH="/opt/venv/bin:$PATH" \
     PYTHONDONTWRITEBYTECODE=1 \
     HF_HOME=/opt/hf \
     HF_HUB_OFFLINE=1 \
-    RETRIEVAL_CHROMA_PATH=/opt/index
+    RETRIEVAL_CHROMA_PATH=/opt/index \
+    RETRIEVAL_UPLOADS_PATH=/data/uploads
+
+# Uploaded documents (POST /index) are stored here: mount a volume on /data/uploads.
+RUN mkdir -p /data/uploads && chown -R appuser:appgroup /data
 
 USER appuser
 
