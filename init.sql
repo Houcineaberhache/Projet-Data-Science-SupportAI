@@ -3,6 +3,7 @@ CREATE TABLE documents (
     title VARCHAR(255) NOT NULL,
     content TEXT,
     chunks_count INTEGER DEFAULT 0,
+    indexed BOOLEAN NOT NULL DEFAULT FALSE,
     uploaded_at TIMESTAMP DEFAULT NOW()
 );
 

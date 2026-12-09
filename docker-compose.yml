@@ -37,6 +37,8 @@ services:
       NLP_SERVICE_URL: ${NLP_SERVICE_URL:-http://nlp:8000/classify}
       RAG_SERVICE_URL: ${RAG_SERVICE_URL:-http://rag:8000/rag}
       RAG_TIMEOUT_SECONDS: ${RAG_TIMEOUT_SECONDS:-15.0}
+      RETRIEVAL_BASE_URL: ${RETRIEVAL_BASE_URL:-http://retrieval:8000}
+      RETRIEVAL_ADMIN_KEY: ${RETRIEVAL_ADMIN_KEY:-}
       JWT_SECRET: ${JWT_SECRET:-dev-secret-change-in-production}
       ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@supportai.local}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin1234}

@@ -10,6 +10,7 @@ type AdminDocument = {
   title: string;
   uploaded_at: string | null;
   text_length: number;
+  indexed: boolean;
 };
 
 type IntentStat = {
@@ -41,6 +42,7 @@ export default function Admin() {
   const [stats, setStats] = useState<AdminStats | null>(null);
   const [loadingStats, setLoadingStats] = useState(false);
   const [statsError, setStatsError] = useState("");
+  const [deletingId, setDeletingId] = useState<number | null>(null);
 
   const loadDocuments = useCallback(async () => {
     setLoadingDocs(true);
@@ -116,7 +118,13 @@ export default function Admin() {
       });
       if (res.ok) {
         const data = await res.json();
-        setMsg(`Document "${data.title}" saved.`);
+        if (data.indexed === false) {
+          setMsg(
+            "Saved, but not searchable (no text found or search service unavailable)."
+          );
+        } else {
+          setMsg(`Document "${data.title}" saved.`);
+        }
         loadDocuments();
       } else {
         const err = await res.json().catch(() => ({}));
@@ -126,6 +134,33 @@ export default function Admin() {
       setMsg("❌ Network error uploading document");
     } finally {
       setUploading(false);
+    }
+  }
+
+  async function handleDelete(doc: AdminDocument) {
+    if (!window.confirm(`Delete "${doc.title}"?`)) {
+      return;
+    }
+    setDeletingId(doc.id);
+    setDocsError("");
+    try {
+      const res = await authFetch(`/api/admin/documents/${doc.id}`, {
+        method: "DELETE",
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        setDocsError(
+          typeof err.detail === "string"
+            ? err.detail
+            : "Failed to delete document."
+        );
+        return;
+      }
+      loadDocuments();
+    } catch {
+      setDocsError("Network error deleting document.");
+    } finally {
+      setDeletingId(null);
     }
   }
 
@@ -225,16 +260,35 @@ export default function Admin() {
               {documents.map((doc) => (
                 <div
                   key={doc.id}
-                  className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4"
+                  className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4"
                 >
                   <span className="text-sm font-medium text-[var(--text-primary)] truncate">
                     📄 {doc.title}
                   </span>
-                  <span className="text-xs text-[var(--text-muted)] shrink-0">
-                    {doc.uploaded_at
-                      ? new Date(doc.uploaded_at).toLocaleString()
-                      : "Unknown date"}
-                  </span>
+                  <div className="flex items-center flex-wrap gap-2.5 shrink-0">
+                    <span
+                      className={`text-[11px] font-medium px-2.5 py-0.5 rounded-full border ${
+                        doc.indexed
+                          ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                          : "bg-amber-50 text-amber-700 border-amber-200"
+                      }`}
+                    >
+                      {doc.indexed ? "Indexed" : "Not searchable"}
+                    </span>
+                    <span className="text-xs text-[var(--text-muted)]">
+                      {doc.uploaded_at
+                        ? new Date(doc.uploaded_at).toLocaleString()
+                        : "Unknown date"}
+                    </span>
+                    <button
+                      type="button"
+                      disabled={deletingId === doc.id}
+                      onClick={() => handleDelete(doc)}
+                      className="px-2.5 py-1 rounded-xl text-xs font-medium border border-[var(--border-soft)] bg-[var(--bot-bubble-bg)] text-[var(--text-secondary)] hover:bg-red-50 hover:text-red-700 hover:border-red-200 disabled:opacity-50 transition cursor-pointer"
+                    >
+                      {deletingId === doc.id ? "Deleting..." : "Delete"}
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>
