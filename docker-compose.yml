@@ -35,7 +35,8 @@ services:
       DATABASE_URL: ${DATABASE_URL:-postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@db:5432/${POSTGRES_DB:-supportai_db}}
       MCP_URL: ${MCP_URL:-http://mcp:8001/mcp}
       NLP_SERVICE_URL: ${NLP_SERVICE_URL:-http://nlp:8000/classify}
-      RAG_SERVICE_URL: ${RAG_SERVICE_URL:-}
+      RAG_SERVICE_URL: ${RAG_SERVICE_URL:-http://rag:8000/rag}
+      RAG_TIMEOUT_SECONDS: ${RAG_TIMEOUT_SECONDS:-15.0}
       JWT_SECRET: ${JWT_SECRET:-dev-secret-change-in-production}
       ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@supportai.local}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin1234}
@@ -96,14 +97,49 @@ services:
       dockerfile: ml/retrieval/Dockerfile
     container_name: supportai_retrieval
     restart: always
+    environment:
+      RETRIEVAL_UPLOADS_PATH: /data/uploads
+      RETRIEVAL_ADMIN_KEY: ${RETRIEVAL_ADMIN_KEY:-}
     ports:
       - "${RETRIEVAL_PORT:-8003}:8000"
+    volumes:
+      - retrieval_uploads:/data/uploads
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
       interval: 10s
       timeout: 5s
       retries: 5
       start_period: 60s
+    networks:
+      - supportai_network
+
+  rag:
+    build:
+      context: .
+      dockerfile: ml/rag/Dockerfile
+    container_name: supportai_rag
+    restart: always
+    depends_on:
+      retrieval:
+        condition: service_healthy
+    environment:
+      RETRIEVAL_SERVICE_URL: ${RETRIEVAL_SERVICE_URL:-http://retrieval:8000/retrieve}
+      RAG_TOP_K: ${RAG_TOP_K:-3}
+      RAG_MIN_SIMILARITY: ${RAG_MIN_SIMILARITY:-0.80}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.groq.com/openai/v1}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_PRIMARY_MODEL: ${LLM_PRIMARY_MODEL:-openai/gpt-oss-20b}
+      LLM_FALLBACK_MODEL: ${LLM_FALLBACK_MODEL:-openai/gpt-oss-120b}
+    ports:
+      - "${RAG_PORT:-8004}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
     networks:
       - supportai_network
 
@@ -131,6 +167,7 @@ services:
 
 volumes:
   pgdata:
+  retrieval_uploads:
 
 networks:
   supportai_network:

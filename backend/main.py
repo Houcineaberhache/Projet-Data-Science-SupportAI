@@ -328,8 +328,9 @@ class ChatRequest(BaseModel):
     conversation_id: int | None = None
 
 
-def _generate_chat_reply(message: str) -> tuple[str, list, str | None]:
-    intent: str | None = None
+def _generate_chat_reply(
+    message: str,
+) -> tuple[str, list, str | None, bool]:
     try:
         intent_res = classify_intent(message)
         if isinstance(intent_res, dict) and not intent_res.get("is_fallback"):
@@ -347,11 +348,17 @@ def _generate_chat_reply(message: str) -> tuple[str, list, str | None]:
             f"Unable to retrieve documents from the knowledge base: {exc!s}",
             [],
             intent,
+            True,
         )
 
     rag = generate_rag_answer(message, docs)
-    return rag.get("answer", ""), rag.get("sources", []), intent
 
+    return (
+            rag.get("answer", ""),
+            rag.get("sources", []),
+            intent,
+            bool(rag.get("is_abstained", False)),
+    )
 
 @app.post("/api/chat")
 def chat(req: ChatRequest, current_user: dict = Depends(get_current_user)):
@@ -378,7 +385,7 @@ def chat(req: ChatRequest, current_user: dict = Depends(get_current_user)):
         )
         user_msg_id = cur.fetchone()[0]
 
-    answer, sources, intent = _generate_chat_reply(req.message)
+    answer, sources, intent, is_abstained = _generate_chat_reply(req.message)
 
     with get_db(commit=True) as cur:
         if intent is not None:
@@ -396,6 +403,7 @@ def chat(req: ChatRequest, current_user: dict = Depends(get_current_user)):
         "answer": answer,
         "sources": sources,
         "conversation_id": conv_id,
+        "is_abstained": is_abstained,
     }
 
 
