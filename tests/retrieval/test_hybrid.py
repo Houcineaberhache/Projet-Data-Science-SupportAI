@@ -59,3 +59,9 @@ def test_top_k_and_invalid_arguments():
         HybridRetriever([])
     with pytest.raises(ValueError):
         HybridRetriever([Fixed(["a"])], weights=[1.0, 2.0])
+
+
+def test_max_score_is_the_score_of_a_chunk_ranked_first_by_everyone():
+    hybrid = HybridRetriever([Fixed(["x"]), Fixed(["x"])], weights=[3.0, 1.0], k=60)
+    assert hybrid.max_score == pytest.approx(4 / 61)
+    assert hybrid.search("q", top_k=1)[0].score == pytest.approx(hybrid.max_score)

@@ -36,17 +36,24 @@ class BM25Retriever:
     ) -> None:
         self.stem = stem
         self.use_title = use_title
+        self.k1, self.b = k1, b
         self._chunks: dict[str, list[Chunk]] = {}
         self._index: dict[str, BM25Okapi] = {}
+        self.rebuild(chunks)
 
+    def rebuild(self, chunks: Iterable[Chunk]) -> None:
+        """Index these chunks instead of the current ones (BM25 cannot be updated in place)."""
+        new_chunks: dict[str, list[Chunk]] = {}
+        new_index: dict[str, BM25Okapi] = {}
         chunks = list(chunks)
         for lang in LANGUAGES:
             lang_chunks = [c for c in chunks if c.language == lang]
             if not lang_chunks:
                 continue
             tokenized = [self._chunk_tokens(c) for c in lang_chunks]
-            self._chunks[lang] = lang_chunks
-            self._index[lang] = BM25Okapi(tokenized, k1=k1, b=b)
+            new_chunks[lang] = lang_chunks
+            new_index[lang] = BM25Okapi(tokenized, k1=self.k1, b=self.b)
+        self._chunks, self._index = new_chunks, new_index  # swapped at once: a search never sees half an index
 
     def _chunk_tokens(self, chunk: Chunk) -> list[str]:
         parts = [chunk.text]

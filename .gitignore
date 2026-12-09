@@ -58,3 +58,7 @@ ml/retrieval/.cache/
 ml/retrieval/.chroma/
 
 ml/retrieval/.experiments/
+
+.docker-assets/
+
+ml/retrieval/Dockerfile.local

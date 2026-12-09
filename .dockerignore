@@ -9,3 +9,4 @@ ml/retrieval/.chroma
 ml/retrieval/.cache
 ml/retrieval/.experiments
 experiments
+ml/retrieval/.uploads

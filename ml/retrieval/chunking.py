@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import replace
-from typing import Sequence
+from typing import Optional, Sequence
 
 from .models import Chunk
 
@@ -90,4 +90,69 @@ def apply_chunking(chunks: Sequence[Chunk], strategy: str = "page") -> list[Chun
         if key not in done:
             done.add(key)
             out.extend(split_document(sorted(pages[key], key=lambda c: c.page or 0)))
+    return out
+
+
+# ---------------------------------------------------------------------------------------------
+# Free text (documents uploaded at run time): no page or section information is available.
+
+_SENTENCE_RE = re.compile(r"(?<=[.!?])\s+")
+
+
+def pack_text(text: str, max_words: int = 180) -> list[str]:
+    """Cut a text into chunks of about `max_words` words, along its paragraphs.
+
+    Paragraphs (separated by blank lines) are kept together when they fit; a long paragraph is
+    cut at sentence ends; a very long sentence is cut by words as a last resort.
+    """
+    units: list[str] = []
+    for paragraph in (p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()):
+        if len(paragraph.split()) <= max_words:
+            units.append(paragraph)
+            continue
+        for sentence in _SENTENCE_RE.split(paragraph):
+            words = sentence.split()
+            if len(words) <= max_words:
+                units.append(sentence)
+            else:
+                units += [" ".join(words[i:i + max_words]) for i in range(0, len(words), max_words)]
+
+    chunks: list[str] = []
+    current: list[str] = []
+    size = 0
+    for unit in units:
+        n = len(unit.split())
+        if current and size + n > max_words:
+            chunks.append("\n\n".join(current))
+            current, size = [], 0
+        current.append(unit)
+        size += n
+    if current:
+        chunks.append("\n\n".join(current))
+    return chunks
+
+
+def chunk_free_text(text: str, max_words: int = 180) -> list[tuple[Optional[str], str]]:
+    """(section heading or None, chunk text) for a text of unknown structure.
+
+    Numbered headings ("1. Purpose") are used when there are at least two, as in our policies;
+    otherwise the text is cut along its paragraphs. A section longer than `max_words` gives
+    several chunks, each starting with the heading so that no chunk loses its context.
+    """
+    text = text.replace("\r\n", "\n").strip()
+    headings = find_headings(text)
+    if len(headings) < 2:
+        return [(None, part) for part in pack_text(text, max_words)]
+
+    bounds = [0] + [m.start() for m in headings] + [len(text)]
+    out: list[tuple[Optional[str], str]] = []
+    for i in range(len(bounds) - 1):
+        piece = text[bounds[i]:bounds[i + 1]].strip()
+        if not piece:
+            continue
+        label = None if i == 0 else f"{headings[i - 1].group(1)}. {headings[i - 1].group(2).strip()}"
+        for part in pack_text(piece, max_words):
+            if label and not part.startswith(label):
+                part = f"{label}\n{part}"
+            out.append((label, part))
     return out

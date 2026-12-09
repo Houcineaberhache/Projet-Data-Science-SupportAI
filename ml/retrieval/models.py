@@ -13,7 +13,7 @@ from dataclasses import asdict, dataclass
 from typing import Any, Optional
 
 LANGUAGES = ("fr", "en")
-FORMATS = ("pdf", "docx", "json", "jsonl", "csv")
+FORMATS = ("pdf", "docx", "json", "jsonl", "csv", "text")  # "text": documents uploaded at run time
 # docs/data_schema.md says "qa", but the real extraction output uses "qa_pair".
 # Both are accepted.
 UNIT_TYPES = ("page", "section", "qa", "qa_pair")

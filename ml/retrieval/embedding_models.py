@@ -97,6 +97,21 @@ def encode_passages(model, spec: dict[str, str], chunks: list[Chunk]) -> tuple[n
     return np.stack([store[key] for key in keys]), seconds
 
 
+def embed_chunks(model, spec: dict[str, str], chunks: list[Chunk], batch_size: int = 4, guard=None) -> np.ndarray:
+    """Vectors of new chunks (no disk cache). `guard` (a lock) is held during each batch only,
+    so searches can run between two batches of a long document."""
+    from contextlib import nullcontext
+
+    guard = guard if guard is not None else nullcontext()
+    texts = [spec["passage_prefix"] + chunk_text(c) for c in chunks]
+    parts = []
+    for start in range(0, len(texts), batch_size):
+        with guard:
+            parts.append(model.encode(texts[start:start + batch_size], batch_size=batch_size,
+                                      normalize_embeddings=True, show_progress_bar=False))
+    return np.concatenate(parts) if parts else np.zeros((0, 0), dtype=np.float32)
+
+
 def encode_queries(model, spec: dict[str, str], queries: list[str]) -> np.ndarray:
     return model.encode([spec["query_prefix"] + q for q in queries],
                         batch_size=16, normalize_embeddings=True)
