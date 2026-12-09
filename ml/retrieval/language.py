@@ -23,3 +23,20 @@ def detect_language(text: str, default: str = DEFAULT_LANGUAGE) -> str:
     if fr == en:
         return default
     return "fr" if fr > en else "en"
+
+
+def detect_document_language(text: str, minimum: float = 0.6) -> str | None:
+    """"fr" or "en" for a whole document, or None when it is neither (or too uncertain).
+
+    Unlike detect_language, this does not force a choice between French and English: an
+    Arabic or Spanish document must not be silently indexed as French.
+    """
+    from langdetect import DetectorFactory, detect_langs
+    from langdetect.lang_detect_exception import LangDetectException
+
+    DetectorFactory.seed = 0
+    try:
+        best = detect_langs(text[:5000])[0]
+    except LangDetectException:
+        return None
+    return best.lang if best.lang in ("fr", "en") and best.prob >= minimum else None

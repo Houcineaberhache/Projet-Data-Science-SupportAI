@@ -32,6 +32,11 @@ class HybridRetriever:
         self.k = k
         self.candidates = candidates
 
+    @property
+    def max_score(self) -> float:
+        """Raw score of a chunk ranked first by every retriever: the upper bound of the fusion."""
+        return sum(self.weights) / (self.k + 1)
+
     def resolve_language(self, query: str, language: str = "auto") -> str:
         return self.retrievers[0].resolve_language(query, language)
 

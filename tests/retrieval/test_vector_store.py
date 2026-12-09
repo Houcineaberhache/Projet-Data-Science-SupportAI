@@ -108,3 +108,19 @@ def test_verify_index_detects_a_missing_vector(tmp_path):
 def test_chunk_from_stored_restores_missing_optional_fields():
     chunk = make_chunks(2)[1]  # section is None
     assert chunk_from_stored(chunk.chroma_metadata(), chunk.text) == chunk
+
+
+def test_open_or_create_collection_keeps_its_content_between_openings(tmp_path):
+    from ml.retrieval.vector_store import delete_document, list_chunks, open_or_create_collection, upsert_chunks
+
+    chunks, emb = make_chunks(), make_embeddings(6)
+    first = open_or_create_collection(MODEL, tmp_path, "uploads_test")
+    assert first.count() == 0
+    upsert_chunks(first, chunks, emb)
+    second = open_or_create_collection(MODEL, tmp_path, "uploads_test")  # a restart
+    assert second.count() == 6 and sorted(c.chunk_id for c in list_chunks(second)) == sorted(c.chunk_id for c in chunks)
+    with pytest.raises(RuntimeError):
+        open_or_create_collection("fake/model-b", tmp_path, "uploads_test")
+
+    assert delete_document(second, chunks[0].doc_id) == 1
+    assert second.count() == 5 and delete_document(second, "no-such-doc") == 0

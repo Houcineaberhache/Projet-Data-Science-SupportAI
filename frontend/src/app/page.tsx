@@ -104,7 +104,7 @@ export default function Home() {
 
   function handleLogout() {
     clearAuth();
-    router.replace("/login");
+    window.location.replace("/login");
   }
 
   async function handleSend(textToSend?: string) {

@@ -1,11 +1,9 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 import { API_URL, AuthUser, saveAuth } from "@/lib/auth";
 
 export default function LoginPage() {
-  const router = useRouter();
   const [mode, setMode] = useState<"login" | "register">("login");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -48,7 +46,7 @@ export default function LoginPage() {
       }
 
       saveAuth(data.token as string, data.user as AuthUser);
-      router.push("/");
+      window.location.replace("/");
     } catch {
       setError("Network error. Please try again.");
     } finally {

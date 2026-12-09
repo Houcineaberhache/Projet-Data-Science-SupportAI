@@ -61,7 +61,7 @@ export async function authFetch(
   if (res.status === 401) {
     clearAuth();
     if (typeof window !== "undefined") {
-      window.location.href = "/login";
+      window.location.replace("/login");
     }
   }
   return res;

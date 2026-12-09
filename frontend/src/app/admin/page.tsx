@@ -12,6 +12,23 @@ type AdminDocument = {
   text_length: number;
 };
 
+type IntentStat = {
+  intent: string;
+  count: number;
+  percentage: number;
+};
+
+type AdminStats = {
+  total: number;
+  intents: IntentStat[];
+};
+
+function formatIntentLabel(intent: string): string {
+  const spaced = intent.replace(/_/g, " ").trim();
+  if (!spaced) return intent;
+  return spaced.charAt(0).toUpperCase() + spaced.slice(1);
+}
+
 export default function Admin() {
   const router = useRouter();
   const [authorized, setAuthorized] = useState(false);
@@ -21,6 +38,9 @@ export default function Admin() {
   const [documents, setDocuments] = useState<AdminDocument[]>([]);
   const [loadingDocs, setLoadingDocs] = useState(false);
   const [docsError, setDocsError] = useState("");
+  const [stats, setStats] = useState<AdminStats | null>(null);
+  const [loadingStats, setLoadingStats] = useState(false);
+  const [statsError, setStatsError] = useState("");
 
   const loadDocuments = useCallback(async () => {
     setLoadingDocs(true);
@@ -45,6 +65,29 @@ export default function Admin() {
     }
   }, []);
 
+  const loadStats = useCallback(async () => {
+    setLoadingStats(true);
+    setStatsError("");
+    try {
+      const res = await authFetch("/api/admin/stats");
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        setStatsError(
+          typeof err.detail === "string"
+            ? err.detail
+            : "Failed to load question intents."
+        );
+        return;
+      }
+      const data = (await res.json()) as AdminStats;
+      setStats(data);
+    } catch {
+      setStatsError("Network error loading question intents.");
+    } finally {
+      setLoadingStats(false);
+    }
+  }, []);
+
   useEffect(() => {
     const token = getToken();
     if (!token) {
@@ -58,7 +101,8 @@ export default function Admin() {
     }
     setAuthorized(true);
     loadDocuments();
-  }, [router, loadDocuments]);
+    loadStats();
+  }, [router, loadDocuments, loadStats]);
 
   async function upload(file: File) {
     setUploading(true);
@@ -194,6 +238,55 @@ export default function Admin() {
                 </div>
               ))}
             </div>
+          )}
+        </div>
+
+        {/* Question Intents Card */}
+        <div className="bg-[var(--bot-bubble-bg)] border border-[var(--border-soft)] rounded-3xl p-6 sm:p-8 shadow-[0_10px_32px_rgba(52,49,42,0.06)] space-y-4">
+          <h2 className="text-base font-semibold flex items-center gap-2 text-[var(--text-primary)]">
+            <span>📊</span> Question intents
+          </h2>
+
+          {statsError ? (
+            <div className="px-4 py-3 rounded-2xl bg-red-50 border border-red-200 text-xs sm:text-sm text-red-700">
+              {statsError}
+            </div>
+          ) : loadingStats && stats === null ? (
+            <p className="text-xs sm:text-sm text-[var(--text-muted)]">
+              Loading question intents...
+            </p>
+          ) : !stats || stats.intents.length === 0 ? (
+            <p className="text-xs sm:text-sm text-[var(--text-muted)]">
+              No classified questions yet
+            </p>
+          ) : (
+            <>
+              <div className="border border-[var(--border-soft)] rounded-2xl bg-[var(--sidebar-active)] p-4 space-y-3">
+                {stats.intents.map((item) => (
+                  <div key={item.intent} className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-3 text-xs sm:text-sm">
+                      <span className="font-medium text-[var(--text-primary)] truncate">
+                        {formatIntentLabel(item.intent)}
+                      </span>
+                      <span className="text-xs text-[var(--text-muted)] shrink-0 tabular-nums">
+                        {item.percentage}% ({item.count})
+                      </span>
+                    </div>
+                    <div className="h-2.5 w-full rounded-full bg-[var(--bg-ice)] overflow-hidden">
+                      <div
+                        className="h-full rounded-full pastel-send-btn transition-all"
+                        style={{
+                          width: `${Math.min(100, Math.max(0, item.percentage))}%`,
+                        }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <p className="text-xs text-[var(--text-muted)]">
+                Based on {stats.total} classified questions
+              </p>
+            </>
           )}
         </div>
       </div>

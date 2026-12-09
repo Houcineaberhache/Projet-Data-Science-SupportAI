@@ -94,3 +94,12 @@ def test_top_k_is_respected_and_scores_decrease():
     assert len(results) <= 2
     scores = [r.score for r in results]
     assert scores == sorted(scores, reverse=True)
+
+
+def test_the_index_can_be_rebuilt_with_other_chunks():
+    retriever = BM25Retriever(EN + FR)
+    new_chunk = make_chunk("NEW", "en", "Zebra", "The zebra warranty covers stripes for twelve months and more.")
+    retriever.rebuild(EN + FR + [new_chunk])
+    assert retriever.search("zebra warranty stripes", top_k=1, language="en")[0].chunk.doc_id == "NEW"
+    retriever.rebuild(EN + FR)
+    assert all(r.chunk.doc_id != "NEW" for r in retriever.search("zebra warranty stripes", top_k=5, language="en"))
