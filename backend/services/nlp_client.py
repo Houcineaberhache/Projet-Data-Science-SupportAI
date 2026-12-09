@@ -14,10 +14,10 @@ TIMEOUT_SECONDS = 3.0
 def _fallback_intent(text: str) -> dict:
     t = text.lower()
     if "return" in t or "refund" in t:
-        return {"intent": "return_request", "confidence": 0.9}
+        return {"intent": "return_request", "confidence": 0.9, "is_fallback": True}
     if "order" in t:
-        return {"intent": "order_tracking", "confidence": 0.9}
-    return {"intent": "other", "confidence": 0.5}
+        return {"intent": "order_tracking", "confidence": 0.9, "is_fallback": True}
+    return {"intent": "other", "confidence": 0.5, "is_fallback": True}
 
 
 def classify_intent(text: str) -> dict:
