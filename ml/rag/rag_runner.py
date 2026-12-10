@@ -19,6 +19,7 @@ from typing import Any
 
 from .config import (
     DEFAULT_MIN_SIMILARITY,
+    DEFAULT_RAG_MAX_TOKENS,
     DEFAULT_RETRIEVAL_TOP_K,
     EXPERIMENTS_DIR,
     FALLBACK_MODEL,
@@ -226,7 +227,7 @@ def run_sample_queries(
     )
 
     active_queries = queries or [dict(q) for q in DEFAULT_SAMPLE_QUERIES]
-    cfg = settings or GenerationSettings()
+    cfg = settings or GenerationSettings(max_tokens=DEFAULT_RAG_MAX_TOKENS)
     provider = provider_config or resolve_provider_config()
     resolved_retrieval_url = resolve_retrieval_service_url(retrieval_url)
 
@@ -391,6 +392,7 @@ def main(argv: list[str] | None = None) -> int:
     settings = GenerationSettings(
         primary_model=args.primary_model,
         fallback_model=args.fallback_model,
+        max_tokens=DEFAULT_RAG_MAX_TOKENS,
     )
 
     min_sim = (

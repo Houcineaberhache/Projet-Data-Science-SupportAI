@@ -10,11 +10,13 @@ Its main responsibilities are:
 - **No-RAG generation:** Provides a zero-context LLM generation endpoint and a reproducible baseline for comparison against RAG.
 - **LLM integration:** Uses an OpenAI-compatible client with primary/fallback model routing.
 - **Prompt management:** Provides versioned prompts for grounded RAG and No-RAG generation.
+- **Citation attribution:** Extracts and validates document citations and associates source IDs with individual answer claims.
+- **Evidence-based abstention:** Returns a clear abstention response when the available evidence is missing or insufficient.
 - **Evaluation and reproducibility:** Provides CLI tools for sample queries, prompt validation, and experiment artifact generation.
 
 The module exposes two FastAPI generation endpoints:
 
-- `POST /rag`: retrieves relevant documents and generates a grounded answer.
+- `POST /rag`: retrieves relevant documents and generates a grounded answer with citation attribution.
 - `POST /generate`: generates an answer without document retrieval.
 
 ---
@@ -24,23 +26,25 @@ The module exposes two FastAPI generation endpoints:
 ```text
 ml/rag/
 ├── __init__.py
-├── config.py             # Configuration, paths, provider resolution and defaults
-├── prompts.py            # Versioned RAG and No-RAG prompt templates
-├── llm_client.py         # OpenAI-compatible HTTP client and model fallback
-├── retriever_client.py   # HTTP and in-process retrieval clients
-├── pipeline.py           # Context assembly, citations, abstention and RAG pipeline
-├── baseline_no_rag.py    # Reproducible No-RAG baseline runner
-├── prompt_tests.py       # Grounded RAG prompt validation CLI
-├── rag_runner.py         # End-to-end RAG sample query runner
-├── Dockerfile            # RAG FastAPI service container
-├── requirements.txt      # Module dependencies
-├── conftest.py           # Test configuration
+├── config.py                  # Configuration, paths, provider resolution and defaults
+├── prompts.py                 # Versioned RAG and No-RAG prompt templates
+├── llm_client.py              # OpenAI-compatible HTTP client and model fallback
+├── retriever_client.py        # HTTP and in-process retrieval clients
+├── citation_abstention.py     # Citation matching, claim attribution and abstention
+├── pipeline.py                # Context assembly and end-to-end RAG orchestration
+├── baseline_no_rag.py         # Reproducible No-RAG baseline runner
+├── prompt_tests.py             # Grounded RAG prompt validation CLI
+├── rag_runner.py               # End-to-end RAG sample query runner
+├── Dockerfile                  # RAG FastAPI service container
+├── requirements.txt            # Module dependencies
+├── conftest.py                 # Test configuration
 ├── README.md
 ├── api/
 │   ├── __init__.py
-│   └── main.py           # FastAPI endpoints: /health, /generate and /rag
+│   └── main.py                 # FastAPI endpoints: /health, /generate and /rag
 └── tests/
     ├── __init__.py
+    ├── test_citation_abstention.py
     ├── test_no_rag_baseline.py
     ├── test_rag_prompt.py
     └── test_rag_service.py
@@ -72,7 +76,8 @@ Groq is the default provider. OpenRouter and custom OpenAI-compatible endpoints 
 | Fallback model | `openai/gpt-oss-120b` |
 | Temperature | `0.0` |
 | Top-p | `1.0` |
-| Maximum completion tokens | `512` |
+| No-RAG maximum completion tokens | `512` |
+| RAG maximum completion tokens | `1024` |
 | Seed | `42` |
 | Timeout | `30.0s` |
 | No-RAG prompt version | `no_rag_v1` |
@@ -81,7 +86,11 @@ Groq is the default provider. OpenRouter and custom OpenAI-compatible endpoints 
 | Default provider URL | `https://api.groq.com/openai/v1` |
 | Minimum retrieval similarity | `0.80` |
 
-The completion-token limit is configurable. It should be validated against the response length required by the application to avoid truncated answers.
+The RAG completion-token limit is configurable through `RAG_MAX_TOKENS`. Its default value is `1024`, defined by `DEFAULT_RAG_MAX_TOKENS`.
+
+The No-RAG baseline retains the `GenerationSettings` default of `512` tokens to preserve its existing behavior.
+
+These values are defaults and can be overridden through the supported configuration options.
 
 ### Environment variables
 
@@ -101,6 +110,9 @@ GROQ_API_KEY=your_groq_api_key
 # Optional: model overrides
 # LLM_PRIMARY_MODEL=openai/gpt-oss-20b
 # LLM_FALLBACK_MODEL=openai/gpt-oss-120b
+
+# Optional: RAG completion-token limit
+# RAG_MAX_TOKENS=1024
 ```
 
 ### Security requirements
@@ -238,7 +250,7 @@ The main application Backend is a separate service. Its chat endpoint is exposed
 | Method | Endpoint | Description |
 |---|---|---|
 | `GET` | `/health` | Returns service health and configuration information |
-| `POST` | `/rag` | Retrieves documents, assembles context, generates a grounded answer, and returns citations |
+| `POST` | `/rag` | Retrieves documents, assembles context, generates a grounded answer, and returns citations and claim attributions |
 | `POST` | `/generate` | Generates a zero-context answer without retrieval |
 
 ### End-to-end RAG request
@@ -282,7 +294,18 @@ The request uses the `RAGGenerateRequest` schema. Unexpected fields are rejected
   "filtered_out_count": 0,
   "min_similarity_threshold": 0.80,
   "max_similarity": 0.875742,
+  "context_chars": 1200,
+  "context_truncated": false,
   "cited_doc_ids": ["FAQ-04"],
+  "claim_attributions": [
+    {
+      "claim": "You have 14 calendar days from receipt of the parcel to return a product [FAQ-04].",
+      "source_ids": ["FAQ-04"],
+      "citation_tokens": ["FAQ-04"],
+      "unmatched_citations": [],
+      "is_grounded": true
+    }
+  ],
   "model_used": "openai/gpt-oss-20b",
   "used_fallback": false,
   "retrieval_latency_ms": 14.5,
@@ -291,7 +314,11 @@ The request uses the `RAGGenerateRequest` schema. Unexpected fields are rejected
 }
 ```
 
-The values above illustrate the response structure; actual scores, model selection, and latency depend on the execution.
+The values above illustrate the response structure. Actual scores, model selection, token usage, and latency depend on the execution.
+
+The `claim_attributions` field associates each answer claim with its matched source IDs and citation tokens.
+
+`is_grounded` represents the citation-validation result. A matched citation confirms that the referenced source was recognized; it does not independently prove semantic entailment between the source content and the claim.
 
 ### RAG behavior
 
@@ -304,14 +331,65 @@ The RAG pipeline performs the following operations:
 5. Builds the grounded RAG prompt.
 6. Calls the LLM client.
 7. Extracts and validates source citations.
-8. Detects unsupported answers and abstention conditions.
-9. Returns the answer, sources, and generation metadata.
+8. Associates source IDs with individual answer claims.
+9. Evaluates evidence sufficiency and detects abstention conditions.
+10. Returns the answer, sources, claim attributions, and generation metadata.
 
-When the available evidence is insufficient, the pipeline abstains instead of producing an unsupported answer.
+When the available evidence is insufficient, the pipeline abstains instead of returning an unsupported answer as reliable.
 
 ---
 
-## 4. Grounded RAG Prompts
+## 4. Citation and Abstention Module
+
+The citation and abstention implementation is maintained in:
+
+```text
+ml/rag/citation_abstention.py
+```
+
+### Main responsibilities
+
+- **Citation normalization:** Normalizes Unicode text, typographic apostrophes, and Unicode hyphens to improve citation matching.
+- **Citation extraction:** Extracts bracketed citations, including combined citations such as `[POL-01, POL-02]`.
+- **Source matching:** Matches citation tokens against available document identifiers and citation labels.
+- **Claim attribution:** Associates recognized source IDs with individual answer claims.
+- **Evidence sufficiency:** Distinguishes missing retrieval context from documents filtered out because of insufficient similarity.
+- **Abstention detection:** Detects explicit English and French abstention expressions.
+- **Citation enforcement:** Rejects answers containing missing or unrecognized citations according to the module's validation rules.
+
+### Main data models
+
+| Model | Responsibility |
+|---|---|
+| `ClaimAttribution` | Stores a claim, its source IDs, citation tokens, unmatched citations, and grounding status |
+| `CitationExtractionResult` | Stores extracted citations, matched sources, unmatched citations, and claim attributions |
+| `AbstentionDecision` | Stores the abstention decision, reason, message, and evidence sufficiency |
+| `GroundedOutputDecision` | Consolidates the final answer, citation information, and abstention result |
+
+### Main functions
+
+| Function | Responsibility |
+|---|---|
+| `normalize_citation_text(value)` | Normalizes citation text and Unicode variants |
+| `match_document_citation(bracket_text, doc)` | Matches a citation against a document |
+| `attach_source_ids_to_claims(answer, documents)` | Associates source IDs with answer claims |
+| `extract_cited_sources(answer, documents)` | Extracts and resolves cited sources |
+| `find_unmatched_citations(answer, documents)` | Finds citations that cannot be matched |
+| `assess_evidence_sufficiency(...)` | Evaluates whether the retrieved evidence is sufficient |
+| `detect_abstention(answer)` | Detects explicit abstention expressions |
+| `enforce_citations_and_abstention(...)` | Applies citation validation and abstention rules |
+
+**Important limitation:** Citation matching is an identifier-validation mechanism. It does not replace semantic verification that a source actually supports a claim.
+
+For more details, see:
+
+```text
+docs/citation_abstention_guide.md
+```
+
+---
+
+## 5. Grounded RAG Prompts
 
 Versioned prompt templates are maintained in:
 
@@ -336,7 +414,7 @@ no_rag_v1
 The RAG prompt is designed to enforce:
 
 - **Evidence grounding:** Answers must rely on retrieved evidence.
-- **Source citations:** Citations must reference supporting documents.
+- **Source citations:** Citations must reference available supporting documents.
 - **Abstention:** Unsupported questions must not receive invented answers.
 - **Language consistency:** The answer should follow the requested or detected language.
 - **Instruction resistance:** Retrieved documents are treated as untrusted data rather than instructions.
@@ -368,7 +446,7 @@ docs/rag_prompts_guide.md
 
 ---
 
-## 5. Sample Query Runner
+## 6. Sample Query Runner
 
 The RAG runner provides reproducible sample-query execution.
 
@@ -386,11 +464,11 @@ With Retrieval running and the LLM provider configured:
 python -m ml.rag.rag_runner --retrieval-url http://127.0.0.1:8003/retrieve --sleep 0.3
 ```
 
-The runner can be used to inspect generated answers, citations, model selection, and execution metadata.
+The runner can be used to inspect generated answers, citations, claim attributions, model selection, and execution metadata.
 
 ---
 
-## 6. No-RAG Service Behavior
+## 7. No-RAG Service Behavior
 
 The No-RAG endpoint provides generation without retrieval context.
 
@@ -405,28 +483,40 @@ Its behavior includes:
 
 The No-RAG abstention detector is a heuristic based on explicit language patterns. It should not be considered a semantic classifier.
 
-The RAG pipeline also has its own evidence-based abstention logic.
+The RAG pipeline has separate evidence-based abstention logic.
 
 ---
 
-## 7. Response Schema and Backend Integration
+## 8. Response Schema and Backend Integration
 
-The generation response exposes structured information to the application.
+The RAG pipeline response exposes structured information to the application.
 
-The principal fields include:
+Important fields include:
 
 | Field | Description |
 |---|---|
 | `answer` | Generated answer |
-| `sources` | Retrieved supporting documents and citation metadata |
 | `is_abstained` | Indicates whether the system abstained |
-| `conversation_id` | Conversation identifier when returned by the main Backend |
-| `mode` | Generation mode, such as `rag` or `no_rag` |
+| `sources` | Retrieved supporting documents and citation metadata |
+| `cited_doc_ids` | IDs of recognized cited documents |
+| `claim_attributions` | Source attribution information for individual answer claims |
+| `mode` | Generation mode, such as `rag` |
 | `prompt_version` | Prompt version used |
+| `retrieval_mode` | Retrieval strategy used |
+| `language_used` | Language used for the response |
+| `retrieved_count` | Number of retrieved documents |
+| `filtered_out_count` | Number of documents filtered out |
 | `model_used` | Model that generated the answer |
 | `used_fallback` | Indicates whether fallback routing was used |
+| `retrieval_latency_ms` | Retrieval execution time |
+| `generation_latency_ms` | Generation execution time |
+| `latency_ms` | Total execution time |
 
-The main Backend's `/api/chat` response exposes:
+The `RAGPipelineResponse` schema also exposes context and token-usage metadata.
+
+### Backend integration note
+
+The main Backend's `/api/chat` response is a separate application-level contract. It may expose a reduced response, for example:
 
 ```json
 {
@@ -437,54 +527,93 @@ The main Backend's `/api/chat` response exposes:
 }
 ```
 
-The service-specific RAG response contains additional generation and retrieval metadata.
+The service-specific RAG response contains additional retrieval, generation, and citation-attribution metadata.
+
+**Compatibility requirement:** If the Backend validates the RAG response with a Pydantic model configured with `extra="forbid"`, that model must declare `claim_attributions` or explicitly handle the additional field. The presence of this property in the RAG OpenAPI schema does not by itself prove that the Backend accepts it.
 
 ---
 
-## 8. Automated Tests
+## 9. Automated Tests
 
-Run the RAG tests from the repository root:
-
-```bash
-pytest -q ml/rag/tests
-```
-
-Expected result:
-
-```text
-32 passed
-```
-
-The RAG test suite covers:
-
-1. Prompt rendering and export.
-2. LLM client configuration and request payloads.
-3. Primary model success.
-4. Automatic fallback to the secondary model.
-5. Error handling when model requests fail.
-6. API key validation.
-7. No-RAG baseline artifact creation.
-8. Dry-run execution without an API key.
-9. FastAPI `/health` and `/generate` behavior.
-10. RAG pipeline behavior, citations, and abstention.
-
-Run the full project suite:
+Run the dedicated citation and abstention tests from the repository root:
 
 ```bash
-pytest -q
+python -m pytest -v ml/rag/tests/test_citation_abstention.py
 ```
 
-Latest recorded validation:
+Latest recorded result:
 
 ```text
-176 passed
+19 passed
 ```
 
-These results correspond to the executed test runs and should be updated whenever the code or test suite changes.
+The dedicated tests cover:
+
+1. Unicode hyphen and citation normalization.
+2. Citation matching and source ID resolution.
+3. Combined multi-source citations.
+4. Attribution across multiple claims.
+5. Sentence-boundary handling.
+6. Supported queries through the pipeline and API.
+7. Evidence sufficiency evaluation.
+8. English and French abstention detection.
+9. Missing citations.
+10. Fabricated or unmatched citations.
+11. Unsupported queries and abstention behavior.
+
+### Full RAG test suite
+
+Run:
+
+```bash
+python -m pytest -q ml/rag/tests
+```
+
+### Full project test suite
+
+Run from the repository root:
+
+```bash
+python -m pytest -q
+```
+
+Latest recorded full-suite result:
+
+```text
+192 passed, 3 skipped in 36.49s
+```
+
+No test failures were reported in this execution.
+
+The three skipped tests were not executed and should not be counted as passing tests.
+
+### Python compilation check
+
+The following modified Python files were also compiled successfully:
+
+```bash
+python -m py_compile ml/rag/pipeline.py ml/rag/api/main.py
+```
+
+### OpenAPI schema verification
+
+The presence of the new field was checked with:
+
+```bash
+python -c "from ml.rag.api.main import app; print(app.openapi()['components']['schemas']['RAGPipelineResponse']['properties'].keys())"
+```
+
+The output included:
+
+```text
+'claim_attributions'
+```
+
+This confirms that FastAPI exposes the field in the `RAGPipelineResponse` OpenAPI schema.
 
 ---
 
-## 9. Reproducibility and Experiment Management
+## 10. Reproducibility and Experiment Management
 
 For reproducible experiments:
 
@@ -499,7 +628,7 @@ For reproducible experiments:
 
 ---
 
-## 10. Expected Deliverables
+## 11. Expected Deliverables and Implementation Status
 
 The `ml/rag` module provides the following deliverables:
 
@@ -509,8 +638,20 @@ The `ml/rag` module provides the following deliverables:
 - OpenAI-compatible LLM client with fallback routing.
 - Versioned grounded RAG prompts.
 - Citation extraction and validation.
-- Abstention handling.
+- Source ID attribution at claim level.
+- Evidence-based abstention handling.
 - Sample query and prompt evaluation tools.
 - Automated tests for core generation behavior.
 
-**Implementation status:** The end-to-end RAG and No-RAG generation components have been implemented and tested. The latest recorded validation is 32 passing RAG tests and 176 passing tests across the project.
+### Validation summary
+
+| Validation | Result |
+|---|---|
+| Dedicated citation and abstention tests | 19 passed |
+| Full project test suite | 192 passed, 3 skipped |
+| Python compilation check | Passed |
+| OpenAPI schema verification | `claim_attributions` present |
+
+**Implementation status:** The citation and abstention module (`ml/rag/citation_abstention.py`) is integrated into the RAG pipeline. Claim-level source attribution is exposed through `RAGPipelineResponse`. The latest recorded full-project validation completed with 192 passing tests and 3 skipped tests.
+
+The compatibility of the new response field with the Backend's strict response schema should be confirmed separately before declaring the inter-service contract fully compatible.

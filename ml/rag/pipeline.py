@@ -12,6 +12,15 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
+from .citation_abstention import (
+    ABSTENTION_MESSAGE,
+    ClaimAttribution,
+    detect_abstention,
+    enforce_citations_and_abstention,
+    extract_cited_sources,
+    find_unmatched_citations,
+    match_document_citation,
+)
 from .config import (
     DEFAULT_MAX_CONTEXT_CHARS,
     DEFAULT_MAX_CONTEXT_CHUNKS,
@@ -36,88 +45,20 @@ from .retriever_client import (
 
 logger = logging.getLogger(__name__)
 
-_BRACKET_CITATION_RE = re.compile(r"\[([^\[\]\n]+)\]")
 _UNSET = object()
 
 MAX_TOP_K = 20
 
-ABSTENTION_MESSAGE = (
-    "Je ne peux pas fournir une réponse fiable à partir "
-    "des sources disponibles."
-)
+# Backward-compatible aliases kept for callers importing from ml.rag.pipeline.
+_match_document_citation = match_document_citation
 
 
-def detect_abstention(answer: str) -> bool:
-    """Detect explicit abstention phrases in English or French.
-
-    Avoid classifying simple conditional uncertainty as abstention.
-    """
-    if not isinstance(answer, str) or not answer.strip():
-        return True
-
-    normalized = (
-        answer.replace("\u2019", "'")
-        .replace("\u2018", "'")
-        .replace("\u02bc", "'")
-        .casefold()
-    )
-    normalized = re.sub(r"\s+", " ", normalized).strip()
-
-    standalone_abstentions = (
-        "i don't know",
-        "i do not know",
-        "je ne sais pas",
-    )
-
-    if re.fullmatch(
-        r"(?:"
-        + "|".join(re.escape(item) for item in standalone_abstentions)
-        + r")[.!?…]*",
-        normalized,
-    ):
-        return True
-
-    markers = [
-        "i don't have access",
-        "i do not have access",
-        "i cannot confirm",
-        "i can't confirm",
-        "i cannot verify",
-        "i can't verify",
-        "i don't have enough information",
-        "i do not have enough information",
-        "i am unable to confirm",
-        "i'm unable to confirm",
-        "i am unable to verify",
-        "i'm unable to verify",
-        "don't contain information",
-        "do not contain information",
-        "don't contain enough information",
-        "do not contain enough information",
-        "cannot be confirmed",
-        "je n'ai pas accès",
-        "je n'ai pas acces",
-        "je ne peux pas confirmer",
-        "je ne peux pas vérifier",
-        "je ne peux pas verifier",
-        "je ne dispose pas d'informations",
-        "je ne dispose pas d'information",
-        "je ne dispose pas des informations nécessaires",
-        "je ne dispose pas des informations necessaires",
-        "je ne dispose pas des informations précises",
-        "je ne dispose pas des informations precises",
-        "ne contiennent pas d'information",
-        "ne contiennent pas d'informations",
-        "ne contiennent pas suffisamment d'informations",
-        "ne contiennent pas assez d'informations",
-        "je n'ai pas suffisamment d'informations",
-        "je n'ai pas assez d'informations",
-        "je ne suis pas en mesure de confirmer",
-        "ne peut pas être confirmé",
-        "ne peut pas etre confirme",
-    ]
-
-    return any(marker in normalized for marker in markers)
+def _has_unmatched_citations(
+    answer: str,
+    documents: Sequence[RetrievedDocument],
+) -> bool:
+    """Return True when at least one bracket citation is not a retrieved source."""
+    return bool(find_unmatched_citations(answer, documents))
 
 
 class AssembledContext(BaseModel):
@@ -148,6 +89,7 @@ class RAGPipelineResponse(BaseModel):
     context_chars: int = 0
     context_truncated: bool = False
     cited_doc_ids: list[str] = Field(default_factory=list)
+    claim_attributions: list[ClaimAttribution] = Field(default_factory=list)
     model_used: str
     used_fallback: bool = False
     retrieval_latency_ms: float = 0.0
@@ -355,122 +297,6 @@ def assemble_context(
     )
 
 
-def _match_document_citation(
-    bracket_text: str,
-    doc: RetrievedDocument,
-) -> bool:
-    """Check whether a citation references a retrieved document."""
-    token = re.sub(
-        r"\s+", " ", bracket_text
-    ).strip().casefold()
-
-    if not token:
-        return False
-
-    candidates = [
-        doc.citation_label,
-        doc.doc_name,
-    ]
-
-    for candidate in candidates:
-        if not candidate:
-            continue
-
-        normalized_candidate = re.sub(
-            r"\s+", " ", candidate
-        ).strip().casefold()
-
-        if token == normalized_candidate:
-            return True
-
-    doc_id_value = (
-        doc.doc_id.strip()
-        if doc.doc_id and doc.doc_id.strip()
-        else None
-    )
-
-    if doc_id_value is None and " · " in doc.doc_name:
-        prefix = doc.doc_name.split(" · ", 1)[0].strip()
-
-        if re.fullmatch(r"[A-Za-z]{2,8}-\d{1,4}", prefix):
-            doc_id_value = prefix
-
-    if doc_id_value:
-        id_candidates = [doc_id_value]
-
-        if doc_id_value.casefold().startswith("upload:"):
-            bare_upload_name = doc_id_value.split(":", 1)[1].strip()
-
-            if bare_upload_name:
-                id_candidates.append(bare_upload_name)
-
-        for candidate_id in id_candidates:
-            escaped_id = re.escape(candidate_id.casefold())
-
-            if re.search(
-                rf"(?<![a-z0-9]){escaped_id}(?![a-z0-9])",
-                token,
-            ):
-                return True
-
-    return False
-
-
-def extract_cited_sources(
-    answer: str,
-    documents: Sequence[RetrievedDocument],
-) -> tuple[list[RetrievedDocument], list[str]]:
-    """Match inline citations against retrieved documents."""
-    if not isinstance(answer, str) or not documents:
-        return [], []
-
-    brackets = _BRACKET_CITATION_RE.findall(answer)
-
-    if not brackets:
-        return [], []
-
-    matched_docs: list[RetrievedDocument] = []
-    cited_ids: list[str] = []
-
-    seen_doc_indices: set[int] = set()
-    seen_ids: set[str] = set()
-
-    for bracket in brackets:
-        for idx, doc in enumerate(documents):
-            if idx in seen_doc_indices:
-                continue
-
-            if not _match_document_citation(bracket, doc):
-                continue
-
-            seen_doc_indices.add(idx)
-            matched_docs.append(doc)
-
-            identifier = doc.doc_id or doc.citation_label or doc.doc_name
-
-            if identifier not in seen_ids:
-                seen_ids.add(identifier)
-                cited_ids.append(identifier)
-
-    return matched_docs, cited_ids
-
-
-def _has_unmatched_citations(
-    answer: str,
-    documents: Sequence[RetrievedDocument],
-) -> bool:
-    """Return True when at least one bracket citation is not a retrieved source."""
-    brackets = _BRACKET_CITATION_RE.findall(answer or "")
-
-    return any(
-        not any(
-            _match_document_citation(bracket, doc)
-            for doc in documents
-        )
-        for bracket in brackets
-    )
-
-
 class RAGPipeline:
     """Orchestrate retrieval, context assembly, generation, and source attribution."""
 
@@ -649,49 +475,20 @@ class RAGPipeline:
             settings=generation_settings,
         )
 
-        answer = gen_result.answer
-        detected_abstention = detect_abstention(answer)
+        # Step 4: Citation attribution and abstention enforcement
+        decision = enforce_citations_and_abstention(
+            gen_result.answer,
+            assembled.documents,
+            retrieved_count=len(retrieved_docs),
+            filtered_out_count=filtered_out_count,
+        )
 
-        sources: list[RetrievedDocument] = []
-        cited_doc_ids: list[str] = []
-        is_abstained = not assembled.documents or detected_abstention
-
-        # Step 4: Abstention and source attribution
-        citation_tokens = _BRACKET_CITATION_RE.findall(answer or "")
-
-        if not assembled.documents:
-            abstention_reason = "no_context_documents"
-            answer = ABSTENTION_MESSAGE
-
-        elif detected_abstention:
-            abstention_reason = "llm_abstention"
-
-        else:
-            cited_docs, cited_doc_ids = extract_cited_sources(
-                answer,
-                assembled.documents,
-            )
-
-            unmatched_citations = _has_unmatched_citations(
-                answer,
-                assembled.documents,
-            )
-
-            if not cited_docs:
-                abstention_reason = "no_matching_citation"
-                is_abstained = True
-                answer = ABSTENTION_MESSAGE
-                cited_doc_ids = []
-
-            elif unmatched_citations:
-                abstention_reason = "unmatched_citation"
-                is_abstained = True
-                answer = ABSTENTION_MESSAGE
-                cited_doc_ids = []
-
-            else:
-                abstention_reason = None
-                sources = cited_docs
+        answer = decision.answer
+        is_abstained = decision.is_abstained
+        sources = decision.sources
+        cited_doc_ids = decision.cited_doc_ids
+        abstention_reason = decision.abstention_reason
+        detected_abstention = abstention_reason == "llm_abstention"
 
         # Step 5: Diagnostic logging
         logger.warning(
@@ -703,13 +500,9 @@ class RAGPipeline:
             filtered_out_count,
             len(assembled.documents),
             detected_abstention,
-            citation_tokens,
+            decision.citation_tokens,
             len(sources),
-            (
-                _has_unmatched_citations(answer, assembled.documents)
-                if assembled.documents and not detected_abstention
-                else False
-            ),
+            bool(decision.unmatched_citations),
             abstention_reason,
         )
 
@@ -754,6 +547,7 @@ class RAGPipeline:
             context_chars=assembled.total_chars,
             context_truncated=assembled.truncated,
             cited_doc_ids=cited_doc_ids,
+            claim_attributions=decision.claim_attributions,
             model_used=gen_result.model_used,
             used_fallback=gen_result.used_fallback,
             retrieval_latency_ms=retrieval_latency_ms,
