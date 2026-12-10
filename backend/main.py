@@ -17,7 +17,9 @@ from psycopg2.extras import Json
 from pydantic import BaseModel
 from services import (
     classify_intent,
+    delete_indexed_document,
     generate_rag_answer,
+    index_document,
     search_documents,
 )
 
@@ -163,6 +165,7 @@ def get_db(commit: bool = False):
 def _ensure_schema() -> None:
     with get_db(commit=True) as cur:
         cur.execute("ALTER TABLE messages ADD COLUMN IF NOT EXISTS intent VARCHAR(50)")
+        cur.execute("ALTER TABLE documents ADD COLUMN IF NOT EXISTS indexed BOOLEAN NOT NULL DEFAULT FALSE")
 
 
 def _seed_admin_user() -> None:
@@ -483,7 +486,7 @@ def admin_stats(current_user: dict = Depends(require_admin)):
 def list_documents(current_user: dict = Depends(require_admin)):
     with get_db() as cur:
         cur.execute(
-            "SELECT id, title, uploaded_at, COALESCE(LENGTH(content), 0)"
+            "SELECT id, title, uploaded_at, COALESCE(LENGTH(content), 0), indexed"
             " FROM documents ORDER BY uploaded_at DESC, id DESC"
         )
         rows = cur.fetchall()
@@ -493,9 +496,25 @@ def list_documents(current_user: dict = Depends(require_admin)):
             "title": row[1],
             "uploaded_at": row[2].isoformat() if row[2] else None,
             "text_length": row[3],
+            "indexed": bool(row[4]),
         }
         for row in rows
     ]
+
+
+@app.delete("/api/admin/documents/{doc_id}")
+def delete_document(doc_id: int, current_user: dict = Depends(require_admin)):
+    with get_db(commit=True) as cur:
+        cur.execute(
+            "DELETE FROM documents WHERE id = %s RETURNING title",
+            (doc_id,),
+        )
+        row = cur.fetchone()
+    if row is None:
+        raise HTTPException(status_code=404, detail="Document not found")
+    title = row[0]
+    delete_indexed_document(title)
+    return {"deleted": True, "title": title}
 
 
 @app.post("/api/admin/upload")
@@ -517,12 +536,43 @@ def upload(file: UploadFile = File(...), current_user: dict = Depends(require_ad
             except OSError:
                 pass
 
-    chunks_count = 3  # fake
-
     with get_db(commit=True) as cur:
         cur.execute(
-            "INSERT INTO documents (title, content, chunks_count) VALUES (%s, %s, %s) RETURNING id",
-            (name, content, chunks_count),
+            "SELECT id FROM documents WHERE title = %s ORDER BY id DESC LIMIT 1",
+            (name,),
         )
-        doc_id = cur.fetchone()[0]
-    return {"document_id": doc_id, "title": name, "chunks_count": chunks_count}
+        existing = cur.fetchone()
+        if existing is not None:
+            doc_id = existing[0]
+            cur.execute(
+                "UPDATE documents SET content = %s, chunks_count = 0, indexed = FALSE,"
+                " uploaded_at = NOW() WHERE id = %s",
+                (content, doc_id),
+            )
+        else:
+            cur.execute(
+                "INSERT INTO documents (title, content, chunks_count, indexed)"
+                " VALUES (%s, %s, 0, FALSE) RETURNING id",
+                (name, content),
+            )
+            doc_id = cur.fetchone()[0]
+
+    chunks_count = 0
+    indexed = False
+    if content:
+        idx_res = index_document(name, content)
+        if isinstance(idx_res, dict):
+            chunks_count = int(idx_res.get("chunks_added", 0) or 0)
+            indexed = True
+            with get_db(commit=True) as cur:
+                cur.execute(
+                    "UPDATE documents SET chunks_count = %s, indexed = TRUE WHERE id = %s",
+                    (chunks_count, doc_id),
+                )
+
+    return {
+        "document_id": doc_id,
+        "title": name,
+        "chunks_count": chunks_count,
+        "indexed": indexed,
+    }
