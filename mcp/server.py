@@ -48,14 +48,29 @@ def search_documents(query: str) -> list[dict]:
                 payload = json.loads(resp.read().decode("utf-8"))
             if not isinstance(payload, dict) or not isinstance(payload.get("results"), list):
                 raise ValueError("Missing 'results' list in retrieval response")
-            return [
-                {
-                    "doc_name": item["doc_name"],
-                    "snippet": item["snippet"],
-                    "score": item["score"],
-                }
-                for item in payload["results"]
-            ]
+            results = []
+
+            for item in payload["results"]:
+                if not isinstance(item, dict):
+                     continue
+
+                if not item.get("doc_name") or item.get("snippet") is None:
+                     continue
+
+    # Preserve all metadata returned by Retrieval.
+                result = dict(item)
+
+                # Normalize the fields required by the RAG pipeline.
+                result["doc_name"] = str(item["doc_name"])
+                result["snippet"] = str(item["snippet"])
+
+                # Keep compatibility with consumers expecting "score".
+                if "score" not in result and "similarity" in result:
+                    result["score"] = result["similarity"]
+
+                results.append(result)
+
+            return results
         except Exception as exc:
             print(f"Warning: retrieval service call failed ({exc!s}), falling back to PostgreSQL", flush=True)
 

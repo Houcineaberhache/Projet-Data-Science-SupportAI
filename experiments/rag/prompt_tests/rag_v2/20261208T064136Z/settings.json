@@ -1,0 +1,19 @@
+{
+  "mode": "rag_prompt_tests",
+  "prompt_version": "rag_v2",
+  "provider": "groq",
+  "base_url": "https://api.groq.com/openai/v1",
+  "primary_model": "openai/gpt-oss-20b",
+  "fallback_model": "openai/gpt-oss-120b",
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "max_tokens": 512,
+  "seed": 42,
+  "timeout_seconds": 30.0,
+  "num_cases": 10,
+  "dry_run": true,
+  "sleep_seconds": 0.0,
+  "timestamp_utc": "2026-12-08T06:41:36.409161+00:00",
+  "git_commit": "72e0d80",
+  "python_version": "3.12.4"
+}
