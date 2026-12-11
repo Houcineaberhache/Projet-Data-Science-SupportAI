@@ -1,8 +1,10 @@
+
 """FastAPI generation service supporting No-RAG baseline (/generate) and end-to-end RAG (/rag).
 
 Run from repository root:
     uvicorn ml.rag.api.main:app --host 0.0.0.0 --port 8004
 """
+
 from __future__ import annotations
 
 import logging
@@ -13,8 +15,10 @@ from typing import AsyncIterator, Literal
 from fastapi import Depends, FastAPI, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from ml.rag.citation_abstention import detect_abstention
 from ml.rag.config import (
     DEFAULT_MIN_SIMILARITY,
+    DEFAULT_RAG_MAX_TOKENS,
     DEFAULT_RETRIEVAL_TOP_K,
     resolve_provider_config,
     resolve_retrieval_service_url,
@@ -27,7 +31,6 @@ from ml.rag.llm_client import (
 from ml.rag.pipeline import (
     RAGPipeline,
     RAGPipelineResponse,
-    detect_abstention,
 )
 from ml.rag.prompts import (
     NO_RAG_PROMPT_VERSION,
@@ -328,9 +331,11 @@ def rag_generate(
     retriever: BaseRetriever = Depends(get_retriever_client),
 ) -> RAGPipelineResponse:
     """Retrieve evidence, assemble grounded context, generate an answer, and return sources."""
+
     pipeline = RAGPipeline(retriever=retriever, llm_client=client)
 
     run_kwargs: dict[str, object] = {}
+
     # Distinguish omitted from explicitly supplied null: null disables the
     # configured minimum-similarity filter for this request.
     if "min_similarity" in req.model_fields_set:
@@ -345,28 +350,40 @@ def rag_generate(
             filters=req.filters,
             prompt_version=req.prompt_version,
             context_documents=req.context_documents,
+            generation_settings=GenerationSettings(
+                max_tokens=DEFAULT_RAG_MAX_TOKENS
+            ),
             **run_kwargs,  # type: ignore[arg-type]
         )
+
         logger.info(
             (
                 "RAG response generated: abstained=%s sources=%d "
-                "retrieved=%d filtered_out=%d model=%s"
+                "claims_attributed=%d retrieved=%d filtered_out=%d model=%s"
             ),
             response.is_abstained,
             len(response.sources),
+            len(response.claim_attributions),
             response.retrieved_count,
             response.filtered_out_count,
             response.model_used,
         )
+
         return response
+
     except ValueError as exc:
-        raise HTTPException(status_code=422, detail=str(exc)) from exc
+        raise HTTPException(
+            status_code=422,
+            detail=str(exc),
+        ) from exc
+
     except RetrieverClientError as exc:
         logger.error("Retrieval call failed: %s", type(exc).__name__)
         raise HTTPException(
             status_code=503,
             detail="The retrieval service is temporarily unavailable.",
         ) from exc
+
     except LLMClientError as exc:
         logger.error("LLM generation failed: %s", type(exc).__name__)
         raise HTTPException(

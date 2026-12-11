@@ -9,17 +9,19 @@ from __future__ import annotations
 import argparse
 import json
 import platform
-import re
 import subprocess
 import sys
 import time
-import unicodedata
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from .api.main import detect_abstention
+from .citation_abstention import (
+    detect_abstention,
+    extract_bracket_citations,
+    normalize_citation_text,
+)
 from .config import (
     EXPERIMENTS_DIR,
     FALLBACK_MODEL,
@@ -339,14 +341,13 @@ DEFAULT_PROMPT_TEST_CASES: tuple[PromptTestCase, ...] = (
 def _extract_bracket_citations(answer: str) -> list[str]:
     """Extract inline `[...]` citation candidates from an answer."""
 
-    return [match.strip() for match in re.findall(r"\[([^\[\]]+)\]", answer) if match.strip()]
+    return extract_bracket_citations(answer)
 
 
 def _normalize_match_text(value: str) -> str:
-    """Normalize Unicode compatibility characters and whitespace for comparisons."""
+    """Normalize Unicode compatibility characters, dashes, and whitespace."""
 
-    normalized = unicodedata.normalize("NFKC", value).casefold()
-    return re.sub(r"\s+", " ", normalized).strip()
+    return normalize_citation_text(value)
 
 
 def _doc_id_for_document(doc: dict[str, Any]) -> str:
