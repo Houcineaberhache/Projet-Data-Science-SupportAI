@@ -1,0 +1,9 @@
+{
+  "mode": "rag_quality_evaluation",
+  "details_path": "experiments/rag/comparison/controlled_120b_retry3_20q_20261212/rag_comparison_details.jsonl",
+  "human_review_path": "experiments/rag/evaluation/human_review_60.csv",
+  "prompt_test_results_path": "experiments/rag/prompt_tests/rag_v2/20261209T182314Z/results.jsonl",
+  "timestamp_utc": "2026-12-12T16:21:38.563701+00:00",
+  "git_commit": "650cea1",
+  "python_version": "3.12.4"
+}

@@ -1,0 +1,7 @@
+configuration,language,num_items,pipeline_abstention_rate,final_correctness_norm,final_groundedness_norm,final_hallucination_rate,final_citation_quality_norm,final_abstention_quality_norm,raw_correctness_norm,raw_groundedness_norm,raw_hallucination_rate,raw_citation_quality_norm,lenticular_bracket_rate
+no_rag,en,10,0.2,0.3,,0.9,,0.2,0.3,,0.9,,0.0
+no_rag,fr,10,0.5,0.3,,0.9,,0.35,0.3,,0.9,,0.0
+bm25_rag,en,10,0.7,0.35,1.0,0.0,0.4,0.45,0.85,1.0,0.0,0.7,0.3
+bm25_rag,fr,10,0.9,0.1,1.0,0.0,0.1,0.3,0.6,0.875,0.1,0.45,0.4
+vector_rag,en,10,0.7,0.25,1.0,0.0,0.3,0.3,0.85,1.0,0.0,0.6,0.5
+vector_rag,fr,10,0.8,0.15,1.0,0.1,0.2,0.2,0.75,0.9375,0.2,0.5,0.3
