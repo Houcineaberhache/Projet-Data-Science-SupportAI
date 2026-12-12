@@ -3,54 +3,48 @@
 :root {
   --font-sans: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
-  /* Colors sampled from the design reference */
-  --bg-cream: #FFF8ED;
-  --bg-peach: #F6EDE6;
-  --bg-warm-bottom: #FAF3E9;
-  --bg-canvas-mid: #F8F7F3;
-  --bg-lavender: #EEF7FE;
-  --bg-ice: #E7F0F5;
+  /* NovaShop SupportAI Brand Palette */
+  --navy: #14243D;
+  --navy-hover: #1D3354;
+  --blue: #2563EB;
+  --blue-hover: #1D4ED8;
+  --teal: #14B8A6;
+  --cloud: #F5F7FB;
 
-  --sidebar-bg: rgba(255, 255, 255, 0.58);
-  --sidebar-active: #F9F8F4;
-  --new-chat-bg: #F5F4F0;
-  --border-soft: #E6E5E0;
+  /* Surface & Semantic Tokens */
+  --surface: #FFFFFF;
+  --surface-muted: #F8FAFC;
+  --border-soft: #E2E8F0;
+  --user-bubble: #E8F0FE;
+  --bot-bubble-bg: #FFFFFF;
+  --bot-bubble-border: #E2E8F0;
+  --sidebar-bg: #14243D;
+  --sidebar-active: rgba(255, 255, 255, 0.14);
+  --new-chat-bg: #F1F5F9;
+  --input-bg: #FFFFFF;
+  --send-btn-blue: #2563EB;
+  --bg-lavender: #EFF6FF;
+  --bg-ice: #E2E8F0;
 
-  --user-bubble-start: #C1D9F1;
-  --user-bubble-end: #D4E6F4;
-  --bot-bubble-bg: #FEFFFF;
-  --bot-bubble-border: #E6E5E0;
-
-  --input-bg: #FBFCF7;
-  --send-btn-blue: #95C0E2;
-  --send-btn-peach: #D5B781;
-
-  --text-primary: #34312A;
-  --text-secondary: #424242;
-  --text-muted: #929290;
+  --text-primary: #14243D;
+  --text-secondary: #334155;
+  --text-muted: #64748B;
 }
 
 @layer base {
   body {
     font-family: var(--font-sans);
     color: var(--text-primary);
-    background-color: var(--bg-canvas-mid);
-    background-image:
-      radial-gradient(circle at 8% 8%, var(--bg-cream) 0%, transparent 45%),
-      radial-gradient(circle at 92% 14%, var(--bg-lavender) 0%, transparent 48%),
-      radial-gradient(circle at 12% 92%, var(--bg-ice) 0%, transparent 45%),
-      radial-gradient(circle at 88% 88%, var(--bg-warm-bottom) 0%, transparent 48%),
-      linear-gradient(135deg, var(--bg-peach) 0%, var(--bg-canvas-mid) 48%, var(--bg-lavender) 100%);
-    background-attachment: fixed;
+    background-color: var(--cloud);
   }
 }
 
 .pastel-send-btn {
-  background: linear-gradient(135deg, var(--send-btn-blue) 0%, var(--send-btn-peach) 100%);
+  background-color: var(--blue);
 }
 
 .pastel-user-bubble {
-  background: linear-gradient(135deg, var(--user-bubble-start) 0%, var(--user-bubble-end) 100%);
+  background-color: var(--user-bubble);
 }
 
 /* Custom scrollbar styling */
@@ -64,10 +58,10 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(146, 146, 144, 0.35);
+  background: rgba(100, 116, 139, 0.35);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(146, 146, 144, 0.55);
+  background: rgba(100, 116, 139, 0.55);
 }

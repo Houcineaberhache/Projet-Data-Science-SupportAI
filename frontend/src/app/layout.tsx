@@ -9,7 +9,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "NovaShop Support – Intelligent AI Assistant",
+  title: "NovaShop SupportAI – Intelligent Customer Support",
   description: "AI-powered customer support assistant with NLP, semantic search & RAG",
 };
 
@@ -20,7 +20,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col font-sans text-[var(--text-primary)]">
+      <body className="min-h-full flex flex-col font-sans bg-[#F5F7FB] text-[#14243D]">
         {children}
       </body>
     </html>

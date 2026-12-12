@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
+import { NovaShopLogoIcon } from "@/components/NovaShopLogo";
 import { authFetch, getToken, getUser } from "@/lib/auth";
 
 type AdminDocument = {
@@ -169,29 +170,34 @@ export default function Admin() {
   }
 
   return (
-    <main className="min-h-screen p-4 sm:p-8 text-[var(--text-primary)]">
+    <main className="min-h-screen bg-[#F5F7FB] p-4 sm:p-8 text-[#14243D]">
       <div className="max-w-3xl mx-auto space-y-6">
         {/* Navigation / Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border-soft)]">
-          <div>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E2E8F0]">
+          <div className="space-y-2">
             <Link
               href="/"
-              className="text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline inline-flex items-center gap-1 mb-2"
+              className="text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] hover:underline inline-flex items-center gap-1"
             >
               ← Back to Support Chat
             </Link>
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight flex items-center gap-2 text-[var(--text-primary)]">
-              🛠️ Document Administration
-            </h1>
-            <p className="text-xs sm:text-sm text-[var(--text-muted)]">
-              Upload documents to index into the knowledge base
-            </p>
+            <div className="flex items-center gap-3">
+              <NovaShopLogoIcon className="w-9 h-9 shrink-0" />
+              <div>
+                <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#14243D]">
+                  Document Administration
+                </h1>
+                <p className="text-xs sm:text-sm text-[#64748B]">
+                  Upload documents to index into the knowledge base
+                </p>
+              </div>
+            </div>
           </div>
         </div>
 
         {/* Document Ingestion Card */}
-        <div className="bg-[var(--bot-bubble-bg)] border border-[var(--border-soft)] rounded-3xl p-6 sm:p-8 shadow-[0_10px_32px_rgba(52,49,42,0.06)] space-y-4">
-          <h2 className="text-base font-semibold flex items-center gap-2 text-[var(--text-primary)]">
+        <div className="bg-white border border-[#E2E8F0] rounded-3xl p-6 sm:p-8 shadow-[0_6px_24px_rgba(20,36,61,0.05)] space-y-4">
+          <h2 className="text-base font-semibold flex items-center gap-2 text-[#14243D]">
             <span>📥</span> Upload Document
           </h2>
           <div
@@ -208,18 +214,18 @@ export default function Admin() {
             }}
             className={`border-2 border-dashed rounded-2xl p-8 sm:p-12 text-center transition-all ${
               dragging
-                ? "border-[var(--send-btn-blue)] bg-[var(--bg-lavender)]"
-                : "border-[var(--border-soft)] bg-[var(--sidebar-active)]"
+                ? "border-[#2563EB] bg-[#EFF6FF]"
+                : "border-[#E2E8F0] bg-[#F8FAFC]"
             }`}
           >
             <div className="text-4xl mb-3">📄</div>
-            <p className="text-sm font-medium text-[var(--text-primary)] mb-1">
+            <p className="text-sm font-semibold text-[#14243D] mb-1">
               Drag and drop knowledge base documents here, or browse files
             </p>
-            <p className="text-xs text-[var(--text-muted)] mb-5">
+            <p className="text-xs text-[#64748B] mb-5">
               Supported formats: .PDF, .DOCX, .TXT
             </p>
-            <label className="inline-flex items-center px-5 py-2.5 rounded-full text-xs font-medium pastel-send-btn text-white cursor-pointer transition shadow-xs hover:opacity-95">
+            <label className="inline-flex items-center px-5 py-2.5 rounded-xl text-xs font-semibold bg-[#2563EB] hover:bg-[#1D4ED8] text-white cursor-pointer transition shadow-xs">
               {uploading ? "Uploading..." : "Choose File"}
               <input
                 type="file"
@@ -230,7 +236,7 @@ export default function Admin() {
               />
             </label>
             {msg && (
-              <p className="mt-4 text-xs sm:text-sm font-medium text-[var(--text-primary)]">
+              <p className="mt-4 text-xs sm:text-sm font-medium text-[#14243D]">
                 {msg}
               </p>
             )}
@@ -238,8 +244,8 @@ export default function Admin() {
         </div>
 
         {/* Documents Card */}
-        <div className="bg-[var(--bot-bubble-bg)] border border-[var(--border-soft)] rounded-3xl p-6 sm:p-8 shadow-[0_10px_32px_rgba(52,49,42,0.06)] space-y-4">
-          <h2 className="text-base font-semibold flex items-center gap-2 text-[var(--text-primary)]">
+        <div className="bg-white border border-[#E2E8F0] rounded-3xl p-6 sm:p-8 shadow-[0_6px_24px_rgba(20,36,61,0.05)] space-y-4">
+          <h2 className="text-base font-semibold flex items-center gap-2 text-[#14243D]">
             <span>📚</span> Documents
           </h2>
 
@@ -248,34 +254,34 @@ export default function Admin() {
               {docsError}
             </div>
           ) : loadingDocs && documents.length === 0 ? (
-            <p className="text-xs sm:text-sm text-[var(--text-muted)]">
+            <p className="text-xs sm:text-sm text-[#64748B]">
               Loading documents...
             </p>
           ) : documents.length === 0 ? (
-            <p className="text-xs sm:text-sm text-[var(--text-muted)]">
+            <p className="text-xs sm:text-sm text-[#64748B]">
               No documents uploaded yet.
             </p>
           ) : (
-            <div className="divide-y divide-[var(--border-soft)] border border-[var(--border-soft)] rounded-2xl bg-[var(--sidebar-active)] overflow-hidden">
+            <div className="divide-y divide-[#E2E8F0] border border-[#E2E8F0] rounded-2xl bg-[#F8FAFC] overflow-hidden">
               {documents.map((doc) => (
                 <div
                   key={doc.id}
                   className="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-4"
                 >
-                  <span className="text-sm font-medium text-[var(--text-primary)] truncate">
+                  <span className="text-sm font-medium text-[#14243D] truncate">
                     📄 {doc.title}
                   </span>
                   <div className="flex items-center flex-wrap gap-2.5 shrink-0">
                     <span
-                      className={`text-[11px] font-medium px-2.5 py-0.5 rounded-full border ${
+                      className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${
                         doc.indexed
-                          ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                          ? "bg-[#14B8A6]/15 text-[#0F766E] border-[#14B8A6]/30"
                           : "bg-amber-50 text-amber-700 border-amber-200"
                       }`}
                     >
                       {doc.indexed ? "Indexed" : "Not searchable"}
                     </span>
-                    <span className="text-xs text-[var(--text-muted)]">
+                    <span className="text-xs text-[#64748B]">
                       {doc.uploaded_at
                         ? new Date(doc.uploaded_at).toLocaleString()
                         : "Unknown date"}
@@ -284,7 +290,7 @@ export default function Admin() {
                       type="button"
                       disabled={deletingId === doc.id}
                       onClick={() => handleDelete(doc)}
-                      className="px-2.5 py-1 rounded-xl text-xs font-medium border border-[var(--border-soft)] bg-[var(--bot-bubble-bg)] text-[var(--text-secondary)] hover:bg-red-50 hover:text-red-700 hover:border-red-200 disabled:opacity-50 transition cursor-pointer"
+                      className="px-2.5 py-1 rounded-xl text-xs font-medium border border-[#E2E8F0] bg-white text-[#334155] hover:bg-red-50 hover:text-red-700 hover:border-red-200 disabled:opacity-50 transition cursor-pointer"
                     >
                       {deletingId === doc.id ? "Deleting..." : "Delete"}
                     </button>
@@ -296,8 +302,8 @@ export default function Admin() {
         </div>
 
         {/* Question Intents Card */}
-        <div className="bg-[var(--bot-bubble-bg)] border border-[var(--border-soft)] rounded-3xl p-6 sm:p-8 shadow-[0_10px_32px_rgba(52,49,42,0.06)] space-y-4">
-          <h2 className="text-base font-semibold flex items-center gap-2 text-[var(--text-primary)]">
+        <div className="bg-white border border-[#E2E8F0] rounded-3xl p-6 sm:p-8 shadow-[0_6px_24px_rgba(20,36,61,0.05)] space-y-4">
+          <h2 className="text-base font-semibold flex items-center gap-2 text-[#14243D]">
             <span>📊</span> Question intents
           </h2>
 
@@ -306,29 +312,29 @@ export default function Admin() {
               {statsError}
             </div>
           ) : loadingStats && stats === null ? (
-            <p className="text-xs sm:text-sm text-[var(--text-muted)]">
+            <p className="text-xs sm:text-sm text-[#64748B]">
               Loading question intents...
             </p>
           ) : !stats || stats.intents.length === 0 ? (
-            <p className="text-xs sm:text-sm text-[var(--text-muted)]">
+            <p className="text-xs sm:text-sm text-[#64748B]">
               No classified questions yet
             </p>
           ) : (
             <>
-              <div className="border border-[var(--border-soft)] rounded-2xl bg-[var(--sidebar-active)] p-4 space-y-3">
+              <div className="border border-[#E2E8F0] rounded-2xl bg-[#F8FAFC] p-4 space-y-3">
                 {stats.intents.map((item) => (
                   <div key={item.intent} className="space-y-1.5">
                     <div className="flex items-center justify-between gap-3 text-xs sm:text-sm">
-                      <span className="font-medium text-[var(--text-primary)] truncate">
+                      <span className="font-medium text-[#14243D] truncate">
                         {formatIntentLabel(item.intent)}
                       </span>
-                      <span className="text-xs text-[var(--text-muted)] shrink-0 tabular-nums">
+                      <span className="text-xs text-[#64748B] shrink-0 tabular-nums">
                         {item.percentage}% ({item.count})
                       </span>
                     </div>
-                    <div className="h-2.5 w-full rounded-full bg-[var(--bg-ice)] overflow-hidden">
+                    <div className="h-2.5 w-full rounded-full bg-[#E2E8F0] overflow-hidden">
                       <div
-                        className="h-full rounded-full pastel-send-btn transition-all"
+                        className="h-full rounded-full bg-gradient-to-r from-[#2563EB] to-[#14B8A6] transition-all"
                         style={{
                           width: `${Math.min(100, Math.max(0, item.percentage))}%`,
                         }}
@@ -337,7 +343,7 @@ export default function Admin() {
                   </div>
                 ))}
               </div>
-              <p className="text-xs text-[var(--text-muted)]">
+              <p className="text-xs text-[#64748B]">
                 Based on {stats.total} classified questions
               </p>
             </>
