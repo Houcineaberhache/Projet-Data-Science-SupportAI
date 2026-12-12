@@ -1,0 +1,4 @@
+configuration,retrieval_mode,prompt_version,num_questions,succeeded,failed,answer_rate,abstention_rate,grounded_answer_rate,retrieval_hit_rate,retrieval_recall_at_k,citation_rate,citation_hit_rate,citation_precision,citation_recall,claim_grounding_rate,avg_citations_per_answer,avg_sources_returned,mean_retrieval_ms,mean_generation_ms,mean_latency_ms,median_latency_ms,p95_latency_ms,mean_total_tokens,total_tokens_sum,fallback_rate,grounded_rate_en,grounded_rate_fr,citation_hit_rate_en,citation_hit_rate_fr
+no_rag,none,no_rag_v1,20,20,0,1.0,0.35,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,853.99,853.99,796.6,1277.48,446.9,8938,0.0,0.0,0.0,0.0,0.0
+bm25_rag,bm25,rag_v2,20,20,0,1.0,0.8,0.2,0.95,0.7,0.2,0.2,0.1667,0.1417,0.3467,0.45,0.5,59.03,1446.06,1533.91,1067.5,6085.27,1244.5,24890,0.0,0.3,0.1,0.3,0.1
+vector_rag,dense,rag_v2,20,20,0,1.0,0.75,0.25,1.0,0.6917,0.25,0.25,0.25,0.1417,0.3951,0.35,0.55,53.84,3586.07,3659.11,3707.86,7352.41,1266.45,25329,0.0,0.3,0.2,0.3,0.2

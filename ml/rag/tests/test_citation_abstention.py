@@ -234,6 +234,41 @@ def test_split_answer_claims_handles_lowercase_sentence_boundaries() -> None:
     assert "les retours sont acceptés" in claims[1]
 
 
+def test_standalone_citation_is_attached_to_previous_claim() -> None:
+    answer = (
+        "The return period is 14 days.\n"
+        "[FAQ-04]"
+    )
+
+    claims = split_answer_claims(answer)
+
+    assert len(claims) == 1
+    assert claims[0] == (
+        "The return period is 14 days. [FAQ-04]"
+    )
+
+
+def test_citation_after_sentence_period_stays_with_claim() -> None:
+    answer = "The return period is 14 days. [FAQ-04]"
+
+    claims = split_answer_claims(answer)
+
+    assert len(claims) == 1
+    assert claims[0] == answer
+
+
+def test_uncited_following_sentence_remains_separate_claim() -> None:
+    answer = (
+        "The return period is 14 days [FAQ-04]. "
+        "Refunds are processed within five days."
+    )
+
+    claims = split_answer_claims(answer)
+
+    assert len(claims) == 2
+    assert "[FAQ-04]" in claims[0]
+    assert "Refunds are processed" in claims[1]
+
 def test_supported_queries_end_to_end_pipeline_and_api() -> None:
     docs = _sample_docs()
 
@@ -659,5 +694,113 @@ def test_rejects_uncited_lowercase_sentence() -> None:
     assert decision.is_abstained is True
     assert decision.abstention_reason == "ungrounded_claim"
     assert decision.answer == ABSTENTION_MESSAGE
+    assert decision.sources == []
+    assert decision.cited_doc_ids == []
+
+
+def test_terminal_paragraph_citation_supports_previous_uncited_claims() -> None:
+    docs = _sample_docs()
+
+    answer = (
+        "The return period is 14 days. "
+        "The delivery day counts as day 0. "
+        "[POL-01]"
+    )
+
+    attributions = attach_source_ids_to_claims(answer, docs)
+
+    assert len(attributions) == 2
+
+    assert all(item.is_grounded for item in attributions)
+    assert all(item.source_ids == ["POL-01"] for item in attributions)
+
+
+def test_terminal_citation_does_not_cross_paragraph_boundaries() -> None:
+    docs = _sample_docs()
+
+    answer = (
+        "The return period is 14 days. "
+        "The delivery day counts as day 0. [POL-01]\n\n"
+        "Refunds are processed within five days."
+    )
+
+    attributions = attach_source_ids_to_claims(answer, docs)
+
+    assert len(attributions) == 3
+
+    assert attributions[0].is_grounded is True
+    assert attributions[1].is_grounded is True
+
+    assert attributions[2].is_grounded is False
+    assert attributions[2].source_ids == []
+
+
+def test_terminal_citation_does_not_override_existing_claim_citation() -> None:
+    docs = _sample_docs()
+
+    answer = (
+        "The return period is 14 days [POL-01]. "
+        "The delivery day counts as day 0 [POL-01, POL-02]."
+    )
+
+    attributions = attach_source_ids_to_claims(answer, docs)
+
+    assert len(attributions) == 2
+
+    assert attributions[0].source_ids == ["POL-01"]
+    assert attributions[1].source_ids == ["POL-01", "POL-02"]
+
+    assert all(item.is_grounded for item in attributions)
+
+
+def test_multiple_standalone_citations_attach_to_previous_claim() -> None:
+    answer = (
+        "The return period is 14 days.\n"
+        "[POL-01][POL-02]."
+    )
+
+    claims = split_answer_claims(answer)
+
+    assert len(claims) == 1
+    assert "[POL-01]" in claims[0]
+    assert "[POL-02]" in claims[0]
+
+
+
+def test_accepts_answer_with_known_non_factual_closing_transition() -> None:
+    docs = _sample_docs()
+
+    answer = (
+        "The return period is 14 days [POL-01].\n\n"
+        "These steps will guide you through the return process."
+    )
+
+    decision = enforce_citations_and_abstention(
+        answer,
+        docs,
+        retrieved_count=len(docs),
+    )
+
+    assert decision.is_abstained is False
+    assert decision.abstention_reason is None
+    assert decision.cited_doc_ids == ["POL-01"]
+
+
+def test_rejects_uncited_factual_claim_after_cited_claim() -> None:
+    docs = _sample_docs()
+
+    answer = (
+        "The return period is 14 days [POL-01].\n\n"
+        "The refund is processed within 48 hours."
+    )
+
+    decision = enforce_citations_and_abstention(
+        answer,
+        docs,
+        retrieved_count=len(docs),
+    )
+
+    assert decision.is_abstained is True
+    assert decision.abstention_reason == "ungrounded_claim"
     assert decision.sources == []
     assert decision.cited_doc_ids == []

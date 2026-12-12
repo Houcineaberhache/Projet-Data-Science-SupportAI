@@ -1,0 +1,221 @@
+qid,language,intent,configuration,retrieval_mode,question,relevant_doc_ids,retrieved_doc_ids,cited_doc_ids,is_abstained,grounded_answer,retrieval_hit,retrieval_recall_at_k,citation_hit,citation_precision,citation_recall,claim_grounding_rate,retrieval_latency_ms,generation_latency_ms,total_latency_ms,total_tokens,model_used,used_fallback,fallback_reason,error,answer
+Q01_en,en,,no_rag,none,How many days do I have to send a product back?,FAQ-04|POL-01,,,False,False,False,0.0,False,0.0,0.0,0.0,0.0,782.52,782.52,339,openai/gpt-oss-120b,False,,,"We’re sorry, but I don’t have the exact return‑window details for NovaShop. Please refer to the store’s return policy on our website or contact our support team directly—they’ll be able to tell you the specific number of days you have to send a product back."
+Q01_fr,fr,,no_rag,none,Combien de jours ai-je pour renvoyer un article ?,FAQ-04|POL-01,,,True,False,False,0.0,False,0.0,0.0,0.0,0.0,568.06,568.06,358,openai/gpt-oss-120b,False,,,"Bonjour,
+
+Je n’ai pas accès aux informations internes de NovaShop, je ne peux donc pas vous confirmer le nombre exact de jours dont vous disposez pour retourner un article. Je vous invite à consulter la page « Retours » de notre site ou à contacter directement notre service client, qui pourra vous indiquer le délai applicable à votre commande.  
+
+Merci de votre compréhension."
+Q02_en,en,,no_rag,none,What are the steps to return my laptop?,PRO-02|POL-01,,,False,False,False,0.0,False,0.0,0.0,0.0,0.0,1378.87,1378.87,646,openai/gpt-oss-120b,False,,,"Sure! Here’s a general outline of how you can return your laptop to NovaShop:
+
+1. **Check the return window** – Make sure your purchase is still within NovaShop’s return period (usually 30 days from delivery, but verify the exact timeframe on the website or your receipt).  
+2. **Locate your proof of purchase** – Have the order confirmation email, receipt, or packing slip handy. You’ll need the order number when you start the return.  
+3. **Prepare the laptop**  
+   - Power it off and remove any personal data.  
+   - Re‑package it in the original box (or a similarly sturdy box).  
+   - Include all accessories, manuals, and the original packaging material.  
+4. **Print a return label** – Log into your NovaShop account, go to the “Orders” section, select the laptop order, and choose “Return.” Follow the prompts to generate a prepaid shipping label.  
+5. **Attach the label and ship** – Securely tape the label to the outside of the package and drop it off at the designated carrier (e.g., UPS, FedEx, or the local post office).  
+6. **Keep the tracking number** – Save the shipment’s tracking number so you can monitor its progress.  
+7. **Wait for inspection and refund** – Once NovaShop receives the laptop, they’ll inspect it. If everything is in good condition, the refund will be processed to your original payment method (usually within 5‑7 business days).
+
+If any of these steps don’t match what you see in your account, or if you need a specific return form or additional instructions, please refer to NovaShop’s Returns page or contact NovaShop support directly for confirmation."
+Q02_fr,fr,,no_rag,none,Quelle est la marche à suivre pour retourner mon ordinateur portable ?,PRO-02|POL-01,,,True,False,False,0.0,False,0.0,0.0,0.0,0.0,1136.05,1136.05,665,openai/gpt-oss-120b,False,,,"Bonjour,
+
+Voici les étapes générales pour retourner votre ordinateur portable :
+
+1. **Vérifiez la période de retour** – assurez‑vous que votre achat est encore dans le délai de retour indiqué sur votre facture ou dans les conditions générales de vente.
+
+2. **Contactez le service client** – envoyez un e‑mail à support@novashop.com ou appelez le +33 1 23 45 67 89 en précisant votre numéro de commande et le motif du retour. Nous vous fournirons un numéro d’autorisation de retour (RMA) et, le cas échéant, une étiquette d’expédition prépayée.
+
+3. **Préparez le colis**  
+   - Remettez l’ordinateur portable dans son emballage d’origine (ou un emballage équivalent) avec tous les accessoires, câbles, manuels et la notice.  
+   - Incluez une copie de la facture ou du bon de livraison.  
+   - Fermez le colis solidement et apposez l’étiquette de retour fournie.
+
+4. **Expédiez le colis** – déposez‑le dans le point de collecte indiqué (poste, relais colis, etc.) dans le délai indiqué (généralement 5 à 7 jours ouvrés après réception du RMA).
+
+5. **Suivi et remboursement** – une fois le produit reçu et contrôlé, nous procéderons au remboursement sur le même moyen de paiement utilisé lors de l’achat. Vous recevrez une confirmation par e‑mail.
+
+> **Note** : Sans accès à votre compte ou à votre numéro de commande, je ne peux pas vérifier le statut exact de votre retour. Merci de nous communiquer ces informations via le support afin que nous puissions finaliser la procédure.
+
+N’hésitez pas si vous avez d’autres questions !"
+Q03_en,en,,no_rag,none,When will I get my money back after returning an item?,FAQ-04|POL-02,,,False,False,False,0.0,False,0.0,0.0,0.0,0.0,616.52,616.52,386,openai/gpt-oss-120b,False,,,"The refund is processed after we receive your returned item. Typically, once the return is confirmed, the money is credited back to your original payment method within 5‑10 business days, though the exact timing can vary depending on your bank or card issuer. If you don’t see the refund after that period, please let us know and we’ll be happy to investigate further."
+Q03_fr,fr,,no_rag,none,Quand serai-je remboursé après avoir renvoyé un article ?,FAQ-04|POL-02,,,False,False,False,0.0,False,0.0,0.0,0.0,0.0,823.37,823.37,431,openai/gpt-oss-120b,False,,,"Bonjour,
+
+Le remboursement est généralement effectué **dans les 5 à 10 jours ouvrés** suivant la réception et la validation de votre retour par nos services. Le délai exact dépend du mode de paiement que vous avez utilisé (carte bancaire, PayPal, etc.) et du temps de traitement de votre banque.
+
+Une fois le retour reçu, vous recevrez un e‑mail de confirmation. Si vous ne voyez pas le remboursement apparaître après ce délai, n’hésitez pas à nous recontacter en indiquant votre numéro de commande afin que nous puissions vérifier l’état de votre dossier.
+
+Merci de votre compréhension."
+Q04_en,en,,no_rag,none,I would rather get store credit than a refund on my card.,FAQ-04|POL-02,,,False,False,False,0.0,False,0.0,0.0,0.0,0.0,866.3,866.3,419,openai/gpt-oss-120b,False,,,"Sure, we can arrange a store‑credit instead of a card refund. To get that set up, please provide your order number (or the email address used for the purchase) so we can locate the transaction and process the credit according to our policy. If you prefer, you can also submit a store‑credit request through your NovaShop account under **Orders → Request Store Credit**. Let us know how you’d like to proceed!"
+Q04_fr,fr,,no_rag,none,Je préfère un avoir plutôt qu'un remboursement sur ma carte.,FAQ-04|POL-02,,,False,False,False,0.0,False,0.0,0.0,0.0,0.0,1118.06,1118.06,531,openai/gpt-oss-120b,False,,,"Bonjour,
+
+Nous pouvons tout à fait vous proposer un avoir à la place d’un remboursement sur votre carte.  
+Pour procéder, il nous suffit de connaître votre numéro de commande afin d’ouvrir le dossier et de générer l’avoir. Celui‑ci vous sera envoyé par e‑mail et pourra être utilisé immédiatement pour tout achat futur sur notre site.
+
+Si vous avez déjà reçu un remboursement, l’avoir pourra être émis en complément ou à la place, selon votre préférence. N’hésitez pas à nous communiquer votre numéro de commande ou à nous contacter via le formulaire de contact afin que nous puissions finaliser la demande.
+
+Merci de votre compréhension et à très bientôt sur NovaShop !"
+Q05_en,en,,no_rag,none,"My parcel arrived broken, what should I do?",FAQ-02|POL-09,,,False,False,False,0.0,False,0.0,0.0,0.0,0.0,780.49,780.49,411,openai/gpt-oss-120b,False,,,"I’m sorry to hear that your parcel arrived damaged. Please follow these steps:
+
+1. **Take photos** of the broken item and the packaging (including any visible damage).  
+2. **Keep the original packaging** and the item until the issue is resolved.  
+3. **Contact NovaShop support** (via the “Help” or “Contact Us” section on our website, or reply to the delivery confirmation email) and provide:
+   * Your order number  
+   * The photos you took  
+   * A brief description of the damage  
+
+Our team will review the information and arrange a replacement, repair, or refund according to our return policy. If you need further assistance, let us know!"
+Q05_fr,fr,,no_rag,none,"Mon colis est arrivé cassé, que dois-je faire ?",FAQ-02|POL-09,,,False,False,False,0.0,False,0.0,0.0,0.0,0.0,713.5,713.5,442,openai/gpt-oss-120b,False,,,"Bonjour,
+
+Nous sommes désolés d’apprendre que votre colis est arrivé endommagé. Voici la marche à suivre :
+
+1. **Prenez des photos** du colis, de l’emballage et du ou des articles abîmés.  
+2. **Conservez l’emballage** (carton, mousse, etc.) afin que nous puissions éventuellement le récupérer.  
+3. **Contactez notre service client** (par e‑mail ou via le formulaire de réclamation) en joignant les photos et en indiquant votre numéro de commande.  
+4. Nous vous proposerons alors un **remplacement** ou un **remboursement** selon la disponibilité du produit et votre préférence.
+
+Si vous avez besoin d’aide pour trouver le bon canal de contact, n’hésitez pas à me le demander.  
+
+Encore désolé pour ce désagrément et merci de votre compréhension."
+Q06_en,en,,no_rag,none,The shop sent me the wrong item.,POL-09,,,True,False,False,0.0,False,0.0,0.0,0.0,0.0,579.84,579.84,371,openai/gpt-oss-120b,False,,,"I’m sorry to hear that you received the wrong item. I don’t have access to your order details, so I can’t look up the specific case, but you can resolve this quickly by:
+
+1. Replying to the order confirmation email or the shipping notification you received and let us know which item you received and which one you expected.  
+2. Including your order number and a photo of the item you received (if possible).  
+
+Our support team will then arrange a replacement or a return at no extra cost to you. If you need further assistance, just let us know!"
+Q06_fr,fr,,no_rag,none,On m'a envoyé le mauvais article.,POL-09,,,True,False,False,0.0,False,0.0,0.0,0.0,0.0,1169.1,1169.1,555,openai/gpt-oss-120b,False,,,"Bonjour,
+
+Je suis désolé(e) d’apprendre que vous avez reçu le mauvais article.  
+Comme je n’ai pas accès à votre dossier de commande, pourriez‑vous me communiquer votre numéro de commande ? Ainsi, notre équipe pourra vérifier la situation et organiser le retour ou l’échange du produit dans les meilleurs délais.
+
+En attendant, voici la procédure habituelle :
+
+1. **Envoyez‑nous le numéro de commande** (et, si possible, une photo de l’article reçu).  
+2. Nous vous indiquerons comment renvoyer le produit erroné (étiquette d’expédition prépayée, si applicable).  
+3. Dès réception, nous vous enverrons le bon article ou procéderons à un remboursement, selon votre préférence.
+
+Vous pouvez également nous contacter directement par e‑mail à **support@novashop.com** ou par téléphone au **01 23 45 67 89** si vous avez besoin d’une assistance immédiate.
+
+Merci de votre compréhension, et nous nous excusons pour ce désagrément.  
+
+Cordialement,  
+Le service client NovaShop."
+Q07_en,en,,no_rag,none,Where is my package? The tracking has not moved for days.,PRO-01|FAQ-01|FAQ-02,,,True,False,False,0.0,False,0.0,0.0,0.0,0.0,554.17,554.17,385,openai/gpt-oss-120b,False,,,"I’m sorry to hear that your tracking hasn’t updated. I don’t have access to your specific order details, but you can try the following steps:
+
+1. **Check the carrier’s website** – sometimes the tracking information updates there before it appears in our system.  
+2. **Allow a few more days** – occasional delays happen, especially with customs or high‑volume periods.  
+3. **Contact our support team** with your order number and the tracking code. We’ll be able to look into the shipment and give you a more precise update.
+
+If you need any further assistance, just let us know!"
+Q07_fr,fr,,no_rag,none,Où est mon colis ? Le suivi n'a pas bougé depuis plusieurs jours.,PRO-01|FAQ-01|FAQ-02,,,True,False,False,0.0,False,0.0,0.0,0.0,0.0,1001.08,1001.08,483,openai/gpt-oss-120b,False,,,"Bonjour,
+
+Je suis désolé que le suivi de votre colis n’ait pas évolué depuis plusieurs jours.  
+Je n’ai pas accès aux informations de suivi spécifiques, mais voici quelques étapes que vous pouvez suivre :
+
+1. **Vérifiez le numéro de suivi** : assurez‑vous qu’il est correctement saisi sur le site du transporteur.  
+2. **Consultez le site du transporteur** : parfois les mises à jour prennent un peu de temps à apparaître.  
+3. **Patientez 1 à 2 jours supplémentaires** : des retards temporaires (conditions météo, volume de colis, etc.) peuvent survenir.  
+4. **Contactez le service client** : si le statut reste inchangé après ce délai, veuillez nous transmettre votre numéro de commande et le numéro de suivi afin que nous puissions ouvrir une enquête auprès du transporteur.
+
+Nous restons à votre disposition pour toute aide supplémentaire.  
+
+Cordialement,  
+L’équipe NovaShop."
+Q08_en,en,,no_rag,none,How much does shipping to Marrakech cost?,FAQ-02|POL-03,,,True,False,False,0.0,False,0.0,0.0,0.0,0.0,651.55,651.55,430,openai/gpt-oss-120b,False,,,"Hello!  
+
+I’m sorry, but I don’t have access to the exact shipping rates for deliveries to Marrakech. Shipping costs usually depend on factors such as the weight of the items, the shipping method you choose, and any current promotions.
+
+For the most accurate and up‑to‑date price, please:
+
+1. Add the items you’d like to purchase to your cart and proceed to the checkout page – the shipping cost will be calculated automatically.  
+2. Or visit our **Shipping & Delivery** page on the NovaShop website, where you’ll find a rate table for different destinations.  
+3. If you prefer, you can also contact our support team directly (via email or live chat) and we’ll provide a precise quote for your order.
+
+Let us know if there’s anything else we can help with!"
+Q08_fr,fr,,no_rag,none,Combien coûte la livraison à Marrakech ?,FAQ-02|POL-03,,,False,False,False,0.0,False,0.0,0.0,0.0,0.0,455.61,455.61,347,openai/gpt-oss-120b,False,,,"Bonjour,
+
+Je ne peux pas vous indiquer le tarif exact de la livraison vers Marrakech, car celui‑ci dépend du poids, du volume du colis et du mode d’expédition choisi. Vous pouvez consulter les frais de port directement sur notre site lors du passage en caisse, ou bien nous contacter avec les détails de votre commande afin d’obtenir un devis précis.  
+
+Cordialement,  
+Le service client NovaShop."
+Q09_en,en,,no_rag,none,Can my order be delivered on a Sunday?,FAQ-02|POL-03,,,False,False,False,0.0,False,0.0,0.0,0.0,0.0,714.83,714.83,363,openai/gpt-oss-120b,False,,,"We’re not able to check the exact delivery options for your order, but in many areas NovaShop’s carriers can make deliveries on Sundays if the service is available in your region. The final delivery day depends on the shipping method you chose, the carrier’s schedule, and your address. 
+
+If you need a confirmed Sunday delivery, please review the delivery details in your order confirmation email or contact our support team with your order number—they’ll be able to tell you whether a Sunday delivery is possible for your specific shipment."
+Q09_fr,fr,,no_rag,none,Peut-on être livré le dimanche ?,FAQ-02|POL-03,,,True,False,False,0.0,False,0.0,0.0,0.0,0.0,773.88,773.88,443,openai/gpt-oss-120b,False,,,"Bonjour,
+
+Les livraisons le dimanche ne sont pas systématiquement proposées ; cela dépend du transporteur, de votre adresse et du type de service choisi. Dans la plupart des cas, les créneaux standards sont du lundi au vendredi, et le dimanche n’est disponible que dans certaines zones et souvent avec un supplément.
+
+Comme je n’ai pas accès à votre commande ou à votre adresse précise, je ne peux pas confirmer la disponibilité d’une livraison dimanche pour votre situation. Je vous invite à vérifier les options de livraison affichées lors du passage en caisse ou à nous communiquer votre numéro de commande afin que nous puissions vous donner une réponse plus précise.
+
+Merci de votre compréhension et à bientôt."
+Q10_en,en,,no_rag,none,"I typed the wrong address, can I still change it?",FAQ-02|PRO-01|POL-08,,,False,False,False,0.0,False,0.0,0.0,0.0,0.0,807.62,807.62,478,openai/gpt-oss-120b,False,,,"I’m sorry you entered the wrong address. I can’t view your specific order details, but generally you can still update the shipping address if the order hasn’t been processed or shipped yet.  
+
+**What you can do:**  
+
+1. **Check your order status** in the confirmation email or by logging into your NovaShop account.  
+2. **If the order is still “processing” or “awaiting shipment,”** you can usually edit the address directly from the order details page.  
+3. **If the order is already marked as “shipped,”** you’ll need to contact the carrier (e.g., UPS, FedEx) to request a delivery address change, or you can reach out to NovaShop support with your order number so we can see if any further steps are possible.  
+
+If you need help locating the order page or have any other questions, just let me know your order number and I’ll guide you through the next steps."
+Q10_fr,fr,,no_rag,none,"Je me suis trompé d'adresse, puis-je encore la modifier ?",FAQ-02|PRO-01|POL-08,,,False,False,False,0.0,False,0.0,0.0,0.0,0.0,632.02,632.02,403,openai/gpt-oss-120b,False,,,"Bonjour,
+
+Si votre commande n’a pas encore été expédiée, il est souvent possible de modifier l’adresse de livraison. Pour cela, veuillez nous communiquer votre numéro de commande ainsi que la nouvelle adresse dès que possible. Nous vérifierons l’état de votre commande et, si elle n’est pas encore en cours de traitement, nous mettrons à jour l’adresse.
+
+Si la commande a déjà été expédiée, nous ne pourrons malheureusement pas changer l’adresse et vous devrez contacter le transporteur directement.
+
+N’hésitez pas à nous envoyer les informations demandées ou à appeler notre service client au [Numéro du service] pour une assistance immédiate."
+Q01_en,en,,bm25_rag,bm25,How many days do I have to send a product back?,FAQ-04|POL-01,FAQ-04|FAQ-04|POL-01,,True,False,True,1.0,False,0.0,0.0,0.0,616.0,651.42,1553.48,1179,openai/gpt-oss-120b,False,,,I cannot provide a reliable answer based on the available sources.
+Q01_fr,fr,,bm25_rag,bm25,Combien de jours ai-je pour renvoyer un article ?,FAQ-04|POL-01,FAQ-04|FAQ-04|POL-01,,True,False,True,1.0,False,0.0,0.0,0.0,101.3,621.07,737.07,1325,openai/gpt-oss-120b,False,,,Je ne peux pas fournir une réponse fiable à partir des sources disponibles.
+Q02_en,en,,bm25_rag,bm25,What are the steps to return my laptop?,PRO-02|POL-01,PRO-02|PRO-02|PRO-02,,True,False,True,0.5,False,0.0,0.0,0.0,104.2,1583.0,1700.97,1465,openai/gpt-oss-120b,False,,,I cannot provide a reliable answer based on the available sources.
+Q02_fr,fr,,bm25_rag,bm25,Quelle est la marche à suivre pour retourner mon ordinateur portable ?,PRO-02|POL-01,POL-01|CAT-02|FAQ-02,,True,False,True,0.5,False,0.0,0.0,0.0,57.6,776.11,841.62,1240,openai/gpt-oss-120b,False,,,Je ne peux pas fournir une réponse fiable à partir des sources disponibles.
+Q03_en,en,,bm25_rag,bm25,When will I get my money back after returning an item?,FAQ-04|POL-02,FAQ-05|FAQ-03|PRO-02,,True,False,False,0.0,False,0.0,0.0,0.0,61.9,1596.76,1675.72,1361,openai/gpt-oss-120b,False,,,I cannot provide a reliable answer based on the available sources.
+Q03_fr,fr,,bm25_rag,bm25,Quand serai-je remboursé après avoir renvoyé un article ?,FAQ-04|POL-02,POL-02|FAQ-04|POL-07,,True,False,True,1.0,False,0.0,0.0,0.0,103.1,744.1,854.32,1003,openai/gpt-oss-120b,False,,,Je ne peux pas fournir une réponse fiable à partir des sources disponibles.
+Q04_en,en,,bm25_rag,bm25,I would rather get store credit than a refund on my card.,FAQ-04|POL-02,FAQ-04|POL-02|FAQ-04,,True,False,True,1.0,False,0.0,0.0,0.0,56.6,1210.59,1279.51,1364,openai/gpt-oss-120b,False,,,I cannot provide a reliable answer based on the available sources.
+Q04_fr,fr,,bm25_rag,bm25,Je préfère un avoir plutôt qu'un remboursement sur ma carte.,FAQ-04|POL-02,FAQ-04|FAQ-04|POL-02,,True,False,True,1.0,False,0.0,0.0,0.0,49.3,7643.52,7707.79,1377,openai/gpt-oss-120b,False,,,Je ne peux pas fournir une réponse fiable à partir des sources disponibles.
+Q05_en,en,,bm25_rag,bm25,"My parcel arrived broken, what should I do?",FAQ-02|POL-09,,,True,False,False,0.0,False,0.0,0.0,0.0,,,,,,False,,LLMClientError: HTTP 429 returned for model openai/gpt-oss-120b.,
+Q05_fr,fr,,bm25_rag,bm25,"Mon colis est arrivé cassé, que dois-je faire ?",FAQ-02|POL-09,FAQ-02|FAQ-04|FAQ-02,,True,False,True,0.5,False,0.0,0.0,0.0,60.2,884.27,954.93,1175,openai/gpt-oss-120b,False,,,Je ne peux pas fournir une réponse fiable à partir des sources disponibles.
+Q06_en,en,,bm25_rag,bm25,The shop sent me the wrong item.,POL-09,POL-09|POL-09|POL-09,,True,False,True,1.0,False,0.0,0.0,0.0,80.9,5437.91,5524.86,942,openai/gpt-oss-120b,False,,,I cannot provide a reliable answer based on the available sources.
+Q06_fr,fr,,bm25_rag,bm25,On m'a envoyé le mauvais article.,POL-09,POL-09|FAQ-04|FAQ-04,,True,False,True,1.0,False,0.0,0.0,0.0,86.5,2514.35,2639.21,1320,openai/gpt-oss-120b,False,,,Je ne peux pas fournir une réponse fiable à partir des sources disponibles.
+Q07_en,en,,bm25_rag,bm25,Where is my package? The tracking has not moved for days.,PRO-01|FAQ-01|FAQ-02,FAQ-01|OPS-03|FAQ-08,,True,False,True,0.3333,False,0.0,0.0,0.0,56.5,4535.91,4606.58,1211,openai/gpt-oss-120b,False,,,I cannot provide a reliable answer based on the available sources.
+Q07_fr,fr,,bm25_rag,bm25,Où est mon colis ? Le suivi n'a pas bougé depuis plusieurs jours.,PRO-01|FAQ-01|FAQ-02,FAQ-01|POL-09|POL-03,,True,False,True,0.3333,False,0.0,0.0,0.0,64.3,4587.23,4682.46,1616,openai/gpt-oss-120b,False,,,Je ne peux pas fournir une réponse fiable à partir des sources disponibles.
+Q08_en,en,,bm25_rag,bm25,How much does shipping to Marrakech cost?,FAQ-02|POL-03,FAQ-02|POL-01|POL-03,,True,False,True,1.0,False,0.0,0.0,0.0,67.0,6495.05,6594.38,1172,openai/gpt-oss-120b,False,,,"The shipping fee depends on the order total:
+
+- For any order below 500 MAD, delivery costs 39 MAD.  
+- Delivery is free for orders of 500 MAD or more.  
+- In “area C” the fee is 49 MAD, with free delivery from 800 MAD.  
+
+These rates are listed in the NovaShop FAQ on delivery costs【FAQ-02】.  
+
+The provided documents do not specify whether Marrakech falls into “area C” or another zone, so the exact shipping cost for Marrakech cannot be confirmed from the available evidence. If you need a precise amount for Marrakech, please contact NovaShop customer support."
+Q08_fr,fr,,bm25_rag,bm25,Combien coûte la livraison à Marrakech ?,FAQ-02|POL-03,FAQ-02|FAQ-04|FAQ-02,,True,False,True,0.5,False,0.0,0.0,0.0,53.2,7147.99,7231.89,1058,openai/gpt-oss-120b,False,,,The provided NovaShop documents do not contain enough information to determine the specific delivery cost for Marrakech. Please contact NovaShop customer support for assistance.
+Q09_en,en,,bm25_rag,bm25,Can my order be delivered on a Sunday?,FAQ-02|POL-03,FAQ-02|PRO-01|FAQ-02,FAQ-02,False,True,True,0.5,True,1.0,0.5,1.0,102.1,1610.68,1727.38,866,openai/gpt-oss-120b,False,,,"No, NovaShop does not make deliveries on Sundays; orders placed on a Sunday are processed on Monday. [FAQ-02]"
+Q09_fr,fr,,bm25_rag,bm25,Peut-on être livré le dimanche ?,FAQ-02|POL-03,FAQ-02|FAQ-02|POL-02,,True,False,True,0.5,False,0.0,0.0,0.0,73.3,4794.54,4876.56,888,openai/gpt-oss-120b,False,,,Je ne peux pas fournir une réponse fiable à partir des sources disponibles.
+Q10_en,en,,bm25_rag,bm25,"I typed the wrong address, can I still change it?",FAQ-02|PRO-01|POL-08,FAQ-02|PRO-01|FAQ-01,FAQ-02|PRO-01,False,True,True,0.6667,True,1.0,0.6667,1.0,57.6,4743.33,4826.12,1000,openai/gpt-oss-120b,False,,,"Yes, you can still change the address — but only **before the order is shipped**. In that case you can update it from your NovaShop account or by contacting support [FAQ-02].  
+
+If the order has already been handed to the carrier, NovaShop can no longer modify the address; you will need to contact the carrier directly using the tracking number [FAQ-02][PRO-01]."
+Q10_fr,fr,,bm25_rag,bm25,"Je me suis trompé d'adresse, puis-je encore la modifier ?",FAQ-02|PRO-01|POL-08,FAQ-02|FAQ-01|PRO-01,FAQ-02|FAQ-01|PRO-01,False,True,True,0.6667,True,0.6667,0.6667,1.0,62.5,5897.97,5974.01,1195,openai/gpt-oss-120b,False,,,"Oui, il est possible de modifier l’adresse tant que la commande n’a pas encore été remise au transporteur ; vous pouvez le faire depuis votre espace client ou en contactant le support [FAQ-02][FAQ-01].  
+
+En revanche, une fois la commande expédiée et remise au transporteur, NovaShop ne peut plus changer l’adresse ; vous devez alors contacter directement le transporteur en lui fournissant le numéro de suivi [FAQ-02][PRO-01]."
+Q01_en,en,,vector_rag,dense,How many days do I have to send a product back?,FAQ-04|POL-01,FAQ-04|FAQ-04|PRO-02,,True,False,True,0.5,False,0.0,0.0,0.0,75.9,7867.93,7958.94,1111,openai/gpt-oss-120b,False,,,I cannot provide a reliable answer based on the available sources.
+Q01_fr,fr,,vector_rag,dense,Combien de jours ai-je pour renvoyer un article ?,FAQ-04|POL-01,,,True,False,False,0.0,False,0.0,0.0,0.0,,,,,,False,,LLMClientError: HTTP 429 returned for model openai/gpt-oss-120b.,
+Q02_en,en,,vector_rag,dense,What are the steps to return my laptop?,PRO-02|POL-01,PRO-02|PRO-02|PRO-02,,True,False,True,0.5,False,0.0,0.0,0.0,70.0,4162.18,4247.0,1704,openai/gpt-oss-120b,False,,,I cannot provide a reliable answer based on the available sources.
+Q02_fr,fr,,vector_rag,dense,Quelle est la marche à suivre pour retourner mon ordinateur portable ?,PRO-02|POL-01,PRO-02|CAT-02|PRO-02,,True,False,True,0.5,False,0.0,0.0,0.0,51.9,3220.67,3301.62,1686,openai/gpt-oss-120b,False,,,Je ne peux pas fournir une réponse fiable à partir des sources disponibles.
+Q03_en,en,,vector_rag,dense,When will I get my money back after returning an item?,FAQ-04|POL-02,FAQ-04|FAQ-04|FAQ-04,FAQ-04,False,True,True,0.5,True,1.0,0.5,1.0,60.7,10407.74,10501.68,1307,openai/gpt-oss-120b,False,,,"You should receive the refund within 15 business days after the return has been validated. If the refund has not appeared by then, you need to contact support with your order number and return‑case number. [FAQ-04]"
+Q03_fr,fr,,vector_rag,dense,Quand serai-je remboursé après avoir renvoyé un article ?,FAQ-04|POL-02,FAQ-02|FAQ-04|FAQ-04,,True,False,True,0.5,False,0.0,0.0,0.0,56.0,3755.42,3822.36,1188,openai/gpt-oss-120b,False,,,Je ne peux pas fournir une réponse fiable à partir des sources disponibles.
+Q04_en,en,,vector_rag,dense,I would rather get store credit than a refund on my card.,FAQ-04|POL-02,FAQ-04|FAQ-04|POL-02,FAQ-04|POL-02,False,True,True,1.0,True,1.0,1.0,1.0,50.0,2073.91,2147.3,1236,openai/gpt-oss-120b,False,,,"Yes, you can opt for NovaShop store credit instead of receiving a refund to your original payment method. When you choose store credit, the credit amount is increased by 5 % of the refunded amount, remains valid for 12 months, and can be used both online and in‑store, but it cannot be converted into cash [FAQ-04] [POL-02]."
+Q04_fr,fr,,vector_rag,dense,Je préfère un avoir plutôt qu'un remboursement sur ma carte.,FAQ-04|POL-02,FAQ-04|FAQ-04|POL-02,FAQ-04|POL-02,False,True,True,1.0,True,1.0,1.0,1.0,64.0,3030.06,3106.41,1292,openai/gpt-oss-120b,False,,,"Oui, vous avez la possibilité de choisir un avoir à la place d’un remboursement ; l’avoir est majoré de 5 % du montant qui aurait été remboursé, reste valable 12 mois et peut être utilisé en ligne comme en boutique, mais il n’est pas convertible en espèces [FAQ-04] [POL-02]."
+Q05_en,en,,vector_rag,dense,"My parcel arrived broken, what should I do?",FAQ-02|POL-09,,,True,False,False,0.0,False,0.0,0.0,0.0,,,,,,False,,LLMClientError: HTTP 429 returned for model openai/gpt-oss-120b.,
+Q05_fr,fr,,vector_rag,dense,"Mon colis est arrivé cassé, que dois-je faire ?",FAQ-02|POL-09,FAQ-02|FAQ-02|POL-09,,True,False,True,1.0,False,0.0,0.0,0.0,48.5,1047.17,1122.55,1499,openai/gpt-oss-120b,False,,,Je ne peux pas fournir une réponse fiable à partir des sources disponibles.
+Q06_en,en,,vector_rag,dense,The shop sent me the wrong item.,POL-09,POL-03|POL-09|FAQ-06,,True,False,True,1.0,False,0.0,0.0,0.0,89.2,7058.01,7155.5,1181,openai/gpt-oss-120b,False,,,I cannot provide a reliable answer based on the available sources.
+Q06_fr,fr,,vector_rag,dense,On m'a envoyé le mauvais article.,POL-09,POL-09|POL-09|PRO-02,,True,False,True,1.0,False,0.0,0.0,0.0,68.6,396.37,489.83,714,openai/gpt-oss-120b,False,,,Je ne peux pas fournir une réponse fiable à partir des sources disponibles.
+Q07_en,en,,vector_rag,dense,Where is my package? The tracking has not moved for days.,PRO-01|FAQ-01|FAQ-02,,,True,False,False,0.0,False,0.0,0.0,0.0,,,,,,False,,LLMClientError: HTTP 429 returned for model openai/gpt-oss-120b.,
+Q07_fr,fr,,vector_rag,dense,Où est mon colis ? Le suivi n'a pas bougé depuis plusieurs jours.,PRO-01|FAQ-01|FAQ-02,FAQ-02|FAQ-01|POL-09,,True,False,True,0.6667,False,0.0,0.0,0.0,52.1,1798.65,1862.18,1559,openai/gpt-oss-120b,False,,,Je ne peux pas fournir une réponse fiable à partir des sources disponibles.
+Q08_en,en,,vector_rag,dense,How much does shipping to Marrakech cost?,FAQ-02|POL-03,,,True,False,False,0.0,False,0.0,0.0,0.0,,,,,,False,,LLMClientError: HTTP 429 returned for model openai/gpt-oss-120b.,
+Q08_fr,fr,,vector_rag,dense,Combien coûte la livraison à Marrakech ?,FAQ-02|POL-03,FAQ-03|FAQ-02|FAQ-02,,True,False,True,0.5,False,0.0,0.0,0.0,64.9,2317.8,2392.2,1362,openai/gpt-oss-120b,False,,,Je ne peux pas fournir une réponse fiable à partir des sources disponibles.
+Q09_en,en,,vector_rag,dense,Can my order be delivered on a Sunday?,FAQ-02|POL-03,FAQ-02|FAQ-02|POL-08,,True,False,True,0.5,False,0.0,0.0,0.0,83.6,401.0,490.38,1026,openai/gpt-oss-120b,False,,,I cannot provide a reliable answer based on the available sources.
+Q09_fr,fr,,vector_rag,dense,Peut-on être livré le dimanche ?,FAQ-02|POL-03,FAQ-02|FAQ-04|FAQ-02,FAQ-02,False,True,True,0.5,True,1.0,0.5,1.0,87.0,1627.02,1722.14,1029,openai/gpt-oss-120b,False,,,"Non, aucune livraison n’est effectuée le dimanche (ni les jours fériés) [FAQ-02]."
+Q10_en,en,,vector_rag,dense,"I typed the wrong address, can I still change it?",FAQ-02|PRO-01|POL-08,FAQ-02|PRO-01|POL-08,FAQ-02|PRO-01|POL-08,False,True,True,1.0,True,1.0,1.0,1.0,57.2,6998.26,7069.74,1198,openai/gpt-oss-120b,False,,,"Yes. If your order has **not yet been shipped**, you can change the delivery address from your NovaShop account or by contacting support [FAQ-02].  
+
+If the order **has already been handed to the carrier**, NovaShop can no longer modify the address; you must contact the carrier directly using the tracking number [FAQ-02][PRO-01][POL-08]."
+Q10_fr,fr,,vector_rag,dense,"Je me suis trompé d'adresse, puis-je encore la modifier ?",FAQ-02|PRO-01|POL-08,FAQ-02|FAQ-01|FAQ-07,,True,False,True,0.3333,False,0.0,0.0,0.0,53.4,5216.08,5297.19,1451,openai/gpt-oss-120b,False,,,Je ne peux pas fournir une réponse fiable à partir des sources disponibles.

@@ -132,6 +132,27 @@ def test_format_retrieved_context_handles_empty_dicts_and_objects() -> None:
     assert "doc_id: CAT-03" in formatted
     assert "page: 2" in formatted
 
+def test_format_retrieved_context_preserves_existing_citation_label() -> None:
+    formatted = format_retrieved_context(
+        [
+            {
+                "doc_name": "POL-01 · Returns policy",
+                "doc_id": "POL-01",
+                "section": "Returns",
+                "page": 2,
+                "citation_label": (
+                    "POL-01 · Returns policy — "
+                    "Returns (p. 2)"
+                ),
+                "snippet": "Returns are accepted within 14 days.",
+            }
+        ]
+    )
+
+    assert (
+        "citation_label: POL-01 · Returns policy — Returns (p. 2)"
+        in formatted
+    )
 
 def test_format_retrieved_context_neutralizes_delimiter_breakouts() -> None:
     malicious_doc = {

@@ -70,27 +70,170 @@ def test_llm_client_primary_success_and_reproducible_payload() -> None:
     assert captured_payloads[0]["seed"] == 42
     assert captured_payloads[0]["max_tokens"] == 512
 
-
-def test_llm_client_falls_back_to_120b_on_primary_failure() -> None:
+def test_llm_client_falls_back_to_120b_on_primary_failure(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     seen_models: list[str] = []
+
+    # Avoid waiting during the unit test.
+    monkeypatch.setattr("ml.rag.llm_client.time.sleep", lambda _: None)
 
     def handler(request: httpx.Request) -> httpx.Response:
         payload = json.loads(request.content.decode("utf-8"))
         seen_models.append(payload["model"])
+
         if payload["model"] == "openai/gpt-oss-20b":
-            return httpx.Response(429, json={"error": {"message": "rate limit"}})
-        return httpx.Response(200, json=_chat_completion_payload("Fallback answer", payload["model"]))
+            return httpx.Response(
+                429,
+                json={"error": {"message": "rate limit"}},
+            )
 
-    provider = ProviderConfig(provider="groq", base_url="https://api.groq.com/openai/v1", api_key="test-key")
-    with OpenAICompatibleLLMClient(provider, http_client=_mock_client(handler)) as client:
-        res = client.generate(build_no_rag_messages("Can I cancel my order?"))
+        return httpx.Response(
+            200,
+            json=_chat_completion_payload(
+                "Fallback answer",
+                payload["model"],
+            ),
+        )
 
-    assert seen_models == ["openai/gpt-oss-20b", "openai/gpt-oss-120b"]
-    assert res.answer == "Fallback answer"
-    assert res.model_used == "openai/gpt-oss-120b"
+    provider = ProviderConfig(
+        provider="groq",
+        base_url="https://api.groq.com/openai/v1",
+        api_key="test-key",
+    )
+
+    with OpenAICompatibleLLMClient(
+        provider,
+        http_client=_mock_client(handler),
+    ) as client:
+        res = client.generate(
+            build_no_rag_messages("Can I cancel my order?")
+        )
+
+    assert seen_models == [
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-120b",
+    ]
     assert res.used_fallback is True
-    assert res.fallback_reason is not None and "429" in res.fallback_reason
+    assert res.model_used == "openai/gpt-oss-120b"
+    assert res.answer == "Fallback answer"
 
+
+def test_llm_client_retries_429_three_attempts_then_propagates(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    call_count = 0
+    waits: list[float] = []
+
+    monkeypatch.setattr("ml.rag.llm_client.time.sleep", waits.append)
+    monkeypatch.setattr("ml.rag.llm_client.random.uniform", lambda _a, _b: 0.0)
+
+    def handler(_request: httpx.Request) -> httpx.Response:
+        nonlocal call_count
+        call_count += 1
+        return httpx.Response(429, text="rate limited")
+
+    provider = ProviderConfig(
+        provider="groq",
+        base_url="https://api.groq.com/openai/v1",
+        api_key="test-key",
+    )
+    settings = GenerationSettings(
+        primary_model="openai/test-model",
+        fallback_model="openai/test-model",
+    )
+
+    with OpenAICompatibleLLMClient(
+        provider,
+        settings,
+        http_client=_mock_client(handler),
+    ) as client:
+        with pytest.raises(LLMClientError) as exc_info:
+            client.generate(build_no_rag_messages("Hello"))
+
+    assert call_count == 3
+    assert waits == [2.0, 4.0]
+    assert exc_info.value.status_code == 429
+
+
+def test_llm_client_honors_numeric_retry_after(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    call_count = 0
+    waits: list[float] = []
+
+    monkeypatch.setattr("ml.rag.llm_client.time.sleep", waits.append)
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        nonlocal call_count
+        call_count += 1
+        if call_count == 1:
+            return httpx.Response(
+                429,
+                headers={"Retry-After": "7"},
+                text="rate limited",
+            )
+        payload = json.loads(request.content.decode("utf-8"))
+        return httpx.Response(
+            200,
+            json=_chat_completion_payload("Recovered answer", payload["model"]),
+        )
+
+    provider = ProviderConfig(
+        provider="groq",
+        base_url="https://api.groq.com/openai/v1",
+        api_key="test-key",
+    )
+    settings = GenerationSettings(
+        primary_model="openai/test-model",
+        fallback_model="",
+    )
+
+    with OpenAICompatibleLLMClient(
+        provider,
+        settings,
+        http_client=_mock_client(handler),
+    ) as client:
+        result = client.generate(build_no_rag_messages("Hello"))
+
+    assert result.answer == "Recovered answer"
+    assert call_count == 2
+    assert waits == [7.0]
+
+
+def test_llm_client_preserves_fallback_http_error_metadata() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        payload = json.loads(request.content.decode("utf-8"))
+        if payload["model"] == "openai/primary":
+            return httpx.Response(503, text="primary unavailable")
+        return httpx.Response(
+            429,
+            headers={"Retry-After": "11"},
+            text="fallback rate limited",
+        )
+
+    provider = ProviderConfig(
+        provider="groq",
+        base_url="https://api.groq.com/openai/v1",
+        api_key="test-key",
+    )
+    settings = GenerationSettings(
+        primary_model="openai/primary",
+        fallback_model="openai/fallback",
+    )
+
+    with OpenAICompatibleLLMClient(
+        provider,
+        settings,
+        http_client=_mock_client(handler),
+    ) as client:
+        with pytest.raises(LLMClientError) as exc_info:
+            client.generate(build_no_rag_messages("Hello"))
+
+    assert exc_info.value.status_code == 429
+    assert exc_info.value.retry_after_seconds == 11.0
 
 def test_llm_client_raises_when_both_models_fail() -> None:
     def handler(request: httpx.Request) -> httpx.Response:
