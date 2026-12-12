@@ -14,6 +14,7 @@ COPY ml/rag/requirements.txt ./requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY --chown=appuser:appgroup ml/rag ./ml/rag
+COPY --chown=appuser:appgroup ml/retrieval/__init__.py ml/retrieval/config.py ml/retrieval/language.py ./ml/retrieval/
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1

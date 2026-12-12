@@ -1,6 +1,8 @@
 
 """Pydantic models for the RAG generation service contract."""
 
+from typing import Any
+
 from pydantic import BaseModel, ConfigDict, Field
 
 from schemas.retrieval import SourceDocument
@@ -48,6 +50,8 @@ class RAGResponse(BaseModel):
     cited_doc_ids: list[str] = Field(default_factory=list)
     model_used: str | None = None
     used_fallback: bool | None = None
+    fallback_reason: str | None = None
+    claim_attributions: list[dict[str, Any]] = Field(default_factory=list)
 
     # Latency statistics
     retrieval_latency_ms: float | None = None
