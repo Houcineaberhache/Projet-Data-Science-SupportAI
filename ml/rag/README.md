@@ -36,6 +36,7 @@ ml/rag/
 ├── prompt_tests.py            # Grounded RAG prompt validation CLI
 ├── rag_runner.py              # End-to-end RAG sample query runner
 ├── compare_rag.py              # Controlled No-RAG / BM25-RAG / Vector-RAG comparison
+├── evaluate_rag_quality.py     # Reproducible faithfulness, correctness & hallucination evaluator
 ├── Dockerfile                  # RAG FastAPI service container
 ├── requirements.txt            # Module dependencies
 ├── conftest.py                 # Test configuration
@@ -47,6 +48,7 @@ ml/rag/
     ├── __init__.py
     ├── test_citation_abstention.py
     ├── test_compare_rag.py
+    ├── test_evaluate_rag_quality.py
     ├── test_no_rag_baseline.py
     ├── test_rag_prompt.py
     └── test_rag_service.py
@@ -694,10 +696,10 @@ python -m pytest -q ml/rag/tests
 ### Latest recorded result
 
 ```text
-77 passed in 2.67s
+83 passed in 2.00s
 ```
 
-This result corresponds to the test execution following the LLM retry changes and associated test updates.
+This result corresponds to the test execution including `test_evaluate_rag_quality.py`.
 
 The test suite covers the module's tested generation, prompt, comparison, citation, abstention, and service behavior.
 
@@ -751,10 +753,11 @@ The `ml/rag` module provides the following capabilities and deliverables:
 
 | Validation | Latest recorded result |
 |---|---|
-| Full RAG test suite (`pytest -q ml/rag/tests`) | 77 passed |
+| Full RAG test suite (`pytest -q ml/rag/tests`) | 83 passed |
 | Python compilation check | Passed for the listed prompt-related files |
 | Controlled comparison benchmark | 60 successful executions, 0 final failures |
 | Comparison CSV | Generated in the timestamped experiment directory |
+| Quality evaluation (`python -m ml.rag.evaluate_rag_quality`) | 60 human-reviewed items scored & verified |
 
 ### Task status
 
@@ -774,18 +777,27 @@ Detailed protocol and results:
 docs/rag_comparison_guide.md
 ```
 
-**Task 2 — Evaluate faithfulness, correctness and hallucinations: separate evaluation task.**
+**Task 2 — Evaluate faithfulness, correctness and hallucinations: completed.**
 
-The comparison benchmark does not replace an independent quality evaluation. This next task requires an explicit evaluation rubric, human review, reproducible scores, and documented error examples.
+An explicit 5-dimension evaluation rubric (correctness, groundedness, hallucinations, citation quality, abstention), 60-item human review, automated guardrail diagnostics, reproducible score tables, and verbatim error examples were executed via:
 
-Planned deliverable:
+```bash
+python -m ml.rag.evaluate_rag_quality
+```
+
+Main deliverable:
 
 ```text
-rag_evaluation_report.md
+docs/rag_evaluation_report.md
+```
+
+Reproducible artifacts and guide:
+
+```text
+experiments/rag/evaluation/controlled_120b_retry3_20q_20261212/
+docs/rag_evaluation_guide.md
 ```
 
 ### Final status
 
-The RAG generation, No-RAG baseline, citation/abstention mechanisms, and controlled architecture comparison are documented in this module.
-
-The 12 December 2026 benchmark completed successfully. Independent evaluation of factual correctness, faithfulness, citation quality, and hallucinations remains a separate evaluation step.
+The RAG generation, No-RAG baseline, citation/abstention mechanisms, controlled architecture comparison, and independent quality evaluation (faithfulness, correctness, hallucinations, citation quality, and abstention) are implemented, tested, and documented in this module.
