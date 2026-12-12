@@ -320,11 +320,16 @@ def format_retrieved_context(
         if raw_section is not None and not isinstance(raw_section, str):
             raise ValueError(f"Context document #{index} has an invalid 'section'.")
 
-        citation_label = build_citation_label(
-            raw_doc_name,
-            raw_section,
-            raw_page,
-        )
+        raw_citation_label = _extract_field(doc, "citation_label")
+
+        if isinstance(raw_citation_label, str) and raw_citation_label.strip():
+            citation_label = _sanitize_metadata_value(raw_citation_label)
+        else:
+            citation_label = build_citation_label(
+                raw_doc_name,
+                raw_section,
+                raw_page,
+            )
         safe_doc_name = _sanitize_metadata_value(raw_doc_name)
         safe_snippet = _sanitize_reserved_tags(raw_snippet.strip())
         safe_snippet = safe_snippet.replace(chr(34) * 3, chr(39) * 3)

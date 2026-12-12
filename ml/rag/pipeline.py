@@ -10,15 +10,16 @@ import time
 from collections.abc import Mapping, Sequence
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, PrivateAttr
 
+from .bm25_query_expansion import expand_bm25_query
 from .citation_abstention import (
     ABSTENTION_MESSAGE,
     ClaimAttribution,
-    detect_abstention,
     enforce_citations_and_abstention,
     extract_cited_sources,
     find_unmatched_citations,
+    get_abstention_message,
     match_document_citation,
 )
 from .config import (
@@ -46,10 +47,9 @@ from .retriever_client import (
 logger = logging.getLogger(__name__)
 
 _UNSET = object()
-
 MAX_TOP_K = 20
 
-# Backward-compatible aliases kept for callers importing from ml.rag.pipeline.
+# Backward-compatible alias.
 _match_document_citation = match_document_citation
 
 
@@ -57,7 +57,7 @@ def _has_unmatched_citations(
     answer: str,
     documents: Sequence[RetrievedDocument],
 ) -> bool:
-    """Return True when at least one bracket citation is not a retrieved source."""
+    """Return True when at least one citation is not a retrieved source."""
     return bool(find_unmatched_citations(answer, documents))
 
 
@@ -92,12 +92,20 @@ class RAGPipelineResponse(BaseModel):
     claim_attributions: list[ClaimAttribution] = Field(default_factory=list)
     model_used: str
     used_fallback: bool = False
+    fallback_reason: str | None = None
     retrieval_latency_ms: float = 0.0
     generation_latency_ms: float = 0.0
     latency_ms: float
     prompt_tokens: int | None = None
     completion_tokens: int | None = None
     total_tokens: int | None = None
+
+    # Internal evaluation diagnostics.
+    # Private attributes are excluded from model_dump() and API serialization.
+    _raw_answer: str = PrivateAttr(default="")
+    _abstention_reason: str | None = PrivateAttr(default=None)
+    _citation_tokens: list[str] = PrivateAttr(default_factory=list)
+    _unmatched_citations: list[str] = PrivateAttr(default_factory=list)
 
 
 def _validate_min_similarity(value: float | None) -> float | None:
@@ -124,8 +132,7 @@ def filter_by_similarity(
 ) -> tuple[list[RetrievedDocument], int, float | None]:
     """Filter chunks below a cosine-similarity threshold.
 
-    Documents without a similarity value are kept because their score
-    may come from a retriever that does not expose cosine similarity.
+    Documents without a similarity value are kept.
 
     Returns:
         (kept_documents, filtered_out_count, max_similarity)
@@ -228,7 +235,6 @@ def assemble_context(
         raise ValueError("prompt_version must be a non-empty string.")
 
     template = get_rag_prompt_template(prompt_version)
-
     ordered_docs = _deduplicate_and_order(documents or [])
 
     selected: list[RetrievedDocument] = []
@@ -411,7 +417,7 @@ class RAGPipeline:
         active_min_similarity = (
             self.min_similarity
             if min_similarity is _UNSET
-            else _validate_min_similarity(min_similarity)  # type: ignore[arg-type]
+            else _validate_min_similarity(min_similarity)
         )
 
         total_start = time.perf_counter()
@@ -422,10 +428,17 @@ class RAGPipeline:
             used_retrieval_mode: str | None = "provided"
             language_used: str | None = language
             retrieval_latency_ms = 0.0
-
         else:
+            retrieval_query = cleaned_question
+
+            if retrieval_mode == "bm25":
+                retrieval_query = expand_bm25_query(
+                    cleaned_question,
+                    language=language,
+                )
+
             retrieval_output = self.retriever.retrieve(
-                cleaned_question,
+                retrieval_query,
                 top_k=top_k,
                 language=language,
                 mode=retrieval_mode,
@@ -481,6 +494,7 @@ class RAGPipeline:
             assembled.documents,
             retrieved_count=len(retrieved_docs),
             filtered_out_count=filtered_out_count,
+            abstention_message=get_abstention_message(language_used),
         )
 
         answer = decision.answer
@@ -520,10 +534,12 @@ class RAGPipeline:
 
         if is_abstained:
             logger.warning(
-                "RAG_ABSTENTION | reason=%s | model=%s | fallback=%s",
+                "RAG_ABSTENTION | reason=%s | model=%s | fallback=%s | "
+                "fallback_reason=%s",
                 abstention_reason,
                 gen_result.model_used,
                 gen_result.used_fallback,
+                gen_result.fallback_reason,
             )
 
         # Step 6: Response metadata
@@ -532,7 +548,7 @@ class RAGPipeline:
             2,
         )
 
-        return RAGPipelineResponse(
+        response = RAGPipelineResponse(
             answer=answer,
             is_abstained=is_abstained,
             sources=sources,
@@ -550,6 +566,7 @@ class RAGPipeline:
             claim_attributions=decision.claim_attributions,
             model_used=gen_result.model_used,
             used_fallback=gen_result.used_fallback,
+            fallback_reason=gen_result.fallback_reason,
             retrieval_latency_ms=retrieval_latency_ms,
             generation_latency_ms=gen_result.latency_ms,
             latency_ms=total_latency_ms,
@@ -557,3 +574,14 @@ class RAGPipeline:
             completion_tokens=gen_result.completion_tokens,
             total_tokens=gen_result.total_tokens,
         )
+
+        # Preserve raw generation and validation diagnostics for offline evaluation.
+        # These values are deliberately not part of the public response schema.
+        response._raw_answer = gen_result.answer
+        response._abstention_reason = abstention_reason
+        response._citation_tokens = list(decision.citation_tokens)
+        response._unmatched_citations = list(
+            decision.unmatched_citations
+        )
+
+        return response

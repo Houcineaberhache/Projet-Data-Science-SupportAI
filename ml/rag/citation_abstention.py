@@ -14,6 +14,13 @@ from .retriever_client import RetrievedDocument
 
 
 _BRACKET_CITATION_RE = re.compile(r"\[([^\[\]\n]+)\]")
+_STANDALONE_CITATION_LINE_RE = re.compile(
+    r"(?:\s*\[[^\[\]\n]+\])+\s*[.,;:!?]*\s*"
+)
+
+_TRAILING_CITATIONS_RE = re.compile(
+    r"(?:\s*\[[^\[\]\n]+\])+\s*[.!?;,]*\s*$"
+)
 _DOC_CODE_RE = re.compile(r"[A-Za-z]{2,8}-\d{1,4}")
 
 _UNICODE_DASH_TRANSLATION = str.maketrans(
@@ -205,6 +212,21 @@ def normalize_citation_text(value: str) -> str:
 
     return normalized.casefold()
 
+
+def _is_non_factual_transition(claim: str) -> bool:
+    """Identify a small, explicit set of non-factual closing phrases."""
+    normalized = normalize_citation_text(claim)
+    normalized = re.sub(r"[.!?]+$", "", normalized).strip()
+
+    non_factual_transitions = {
+        "these steps will guide you through the return process",
+        "these steps will help you complete the return process",
+        "i hope this helps",
+        "j'espere que cela vous aide",
+        "j'espere que cela vous sera utile",
+    }
+
+    return normalized in non_factual_transitions
 
 def get_abstention_message(language: str | None = None) -> str:
     """Return the canonical abstention message for a language."""
@@ -437,23 +459,24 @@ def _split_line_into_sentences(line: str) -> list[str]:
         if sentence.strip()
     ]
 
-
-def split_answer_claims(answer: str) -> list[str]:
-    """Split an answer into individual non-empty claims or sentences.
-
-    Sentence boundaries are detected regardless of whether the next sentence
-    starts with an uppercase or lowercase letter. Decimal numbers and common
-    abbreviations are protected.
-    """
+def _split_answer_claim_groups(answer: str) -> list[list[str]]:
+    """Split an answer into claim groups, preserving paragraph boundaries."""
     if not isinstance(answer, str) or not answer.strip():
         return []
 
-    claims: list[str] = []
+    groups: list[list[str]] = []
+    current_group: list[str] = []
+
+    def flush_group() -> None:
+        if current_group:
+            groups.append(current_group.copy())
+            current_group.clear()
 
     for raw_line in answer.splitlines():
         line = raw_line.strip()
 
         if not line:
+            flush_group()
             continue
 
         cleaned_line = _LIST_PREFIX_RE.sub("", line).strip()
@@ -461,57 +484,119 @@ def split_answer_claims(answer: str) -> list[str]:
         if not cleaned_line:
             continue
 
-        claims.extend(
-            _split_line_into_sentences(cleaned_line)
-        )
+        line_claims = _split_line_into_sentences(cleaned_line)
 
-    return claims
+        for claim in line_claims:
+            is_standalone_citation = bool(
+                _STANDALONE_CITATION_LINE_RE.fullmatch(claim.strip())
+            )
 
+            if is_standalone_citation and current_group:
+                current_group[-1] = (
+                    f"{current_group[-1]} {claim.strip()}"
+                )
+            else:
+                current_group.append(claim)
+
+    flush_group()
+
+    # Attach a paragraph-ending introduction to the first claim
+    # of the following paragraph. This preserves citation validation
+    # without treating structural headings as independent claims.
+    merged_groups: list[list[str]] = []
+
+    for group in groups:
+        if (
+            merged_groups
+            and merged_groups[-1]
+            and merged_groups[-1][-1].rstrip().endswith(":")
+            and group
+        ):
+            merged_groups[-1][-1] = (
+                f"{merged_groups[-1][-1]} {group[0]}"
+            )
+
+            if len(group) > 1:
+                merged_groups.append(group[1:])
+        else:
+            merged_groups.append(group)
+
+    return merged_groups
+
+
+def split_answer_claims(answer: str) -> list[str]:
+    """Split an answer into claims while preserving standalone citations."""
+    return [
+        claim
+        for group in _split_answer_claim_groups(answer)
+        for claim in group
+    ]
 
 def attach_source_ids_to_claims(
     answer: str,
     documents: Sequence[RetrievedDocument],
 ) -> list[ClaimAttribution]:
-    """Attach source IDs to each claim extracted from an answer."""
-    claims = split_answer_claims(answer)
+    """Attach source IDs to claims, supporting paragraph-ending citations."""
     attributions: list[ClaimAttribution] = []
 
-    for claim in claims:
-        tokens = _all_citation_candidates(claim, documents)
+    for group in _split_answer_claim_groups(answer):
+        claims = group.copy()
 
-        source_ids: list[str] = []
-        unmatched: list[str] = []
-        seen_ids: set[str] = set()
-
-        for token in tokens:
-            matched_any = False
-
-            for doc in documents:
-                if not match_document_citation(token, doc):
-                    continue
-
-                matched_any = True
-                identifier = resolve_document_identifier(doc)
-
-                if identifier not in seen_ids:
-                    seen_ids.add(identifier)
-                    source_ids.append(identifier)
-
-            if not matched_any:
-                unmatched.append(token)
-
-        attributions.append(
-            ClaimAttribution(
-                claim=claim,
-                source_ids=source_ids,
-                citation_tokens=tokens,
-                unmatched_citations=unmatched,
-                is_grounded=bool(source_ids) and not unmatched,
-            )
+        # A citation at the end of a paragraph can support preceding
+        # uncited claims in that paragraph, but never claims after it.
+        trailing_citations = (
+            extract_bracket_citations(claims[-1])
+            if claims
+            and _TRAILING_CITATIONS_RE.search(claims[-1])
+            else []
         )
 
-    return attributions
+        if trailing_citations:
+            citation_suffix = " ".join(
+                f"[{token}]" for token in trailing_citations
+            )
 
+            for index in range(len(claims) - 1):
+                if not extract_bracket_citations(claims[index]):
+                    claims[index] = (
+                        f"{claims[index]} {citation_suffix}"
+                    )
+
+        for claim in claims:
+            tokens = _all_citation_candidates(claim, documents)
+
+            source_ids: list[str] = []
+            unmatched: list[str] = []
+            seen_ids: set[str] = set()
+
+            for token in tokens:
+                matched_any = False
+
+                for doc in documents:
+                    if not match_document_citation(token, doc):
+                        continue
+
+                    matched_any = True
+                    identifier = resolve_document_identifier(doc)
+
+                    if identifier not in seen_ids:
+                        seen_ids.add(identifier)
+                        source_ids.append(identifier)
+
+                if not matched_any:
+                    unmatched.append(token)
+
+            attributions.append(
+                ClaimAttribution(
+                    claim=claim,
+                    source_ids=source_ids,
+                    citation_tokens=tokens,
+                    unmatched_citations=unmatched,
+                    is_grounded=bool(source_ids) and not unmatched,
+                )
+            )
+
+    return attributions
 
 def extract_cited_sources(
     answer: str,
@@ -725,9 +810,12 @@ def enforce_citations_and_abstention(
 
     # Reject the complete answer if at least one claim has no matched source.
     ungrounded_claims = [
-        attribution
-        for attribution in analysis.claim_attributions
-        if not attribution.is_grounded
+    attribution
+    for attribution in analysis.claim_attributions
+    if (
+        not attribution.is_grounded
+        and not _is_non_factual_transition(attribution.claim)
+    )
     ]
 
     if ungrounded_claims:

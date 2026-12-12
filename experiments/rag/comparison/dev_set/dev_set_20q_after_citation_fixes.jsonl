@@ -1,0 +1,20 @@
+{"qid": "Q01_en", "language": "en", "question": "How many days do I have to send a product back?", "relevant_doc_ids": ["FAQ-04", "POL-01"]}
+{"qid": "Q01_fr", "language": "fr", "question": "Combien de jours ai-je pour renvoyer un article ?", "relevant_doc_ids": ["FAQ-04", "POL-01"]}
+{"qid": "Q02_en", "language": "en", "question": "What are the steps to return my laptop?", "relevant_doc_ids": ["PRO-02", "POL-01"]}
+{"qid": "Q02_fr", "language": "fr", "question": "Quelle est la marche à suivre pour retourner mon ordinateur portable ?", "relevant_doc_ids": ["PRO-02", "POL-01"]}
+{"qid": "Q03_en", "language": "en", "question": "When will I get my money back after returning an item?", "relevant_doc_ids": ["FAQ-04", "POL-02"]}
+{"qid": "Q03_fr", "language": "fr", "question": "Quand serai-je remboursé après avoir renvoyé un article ?", "relevant_doc_ids": ["FAQ-04", "POL-02"]}
+{"qid": "Q04_en", "language": "en", "question": "I would rather get store credit than a refund on my card.", "relevant_doc_ids": ["FAQ-04", "POL-02"]}
+{"qid": "Q04_fr", "language": "fr", "question": "Je préfère un avoir plutôt qu'un remboursement sur ma carte.", "relevant_doc_ids": ["FAQ-04", "POL-02"]}
+{"qid": "Q05_en", "language": "en", "question": "My parcel arrived broken, what should I do?", "relevant_doc_ids": ["FAQ-02", "POL-09"]}
+{"qid": "Q05_fr", "language": "fr", "question": "Mon colis est arrivé cassé, que dois-je faire ?", "relevant_doc_ids": ["FAQ-02", "POL-09"]}
+{"qid": "Q06_en", "language": "en", "question": "The shop sent me the wrong item.", "relevant_doc_ids": ["POL-09"]}
+{"qid": "Q06_fr", "language": "fr", "question": "On m'a envoyé le mauvais article.", "relevant_doc_ids": ["POL-09"]}
+{"qid": "Q07_en", "language": "en", "question": "Where is my package? The tracking has not moved for days.", "relevant_doc_ids": ["PRO-01", "FAQ-01", "FAQ-02"]}
+{"qid": "Q07_fr", "language": "fr", "question": "Où est mon colis ? Le suivi n'a pas bougé depuis plusieurs jours.", "relevant_doc_ids": ["PRO-01", "FAQ-01", "FAQ-02"]}
+{"qid": "Q08_en", "language": "en", "question": "How much does shipping to Marrakech cost?", "relevant_doc_ids": ["FAQ-02", "POL-03"]}
+{"qid": "Q08_fr", "language": "fr", "question": "Combien coûte la livraison à Marrakech ?", "relevant_doc_ids": ["FAQ-02", "POL-03"]}
+{"qid": "Q09_en", "language": "en", "question": "Can my order be delivered on a Sunday?", "relevant_doc_ids": ["FAQ-02", "POL-03"]}
+{"qid": "Q09_fr", "language": "fr", "question": "Peut-on être livré le dimanche ?", "relevant_doc_ids": ["FAQ-02", "POL-03"]}
+{"qid": "Q10_en", "language": "en", "question": "I typed the wrong address, can I still change it?", "relevant_doc_ids": ["FAQ-02", "PRO-01", "POL-08"]}
+{"qid": "Q10_fr", "language": "fr", "question": "Je me suis trompé d'adresse, puis-je encore la modifier ?", "relevant_doc_ids": ["FAQ-02", "PRO-01", "POL-08"]}

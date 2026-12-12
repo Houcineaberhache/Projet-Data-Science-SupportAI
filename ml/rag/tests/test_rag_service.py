@@ -350,7 +350,10 @@ def test_extract_cited_sources_matches_and_filters_fabricated_ids() -> None:
     assert ids == ["FAQ-10", "POL-02 · Refunds"]
 
 
-def test_rag_pipeline_end_to_end_grounded_with_sources_and_fallback() -> None:
+def test_rag_pipeline_end_to_end_grounded_with_sources_and_fallback(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setattr("ml.rag.llm_client.time.sleep", lambda _: None)
     def retrieval_handler(request: httpx.Request) -> httpx.Response:
         payload = json.loads(request.content.decode("utf-8"))
         return httpx.Response(
@@ -359,6 +362,7 @@ def test_rag_pipeline_end_to_end_grounded_with_sources_and_fallback() -> None:
         )
 
     seen_models: list[str] = []
+
 
     def llm_handler(request: httpx.Request) -> httpx.Response:
         payload = json.loads(request.content.decode("utf-8"))
@@ -411,6 +415,8 @@ def test_rag_pipeline_end_to_end_grounded_with_sources_and_fallback() -> None:
         )
 
     assert seen_models == [
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b",
         "openai/gpt-oss-20b",
         "openai/gpt-oss-120b",
     ]
@@ -538,7 +544,9 @@ def test_rag_pipeline_abstains_when_llm_returns_no_citation() -> None:
         )
 
     assert result.is_abstained is True
-    assert result.answer == ABSTENTION_MESSAGE
+    assert result.answer == (
+    "I cannot provide a reliable answer based on the available sources."
+    )
     assert result.sources == []
     assert result.cited_doc_ids == []
     assert result.retrieved_count == 2
