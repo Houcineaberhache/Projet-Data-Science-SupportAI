@@ -13,13 +13,15 @@ from pydantic import BaseModel, Field
 from .retriever_client import RetrievedDocument
 
 
-_BRACKET_CITATION_RE = re.compile(r"\[([^\[\]\n]+)\]")
+_BRACKET_CITATION_RE = re.compile(
+    r"[\[【]([^\[\]【】\n]+)[\]】]"
+)
 _STANDALONE_CITATION_LINE_RE = re.compile(
-    r"(?:\s*\[[^\[\]\n]+\])+\s*[.,;:!?]*\s*"
+    r"(?:\s*[\[【][^\[\]【】\n]+[\]】])+\s*[.,;:!?]*\s*"
 )
 
 _TRAILING_CITATIONS_RE = re.compile(
-    r"(?:\s*\[[^\[\]\n]+\])+\s*[.!?;,]*\s*$"
+    r"(?:\s*[\[【][^\[\]【】\n]+[\]】])+\s*[.!?;,]*\s*$"
 )
 _DOC_CODE_RE = re.compile(r"[A-Za-z]{2,8}-\d{1,4}")
 
@@ -96,6 +98,13 @@ _ABSTENTION_MARKERS = (
     "don't contain enough information",
     "do not contain enough information",
     "not mentioned in the provided",
+    "do not contain any information",
+    "don't contain any information",
+    "do not provide any information",
+    "don't provide any information",
+    "the available documents do not contain",
+    "the available sources do not provide",
+    "the provided documents do not contain",
     "cannot be confirmed",
     "je n'ai pas accès",
     "je n'ai pas acces",
@@ -269,9 +278,13 @@ def extract_bracket_citations(answer: str) -> list[str]:
     if not isinstance(answer, str) or not answer:
         return []
 
+    normalized_answer = unicodedata.normalize("NFKC", answer).translate(
+        _UNICODE_DASH_TRANSLATION
+    )
+
     return [
         match.strip()
-        for match in _BRACKET_CITATION_RE.findall(answer)
+        for match in _BRACKET_CITATION_RE.findall(normalized_answer)
         if match.strip()
     ]
 
@@ -310,7 +323,9 @@ def _get_document_id(doc: RetrievedDocument) -> str | None:
         return doc.doc_id.strip()
 
     if doc.doc_name and " · " in doc.doc_name:
-        prefix = doc.doc_name.split(" · ", 1)[0].strip()
+        prefix = unicodedata.normalize(
+            "NFKC", doc.doc_name.split(" · ", 1)[0].strip()
+        ).translate(_UNICODE_DASH_TRANSLATION)
 
         if _DOC_CODE_RE.fullmatch(prefix):
             return prefix

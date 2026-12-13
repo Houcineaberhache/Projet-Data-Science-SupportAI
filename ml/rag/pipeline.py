@@ -12,6 +12,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field, PrivateAttr
 
+from ml.retrieval.language import detect_language
 from .bm25_query_expansion import expand_bm25_query
 from .citation_abstention import (
     ABSTENTION_MESSAGE,
@@ -426,7 +427,11 @@ class RAGPipeline:
         if context_documents is not None:
             retrieved_docs = coerce_retrieved_documents(context_documents)
             used_retrieval_mode: str | None = "provided"
-            language_used: str | None = language
+            language_used: str | None = (
+                detect_language(cleaned_question)
+                if language == "auto"
+                else language
+            )
             retrieval_latency_ms = 0.0
         else:
             retrieval_query = cleaned_question
@@ -448,6 +453,12 @@ class RAGPipeline:
             retrieved_docs = retrieval_output.results
             used_retrieval_mode = retrieval_output.mode
             language_used = retrieval_output.language_used
+            if not language_used or language_used == "auto":
+                language_used = (
+                    detect_language(cleaned_question)
+                    if language == "auto"
+                    else language
+                )
             retrieval_latency_ms = round(
                 float(retrieval_output.latency_ms),
                 2,
@@ -509,7 +520,8 @@ class RAGPipeline:
             "RAG_DIAGNOSTIC | retrieved=%d | filtered_out=%d | "
             "context_docs=%d | detected_abstention=%s | "
             "citation_tokens=%s | matched_sources=%d | "
-            "unmatched_citations=%s | abstention_reason=%s",
+            "unmatched_citations=%s | abstention_reason=%s | "
+            "language_used=%s",
             len(retrieved_docs),
             filtered_out_count,
             len(assembled.documents),
@@ -518,7 +530,8 @@ class RAGPipeline:
             len(sources),
             bool(decision.unmatched_citations),
             abstention_reason,
-        )
+            language_used,
+            )
 
         logger.warning(
             "RAG_DOCUMENTS | %s",

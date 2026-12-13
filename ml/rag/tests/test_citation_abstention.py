@@ -669,6 +669,113 @@ def test_rejects_answer_with_an_uncited_claim() -> None:
     assert decision.cited_doc_ids == []
 
 
+def test_extract_bracket_citations_normalizes_fullwidth_brackets_and_unicode_hyphens() -> None:
+    docs = [
+        RetrievedDocument(
+            chunk_id="pol-01-c1",
+            doc_id="",
+            doc_name="POL\u201101 · Return Policy",
+            snippet="Returns are accepted within 14 days.",
+            score=0.92,
+        )
+    ]
+    answer = "Returns are accepted within 14 days \uff3bPOL\u201101\uff3d."
+
+    decision = enforce_citations_and_abstention(answer, docs, retrieved_count=1)
+
+    assert decision.is_abstained is False
+    assert decision.citation_tokens == ["POL-01"]
+    assert decision.cited_doc_ids == ["POL\u201101 · Return Policy"]
+
+
+def test_pipeline_abstains_in_english_for_english_question_with_auto_language() -> None:
+    class _StubRetriever:
+        def retrieve(self, *args, **kwargs):
+            raise AssertionError("Retriever should not be called when context_documents is provided")
+
+    class _StubLLM:
+        def generate(self, messages, settings=None):
+            from types import SimpleNamespace
+            return SimpleNamespace(
+                answer="Returns are accepted within 14 days.",
+                model_used="stub-model",
+                latency_ms=1.0,
+                used_fallback=False,
+                fallback_reason=None,
+                prompt_tokens=10,
+                completion_tokens=5,
+                total_tokens=15,
+            )
+
+    pipeline = RAGPipeline(
+        retriever=_StubRetriever(),
+        llm_client=_StubLLM(),
+    )
+    docs = [
+        RetrievedDocument(
+            chunk_id="pol-01-c1",
+            doc_id="POL-01",
+            doc_name="Return Policy",
+            snippet="Returns are accepted within 14 days.",
+            score=0.9,
+        )
+    ]
+
+    result = pipeline.run(
+        "What is your return policy?",
+        language="auto",
+        context_documents=docs,
+    )
+
+    assert result.is_abstained is True
+    assert result.language_used == "en"
+    assert result.answer == get_abstention_message("en")
+
+
+def test_pipeline_abstains_in_french_for_french_question_with_auto_language() -> None:
+    class _StubRetriever:
+        def retrieve(self, *args, **kwargs):
+            raise AssertionError("Retriever should not be called when context_documents is provided")
+
+    class _StubLLM:
+        def generate(self, messages, settings=None):
+            from types import SimpleNamespace
+            return SimpleNamespace(
+                answer="Les retours sont acceptés sous 14 jours.",
+                model_used="stub-model",
+                latency_ms=1.0,
+                used_fallback=False,
+                fallback_reason=None,
+                prompt_tokens=10,
+                completion_tokens=5,
+                total_tokens=15,
+            )
+
+    pipeline = RAGPipeline(
+        retriever=_StubRetriever(),
+        llm_client=_StubLLM(),
+    )
+    docs = [
+        RetrievedDocument(
+            chunk_id="pol-01-c1",
+            doc_id="POL-01",
+            doc_name="Politique de retour",
+            snippet="Les retours sont acceptés sous 14 jours.",
+            score=0.9,
+        )
+    ]
+
+    result = pipeline.run(
+        "Quelle est votre politique de retour ?",
+        language="auto",
+        context_documents=docs,
+    )
+
+    assert result.is_abstained is True
+    assert result.language_used == "fr"
+    assert result.answer == get_abstention_message("fr")
+
+
 def test_rejects_uncited_lowercase_sentence() -> None:
     docs = _sample_docs()
 
