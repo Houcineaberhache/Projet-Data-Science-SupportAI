@@ -68,6 +68,7 @@ AbstentionReason = Literal[
     "no_matching_citation",
     "unmatched_citation",
     "ungrounded_claim",
+    "semantic_verification_failed",
 ]
 
 
@@ -474,6 +475,20 @@ def _split_line_into_sentences(line: str) -> list[str]:
         if sentence.strip()
     ]
 
+def _is_structural_heading(text: str) -> bool:
+    """Return True for introductory lines or Markdown headings without claims."""
+    stripped = text.strip()
+    if not stripped:
+        return False
+    if stripped.endswith(":"):
+        return True
+    if re.match(r"^#{1,6}\s+\S", stripped):
+        return True
+    if re.fullmatch(r"\*\*[^*\n]{1,80}\*\*", stripped):
+        return True
+    return False
+
+
 def _split_answer_claim_groups(answer: str) -> list[list[str]]:
     """Split an answer into claim groups, preserving paragraph boundaries."""
     if not isinstance(answer, str) or not answer.strip():
@@ -515,7 +530,7 @@ def _split_answer_claim_groups(answer: str) -> list[list[str]]:
 
     flush_group()
 
-    # Attach a paragraph-ending introduction to the first claim
+    # Attach a paragraph-ending introduction or structural heading to the first claim
     # of the following paragraph. This preserves citation validation
     # without treating structural headings as independent claims.
     merged_groups: list[list[str]] = []
@@ -524,7 +539,7 @@ def _split_answer_claim_groups(answer: str) -> list[list[str]]:
         if (
             merged_groups
             and merged_groups[-1]
-            and merged_groups[-1][-1].rstrip().endswith(":")
+            and _is_structural_heading(merged_groups[-1][-1])
             and group
         ):
             merged_groups[-1][-1] = (
@@ -755,18 +770,26 @@ def enforce_citations_and_abstention(
     *,
     retrieved_count: int,
     filtered_out_count: int = 0,
-    abstention_message: str = ABSTENTION_MESSAGE,
+    abstention_message: str | None = None,
+    language: str | None = None,
 ) -> GroundedOutputDecision:
     """Validate evidence availability, abstention, and claim citations."""
+    effective_abstention_message = (
+        abstention_message
+        if abstention_message is not None
+        else get_abstention_message(language)
+    )
+
     sufficiency = assess_evidence_sufficiency(
         retrieved_count,
         assembled_documents,
         filtered_out_count=filtered_out_count,
+        language=language,
     )
 
     if sufficiency.is_abstained:
         return GroundedOutputDecision(
-            answer=abstention_message,
+            answer=effective_abstention_message,
             is_abstained=True,
             abstention_reason=sufficiency.reason,
             sources=[],
@@ -775,7 +798,7 @@ def enforce_citations_and_abstention(
 
     if not isinstance(answer, str) or not answer.strip():
         return GroundedOutputDecision(
-            answer=abstention_message,
+            answer=effective_abstention_message,
             is_abstained=True,
             abstention_reason="empty_answer",
             sources=[],
@@ -789,7 +812,7 @@ def enforce_citations_and_abstention(
 
     if detect_abstention(answer):
         return GroundedOutputDecision(
-            answer=answer,
+            answer=effective_abstention_message,
             is_abstained=True,
             abstention_reason="llm_abstention",
             sources=[],
@@ -801,7 +824,7 @@ def enforce_citations_and_abstention(
 
     if not analysis.cited_sources:
         return GroundedOutputDecision(
-            answer=abstention_message,
+            answer=effective_abstention_message,
             is_abstained=True,
             abstention_reason="no_matching_citation",
             sources=[],
@@ -813,7 +836,7 @@ def enforce_citations_and_abstention(
 
     if analysis.unmatched_citations:
         return GroundedOutputDecision(
-            answer=abstention_message,
+            answer=effective_abstention_message,
             is_abstained=True,
             abstention_reason="unmatched_citation",
             sources=[],
@@ -835,7 +858,7 @@ def enforce_citations_and_abstention(
 
     if ungrounded_claims:
         return GroundedOutputDecision(
-            answer=abstention_message,
+            answer=effective_abstention_message,
             is_abstained=True,
             abstention_reason="ungrounded_claim",
             sources=[],

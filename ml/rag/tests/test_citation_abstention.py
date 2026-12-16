@@ -30,6 +30,10 @@ from ml.rag.citation_abstention import (
 from ml.rag.config import DEFAULT_RAG_MAX_TOKENS, ProviderConfig
 from ml.rag.llm_client import OpenAICompatibleLLMClient
 from ml.rag.pipeline import RAGPipeline
+from ml.rag.semantic_verifier import (
+    SemanticStatus,
+    SemanticVerificationResult,
+)
 from ml.rag.retriever_client import HttpRetrieverClient, RetrievedDocument
 
 
@@ -287,18 +291,47 @@ def test_supported_queries_end_to_end_pipeline_and_api() -> None:
         )
 
     captured_max_tokens: list[int] = []
+    completeness_calls = 0
+    generation_calls = 0
 
     def llm_handler(request: httpx.Request) -> httpx.Response:
+        nonlocal completeness_calls, generation_calls
+
         payload = json.loads(request.content.decode("utf-8"))
         captured_max_tokens.append(payload["max_tokens"])
+
+        messages = payload.get("messages", [])
+
+        is_completeness_check = any(
+            "strict completeness checker"
+            in str(message.get("content", "")).lower()
+            for message in messages
+        )
+
+        if is_completeness_check:
+            completeness_calls += 1
+
+            content = json.dumps(
+                {
+                    "status": "complete",
+                    "explanation": (
+                        "All relevant information is included."
+                    ),
+                    "missing_elements": [],
+                }
+            )
+        else:
+            generation_calls += 1
+
+            content = (
+                "Les frais de retour sont de 39 MAD [POL-01]. "
+                "Le remboursement prend 5 jours ouvrés [POL-02]."
+            )
 
         return httpx.Response(
             200,
             json=_chat_completion_payload(
-                (
-                    "Les frais de retour sont de 39 MAD [POL\u201101]. "
-                    "Le remboursement prend 5 jours ouvrés [POL-02]."
-                ),
+                content,
                 payload["model"],
             ),
         )
@@ -320,6 +353,7 @@ def test_supported_queries_end_to_end_pipeline_and_api() -> None:
     )
 
     try:
+        # Test direct du pipeline : sans CompletenessChecker injecté.
         pipeline = RAGPipeline(
             retriever=mock_retriever,
             llm_client=mock_llm,
@@ -331,10 +365,16 @@ def test_supported_queries_end_to_end_pipeline_and_api() -> None:
 
         assert result.is_abstained is False
         assert result.cited_doc_ids == ["POL-01", "POL-02"]
-        assert [doc.doc_id for doc in result.sources] == ["POL-01", "POL-02"]
-
+        assert [
+            doc.doc_id for doc in result.sources
+        ] == ["POL-01", "POL-02"]
         assert len(result.claim_attributions) == 2
 
+        # Le pipeline direct n'a pas de checker.
+        assert completeness_calls == 0
+        assert generation_calls > 0
+
+        # Test de l'API : le CompletenessChecker est injecté par main.py.
         with _dependency_overrides(
             {
                 get_llm_client: lambda: mock_llm,
@@ -359,12 +399,12 @@ def test_supported_queries_end_to_end_pipeline_and_api() -> None:
             assert len(data["sources"]) == 2
             assert len(data["claim_attributions"]) == 2
 
+            assert completeness_calls == 1
             assert captured_max_tokens[-1] == DEFAULT_RAG_MAX_TOKENS
 
     finally:
         mock_retriever.close()
         mock_llm.close()
-
 
 # ---------------------------------------------------------------------------
 # Unsupported queries: evidence insufficiency, LLM abstention, bad citations
@@ -669,6 +709,115 @@ def test_rejects_answer_with_an_uncited_claim() -> None:
     assert decision.cited_doc_ids == []
 
 
+
+def test_pipeline_rejects_cited_claim_that_contradicts_source() -> None:
+    class _StubRetriever:
+        def retrieve(self, *args, **kwargs):
+            raise AssertionError(
+                "Retriever should not be called when context_documents is provided"
+            )
+
+    class _StubLLM:
+        def generate(self, messages, settings=None):
+            from types import SimpleNamespace
+
+            return SimpleNamespace(
+                answer=(
+                    "Le remboursement intervient sous 30 jours ouvrés "
+                    "[POL-02]."
+                ),
+                model_used="stub-model",
+                latency_ms=1.0,
+                used_fallback=False,
+                fallback_reason=None,
+                prompt_tokens=10,
+                completion_tokens=10,
+                total_tokens=20,
+            )
+
+    class _StubSemanticVerifier:
+        def verify(self, claim, sources):
+            assert "30 jours" in claim
+            assert any("5 jours" in source for source in sources)
+
+            return SemanticVerificationResult(
+                status=SemanticStatus.CONTRADICTED,
+                explanation="La source indique 5 jours ouvrés, pas 30.",
+            )
+
+    pipeline = RAGPipeline(
+        retriever=_StubRetriever(),
+        llm_client=_StubLLM(),
+        semantic_verifier=_StubSemanticVerifier(),
+    )
+
+    result = pipeline.run(
+        "Quel est le délai de remboursement ?",
+        language="fr",
+        context_documents=_sample_docs(),
+    )
+
+    assert result.is_abstained is True
+    assert result.answer == get_abstention_message("fr")
+    assert result.sources == []
+    assert result.cited_doc_ids == []
+
+
+def test_pipeline_abstains_when_cited_source_does_not_support_claim() -> None:
+    class _StubRetriever:
+        def retrieve(self, *args, **kwargs):
+            raise AssertionError(
+                "Retriever should not be called when context_documents is provided"
+            )
+
+    class _StubLLM:
+        def generate(self, messages, settings=None):
+            from types import SimpleNamespace
+
+            return SimpleNamespace(
+                answer=(
+                    "Le remboursement est automatiquement verse "
+                    "sur une carte cadeau [POL-02]."
+                ),
+                model_used="stub-model",
+                latency_ms=1.0,
+                used_fallback=False,
+                fallback_reason=None,
+                prompt_tokens=10,
+                completion_tokens=20,
+                total_tokens=30,
+            )
+
+    class _StubSemanticVerifier:
+        def verify(self, claim, sources):
+            assert "carte cadeau" in claim
+            assert any("5 jours" in source for source in sources)
+
+            return SemanticVerificationResult(
+                status=SemanticStatus.INSUFFICIENT_EVIDENCE,
+                explanation=(
+                    "La source indique le délai, mais pas le moyen de remboursement."
+                ),
+            )
+
+    pipeline = RAGPipeline(
+        retriever=_StubRetriever(),
+        llm_client=_StubLLM(),
+        semantic_verifier=_StubSemanticVerifier(),
+    )
+
+    result = pipeline.run(
+        "Comment le remboursement est-il effectue ?",
+        language="fr",
+        context_documents=_sample_docs(),
+    )
+
+    assert result.is_abstained is True
+    assert result.answer == get_abstention_message("fr")
+    assert result.sources == []
+    assert result.cited_doc_ids == []
+
+
 def test_extract_bracket_citations_normalizes_fullwidth_brackets_and_unicode_hyphens() -> None:
     docs = [
         RetrievedDocument(
@@ -911,3 +1060,85 @@ def test_rejects_uncited_factual_claim_after_cited_claim() -> None:
     assert decision.abstention_reason == "ungrounded_claim"
     assert decision.sources == []
     assert decision.cited_doc_ids == []
+
+def test_enforce_citations_uses_language_when_abstention_message_omitted() -> None:
+    docs = _sample_docs()
+
+    decision = enforce_citations_and_abstention(
+        "The return period is 14 days.",
+        docs,
+        retrieved_count=len(docs),
+        language="en",
+    )
+
+    assert decision.is_abstained is True
+    assert decision.abstention_reason == "no_matching_citation"
+    assert decision.answer == ABSTENTION_MESSAGES["en"]
+
+
+def test_enforce_citations_normalizes_wrong_language_llm_abstention() -> None:
+    docs = _sample_docs()
+
+    decision = enforce_citations_and_abstention(
+        "Je ne dispose pas d'informations suffisantes pour confirmer cela.",
+        docs,
+        retrieved_count=len(docs),
+        language="en",
+    )
+
+    assert decision.is_abstained is True
+    assert decision.abstention_reason == "llm_abstention"
+    assert decision.answer == ABSTENTION_MESSAGES["en"]
+
+
+def test_rag_config_defaults_top_k_5_and_min_similarity_080(monkeypatch: pytest.MonkeyPatch) -> None:
+    import importlib
+    import ml.rag.config as rag_config
+
+    monkeypatch.delenv("RAG_TOP_K", raising=False)
+    monkeypatch.delenv("RAG_MIN_SIMILARITY", raising=False)
+    reloaded = importlib.reload(rag_config)
+    try:
+        assert reloaded.DEFAULT_RETRIEVAL_TOP_K == 5
+        assert reloaded.DEFAULT_MIN_SIMILARITY == pytest.approx(0.80)
+    finally:
+        importlib.reload(rag_config)
+
+
+def test_accepts_answer_with_markdown_bold_heading_before_cited_bullets() -> None:
+    docs = _sample_docs()
+
+    answer = (
+        "**Return conditions**\n\n"
+        "- The return period is 14 days [POL-01].\n"
+        "- Refunds are processed after inspection [POL-02]."
+    )
+
+    decision = enforce_citations_and_abstention(
+        answer,
+        docs,
+        retrieved_count=len(docs),
+        language="en",
+    )
+
+    assert decision.is_abstained is False
+    assert decision.abstention_reason is None
+    assert decision.cited_doc_ids == ["POL-01", "POL-02"]
+
+def test_enforce_citations_replaces_llm_abstention_with_canonical_message() -> None:
+    docs = _sample_docs()
+    answer = (
+        "Je ne dispose pas des informations précises concernant cette demande. "
+        "Veuillez contacter le service client pour obtenir cette information."
+    )
+
+    decision = enforce_citations_and_abstention(
+        answer,
+        docs,
+        retrieved_count=len(docs),
+        language="fr",
+    )
+
+    assert decision.is_abstained is True
+    assert decision.abstention_reason == "llm_abstention"
+    assert decision.answer == ABSTENTION_MESSAGES["fr"]

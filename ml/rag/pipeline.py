@@ -13,15 +13,21 @@ from typing import Any, Literal
 from pydantic import BaseModel, Field, PrivateAttr
 
 from ml.retrieval.language import detect_language
+
 from .bm25_query_expansion import expand_bm25_query
 from .citation_abstention import (
     ABSTENTION_MESSAGE,
     ClaimAttribution,
+    resolve_document_identifier,
     enforce_citations_and_abstention,
     extract_cited_sources,
     find_unmatched_citations,
     get_abstention_message,
     match_document_citation,
+)
+from .completeness_checker import (
+    CompletenessChecker,
+    CompletenessStatus,
 )
 from .config import (
     DEFAULT_MAX_CONTEXT_CHARS,
@@ -44,6 +50,7 @@ from .retriever_client import (
     RetrievedDocument,
     coerce_retrieved_documents,
 )
+from .semantic_verifier import SemanticStatus, SemanticVerifier
 
 logger = logging.getLogger(__name__)
 
@@ -73,6 +80,15 @@ class AssembledContext(BaseModel):
     prompt_version: str = RAG_PROMPT_VERSION
 
 
+class SemanticVerificationRecord(BaseModel):
+    """Persisted result of one semantic claim verification."""
+
+    claim: str
+    source_ids: list[str] = Field(default_factory=list)
+    status: SemanticStatus
+    explanation: str
+
+
 class RAGPipelineResponse(BaseModel):
     """End-to-end RAG response compatible with the backend response schema."""
 
@@ -91,6 +107,9 @@ class RAGPipelineResponse(BaseModel):
     context_truncated: bool = False
     cited_doc_ids: list[str] = Field(default_factory=list)
     claim_attributions: list[ClaimAttribution] = Field(default_factory=list)
+    semantic_verifications: list[SemanticVerificationRecord] = Field(
+        default_factory=list
+    )
     model_used: str
     used_fallback: bool = False
     fallback_reason: str | None = None
@@ -305,7 +324,7 @@ def assemble_context(
 
 
 class RAGPipeline:
-    """Orchestrate retrieval, context assembly, generation, and source attribution."""
+    """Orchestrate retrieval, context assembly, generation, and validation."""
 
     def __init__(
         self,
@@ -316,6 +335,8 @@ class RAGPipeline:
         max_chunks: int = DEFAULT_MAX_CONTEXT_CHUNKS,
         max_context_chars: int = DEFAULT_MAX_CONTEXT_CHARS,
         min_similarity: float | None = DEFAULT_MIN_SIMILARITY,
+        semantic_verifier: SemanticVerifier | None = None,
+        completeness_checker: CompletenessChecker | None = None,
     ) -> None:
         if not isinstance(prompt_version, str) or not prompt_version.strip():
             raise ValueError("prompt_version must be a non-empty string.")
@@ -350,8 +371,24 @@ class RAGPipeline:
                 "llm_client must expose a callable generate() method."
             )
 
+        if semantic_verifier is not None and not callable(
+            getattr(semantic_verifier, "verify", None)
+        ):
+            raise ValueError(
+                "semantic_verifier must expose a callable verify() method."
+            )
+
+        if completeness_checker is not None and not callable(
+            getattr(completeness_checker, "check", None)
+        ):
+            raise ValueError(
+                "completeness_checker must expose a callable check() method."
+            )
+
         self.retriever = retriever
         self.llm_client = llm_client
+        self.semantic_verifier = semantic_verifier
+        self.completeness_checker = completeness_checker
         self.prompt_version = prompt_version
         self.max_chunks = max_chunks
         self.max_context_chars = max_context_chars
@@ -453,12 +490,14 @@ class RAGPipeline:
             retrieved_docs = retrieval_output.results
             used_retrieval_mode = retrieval_output.mode
             language_used = retrieval_output.language_used
+
             if not language_used or language_used == "auto":
                 language_used = (
                     detect_language(cleaned_question)
                     if language == "auto"
                     else language
                 )
+
             retrieval_latency_ms = round(
                 float(retrieval_output.latency_ms),
                 2,
@@ -499,6 +538,8 @@ class RAGPipeline:
             settings=generation_settings,
         )
 
+        logger.warning("RAG_RAW_ANSWER | %r", gen_result.answer)
+
         # Step 4: Citation attribution and abstention enforcement
         decision = enforce_citations_and_abstention(
             gen_result.answer,
@@ -506,14 +547,152 @@ class RAGPipeline:
             retrieved_count=len(retrieved_docs),
             filtered_out_count=filtered_out_count,
             abstention_message=get_abstention_message(language_used),
+            language=language_used,
         )
 
-        answer = decision.answer
-        is_abstained = decision.is_abstained
-        sources = decision.sources
-        cited_doc_ids = decision.cited_doc_ids
-        abstention_reason = decision.abstention_reason
-        detected_abstention = abstention_reason == "llm_abstention"
+        # Step 4b: Semantic verification of grounded claims
+        semantic_verifications: list[SemanticVerificationRecord] = []
+        semantic_verification_failed = False
+
+        if (
+            self.semantic_verifier is not None
+            and not decision.is_abstained
+        ):
+            documents_by_id = {
+                resolve_document_identifier(doc): doc
+                for doc in assembled.documents
+            }
+
+            for attribution in decision.claim_attributions:
+                if not attribution.is_grounded:
+                    continue
+
+                claim_sources = [
+                    documents_by_id[source_id].snippet
+                    for source_id in attribution.source_ids
+                    if source_id in documents_by_id
+                    and documents_by_id[source_id].snippet.strip()
+                ]
+
+                if not claim_sources:
+                    verification_status = (
+                        SemanticStatus.INSUFFICIENT_EVIDENCE
+                    )
+                    verification_explanation = (
+                        "No usable source text was available for this claim."
+                    )
+                else:
+                    verification = self.semantic_verifier.verify(
+                        claim=attribution.claim,
+                        sources=claim_sources,
+                    )
+                    verification_status = verification.status
+                    verification_explanation = verification.explanation
+
+                semantic_verifications.append(
+                    SemanticVerificationRecord(
+                        claim=attribution.claim,
+                        source_ids=list(attribution.source_ids),
+                        status=verification_status,
+                        explanation=verification_explanation,
+                    )
+                )
+
+                if verification_status != SemanticStatus.SUPPORTED:
+                    semantic_verification_failed = True
+
+                    logger.warning(
+                        "RAG_SEMANTIC_VERIFICATION_FAILED | "
+                        "status=%s | claim=%s | explanation=%s",
+                        verification_status.value,
+                        attribution.claim,
+                        verification_explanation,
+                    )
+                else:
+                    logger.info(
+                        "RAG_SEMANTIC_VERIFICATION_SUPPORTED | claim=%s",
+                        attribution.claim,
+                    )
+
+        # Step 4c: Completeness verification
+        completeness_failed = False
+        completeness_explanation: str | None = None
+        completeness_missing_elements: list[str] = []
+
+        if (
+            self.completeness_checker is not None
+            and not decision.is_abstained
+            and not semantic_verification_failed
+        ):
+            completeness_sources = [
+                doc.snippet
+                for doc in assembled.documents
+                if doc.snippet.strip()
+            ]
+
+            completeness_result = self.completeness_checker.check(
+                question=cleaned_question,
+                answer=decision.answer,
+                sources=completeness_sources,
+            )
+
+            completeness_failed = (
+                completeness_result.status
+                != CompletenessStatus.COMPLETE
+            )
+            completeness_explanation = (
+                completeness_result.explanation
+            )
+            completeness_missing_elements = list(
+                completeness_result.missing_elements
+            )
+
+            if completeness_failed:
+                logger.warning(
+                    "RAG_COMPLETENESS_CHECK_FAILED | "
+                    "explanation=%s | missing_elements=%s",
+                    completeness_explanation,
+                    completeness_missing_elements,
+                )
+            else:
+                logger.info("RAG_COMPLETENESS_CHECK_PASSED")
+
+        # Step 4d: Final answer decision
+        if semantic_verification_failed:
+            answer = get_abstention_message(language_used)
+            is_abstained = True
+            sources = []
+            cited_doc_ids = []
+            claim_attributions = []
+            abstention_reason = "semantic_verification_failed"
+
+        elif decision.is_abstained:
+            answer = decision.answer
+            is_abstained = True
+            sources = []
+            cited_doc_ids = []
+            claim_attributions = []
+            abstention_reason = decision.abstention_reason
+
+        elif completeness_failed:
+            answer = get_abstention_message(language_used)
+            is_abstained = True
+            sources = []
+            cited_doc_ids = []
+            claim_attributions = []
+            abstention_reason = "incomplete_answer"
+
+        else:
+            answer = decision.answer
+            is_abstained = False
+            sources = decision.sources
+            cited_doc_ids = decision.cited_doc_ids
+            claim_attributions = decision.claim_attributions
+            abstention_reason = decision.abstention_reason
+
+        detected_abstention = (
+            abstention_reason == "llm_abstention"
+        )
 
         # Step 5: Diagnostic logging
         logger.warning(
@@ -531,7 +710,7 @@ class RAGPipeline:
             bool(decision.unmatched_citations),
             abstention_reason,
             language_used,
-            )
+        )
 
         logger.warning(
             "RAG_DOCUMENTS | %s",
@@ -576,7 +755,8 @@ class RAGPipeline:
             context_chars=assembled.total_chars,
             context_truncated=assembled.truncated,
             cited_doc_ids=cited_doc_ids,
-            claim_attributions=decision.claim_attributions,
+            claim_attributions=claim_attributions,
+            semantic_verifications=semantic_verifications,
             model_used=gen_result.model_used,
             used_fallback=gen_result.used_fallback,
             fallback_reason=gen_result.fallback_reason,

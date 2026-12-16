@@ -126,7 +126,7 @@ services:
         condition: service_healthy
     environment:
       RETRIEVAL_SERVICE_URL: ${RETRIEVAL_SERVICE_URL:-http://retrieval:8000/retrieve}
-      RAG_TOP_K: ${RAG_TOP_K:-3}
+      RAG_TOP_K: ${RAG_TOP_K:-5}
       RAG_MIN_SIMILARITY: ${RAG_MIN_SIMILARITY:-0.80}
       GROQ_API_KEY: ${GROQ_API_KEY:-}
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
