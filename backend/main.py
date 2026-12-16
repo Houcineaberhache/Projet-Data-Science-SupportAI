@@ -334,6 +334,7 @@ class ChatRequest(BaseModel):
 def _generate_chat_reply(
     message: str,
 ) -> tuple[str, list, str | None, bool]:
+    intent = None
     try:
         intent_res = classify_intent(message)
         if isinstance(intent_res, dict) and not intent_res.get("is_fallback"):
