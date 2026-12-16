@@ -4,4 +4,3 @@ pydantic>=2.7.0
 python-dotenv>=0.21.0
 uvicorn>=0.30.0
 langdetect
-

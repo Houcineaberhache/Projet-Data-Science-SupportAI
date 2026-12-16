@@ -16,7 +16,6 @@ from fastapi import Depends, FastAPI, HTTPException, Request
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from ml.rag.citation_abstention import detect_abstention
-from ml.rag.completeness_checker import CompletenessChecker
 from ml.rag.config import (
     DEFAULT_MIN_SIMILARITY,
     DEFAULT_RAG_MAX_TOKENS,
@@ -61,6 +60,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     retriever_client: HttpRetrieverClient | None = None
 
     try:
+        # Initialize sequentially and close already-created resources if a
+        # subsequent initialization step fails.
         llm_client = OpenAICompatibleLLMClient()
         retriever_client = HttpRetrieverClient()
 
@@ -72,7 +73,6 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
             retriever_client.service_url,
         )
         yield
-
     finally:
         if retriever_client is not None:
             try:
@@ -268,6 +268,8 @@ def health() -> dict[str, object]:
     settings = GenerationSettings()
 
     return {
+        # This endpoint reports process/configuration health only. It does not
+        # perform network probes against the LLM provider or retrieval service.
         "status": "ok",
         "mode": "rag",
         "modes": ["no_rag", "rag"],
@@ -299,7 +301,6 @@ def generate(
         result = client.generate(messages)
         is_abstained = detect_abstention(result.answer)
         logger.info("Abstention detection (no_rag): %s", is_abstained)
-
     except LLMClientError as exc:
         logger.error("LLM generation failed: %s", type(exc).__name__)
         raise HTTPException(
@@ -329,28 +330,14 @@ def rag_generate(
     client: OpenAICompatibleLLMClient = Depends(get_llm_client),
     retriever: BaseRetriever = Depends(get_retriever_client),
 ) -> RAGPipelineResponse:
-    """Retrieve evidence, assemble grounded context, generate and verify an answer."""
+    """Retrieve evidence, assemble grounded context, generate an answer, and return sources."""
 
-    # The same application-scoped LLM client is reused.
-    # The completeness checker makes an additional LLM call after generation.
-    generation_settings=GenerationSettings(
-        max_tokens=DEFAULT_RAG_MAX_TOKENS,
-    )
-    completeness_checker = CompletenessChecker(
-        llm_client=client,
-        generation_settings=generation_settings,
-    )
-
-
-    pipeline = RAGPipeline(
-        retriever=retriever,
-        llm_client=client,
-        completeness_checker=completeness_checker,
-    )
+    pipeline = RAGPipeline(retriever=retriever, llm_client=client)
 
     run_kwargs: dict[str, object] = {}
 
-    # Distinguish omitted from explicitly supplied null.
+    # Distinguish omitted from explicitly supplied null: null disables the
+    # configured minimum-similarity filter for this request.
     if "min_similarity" in req.model_fields_set:
         run_kwargs["min_similarity"] = req.min_similarity
 
@@ -363,7 +350,9 @@ def rag_generate(
             filters=req.filters,
             prompt_version=req.prompt_version,
             context_documents=req.context_documents,
-            generation_settings=generation_settings,
+            generation_settings=GenerationSettings(
+                max_tokens=DEFAULT_RAG_MAX_TOKENS
+            ),
             **run_kwargs,  # type: ignore[arg-type]
         )
 
