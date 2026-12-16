@@ -1,3 +1,5 @@
+
+"""Tests for end-to-end RAG: retriever client, context assembly, pipeline, FastAPI /rag, and runner."""
 from __future__ import annotations
 
 import json
@@ -14,6 +16,7 @@ from ml.rag.api.main import app, get_llm_client, get_retriever_client
 from ml.rag.config import ProviderConfig
 from ml.rag.llm_client import GenerationSettings, OpenAICompatibleLLMClient
 from ml.rag.pipeline import (
+    ABSTENTION_MESSAGE,
     RAGPipeline,
     assemble_context,
     extract_cited_sources,
@@ -351,7 +354,6 @@ def test_rag_pipeline_end_to_end_grounded_with_sources_and_fallback(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     monkeypatch.setattr("ml.rag.llm_client.time.sleep", lambda _: None)
-
     def retrieval_handler(request: httpx.Request) -> httpx.Response:
         payload = json.loads(request.content.decode("utf-8"))
         return httpx.Response(
@@ -360,36 +362,30 @@ def test_rag_pipeline_end_to_end_grounded_with_sources_and_fallback(
         )
 
     seen_models: list[str] = []
-    completeness_calls = 0
+
 
     def llm_handler(request: httpx.Request) -> httpx.Response:
-        nonlocal completeness_calls
-
         payload = json.loads(request.content.decode("utf-8"))
         seen_models.append(payload["model"])
 
-        messages = payload.get("messages", [])
-        is_completeness_check = any(
-            "strict completeness checker"
-            in str(message.get("content", "")).lower()
-            for message in messages
-        )
+        assert "<retrieved_evidence>" in payload["messages"][1]["content"]
+        assert "FAQ-04" in payload["messages"][1]["content"]
 
-        if is_completeness_check:
-            completeness_calls += 1
-            content = json.dumps({
-                "status": "complete",
-                "explanation": "The answer includes the relevant return deadline.",
-                "missing_elements": [],
-            })
-        else:
-            content = (
-                "You have 14 calendar days to return a product [FAQ-04]."
+        if payload["model"] == "openai/gpt-oss-20b":
+            return httpx.Response(
+                429,
+                json={"error": {"message": "rate limit"}},
             )
 
         return httpx.Response(
             200,
-            json=_chat_completion_payload(content, payload["model"]),
+            json=_chat_completion_payload(
+                (
+                    "You have 14 calendar days from receipt of the parcel "
+                    "[FAQ-04]."
+                ),
+                payload["model"],
+            ),
         )
 
     provider = ProviderConfig(
@@ -413,24 +409,27 @@ def test_rag_pipeline_end_to_end_grounded_with_sources_and_fallback(
             retriever=retriever,
             llm_client=llm,
         )
-
         result = pipeline.run(
             "How many calendar days do I have to return a product?",
             top_k=3,
         )
+
+    assert seen_models == [
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-20b",
+        "openai/gpt-oss-120b",
+    ]
     assert result.mode == "rag"
     assert result.prompt_version == RAG_PROMPT_VERSION
+    assert result.used_fallback is True
+    assert result.model_used == "openai/gpt-oss-120b"
     assert result.is_abstained is False
     assert result.retrieved_count == 2
     assert result.cited_doc_ids == ["FAQ-04"]
     assert len(result.sources) == 1
     assert result.sources[0].doc_id == "FAQ-04"
     assert result.total_tokens == 135
-
-    # Aucun CompletenessChecker n'est injecté dans ce test.
-    assert completeness_calls == 0
-    assert len(seen_models) >= 1
-    assert result.used_fallback is False
 
 
 def test_rag_pipeline_abstains_on_empty_retrieval_without_sources() -> None:
@@ -509,11 +508,13 @@ def test_rag_pipeline_abstains_when_llm_returns_no_citation() -> None:
     def llm_handler(request: httpx.Request) -> httpx.Response:
         payload = json.loads(request.content.decode("utf-8"))
 
-        content = "Returns are accepted within 14 calendar days."
-
+        # Deliberately return an affirmative answer without a citation.
         return httpx.Response(
             200,
-            json=_chat_completion_payload(content, payload["model"]),
+            json=_chat_completion_payload(
+                "You have 14 calendar days to return a product.",
+                payload["model"],
+            ),
         )
 
     provider = ProviderConfig(
@@ -537,7 +538,6 @@ def test_rag_pipeline_abstains_when_llm_returns_no_citation() -> None:
             retriever=retriever,
             llm_client=llm,
         )
-
         result = pipeline.run(
             "How many days do I have to return a product?",
             top_k=3,
@@ -545,11 +545,12 @@ def test_rag_pipeline_abstains_when_llm_returns_no_citation() -> None:
 
     assert result.is_abstained is True
     assert result.answer == (
-        "I cannot provide a reliable answer based on the available sources."
+    "I cannot provide a reliable answer based on the available sources."
     )
     assert result.sources == []
     assert result.cited_doc_ids == []
     assert result.retrieved_count == 2
+
 
 def test_fastapi_rag_endpoint_end_to_end_and_backend_contract() -> None:
     class BackendSourceDocument(BaseModel):
@@ -579,28 +580,13 @@ def test_fastapi_rag_endpoint_end_to_end_and_backend_contract() -> None:
 
     def llm_handler(request: httpx.Request) -> httpx.Response:
         payload = json.loads(request.content.decode("utf-8"))
-        messages = payload.get("messages", [])
-
-        is_completeness_check = any(
-            "strict completeness checker"
-            in str(message.get("content", "")).lower()
-            for message in messages
-        )
-
-        if is_completeness_check:
-            content = json.dumps({
-                "status": "complete",
-                "explanation": "The answer includes the relevant return deadline.",
-                "missing_elements": [],
-            })
-        else:
-            content = (
-                "You have 14 calendar days to return a product [FAQ-04]."
-            )
 
         return httpx.Response(
             200,
-            json=_chat_completion_payload(content, payload["model"]),
+            json=_chat_completion_payload(
+                "You have 14 calendar days to return a product [FAQ-04].",
+                payload["model"],
+            ),
         )
 
     provider = ProviderConfig(
@@ -613,7 +599,6 @@ def test_fastapi_rag_endpoint_end_to_end_and_backend_contract() -> None:
         provider,
         http_client=_mock_http_client(llm_handler),
     )
-
     mock_retriever = HttpRetrieverClient(
         "http://localhost:8003/retrieve",
         http_client=_mock_http_client(retrieval_handler),
@@ -636,6 +621,7 @@ def test_fastapi_rag_endpoint_end_to_end_and_backend_contract() -> None:
                 == RAG_PROMPT_VERSION
             )
 
+            # Retrieval -> context assembly -> LLM generation.
             response = client.post(
                 "/rag",
                 json={
@@ -657,6 +643,7 @@ def test_fastapi_rag_endpoint_end_to_end_and_backend_contract() -> None:
             assert data["retrieved_count"] == 2
             assert retrieval_calls == 1
 
+            # Supplied context skips the external retrieval request.
             response_provided = client.post(
                 "/rag",
                 json={
@@ -1017,7 +1004,6 @@ def test_rag_pipeline_supports_dynamic_upload_documents_and_citations() -> None:
 def test_fastapi_rag_endpoint_similarity_threshold_override_and_health() -> None:
     def low_sim_retrieval(request: httpx.Request) -> httpx.Response:
         payload = json.loads(request.content.decode("utf-8"))
-
         return httpx.Response(
             200,
             json={
@@ -1041,33 +1027,10 @@ def test_fastapi_rag_endpoint_similarity_threshold_override_and_health() -> None
 
     def llm_handler(request: httpx.Request) -> httpx.Response:
         payload = json.loads(request.content.decode("utf-8"))
-        messages = payload.get("messages", [])
-
-        is_completeness_check = any(
-            "strict completeness checker"
-            in str(message.get("content", "")).lower()
-            for message in messages
-        )
-
-        if is_completeness_check:
-            content = json.dumps({
-                "status": "complete",
-                "explanation": "The answer includes the relevant return deadline.",
-                "missing_elements": [],
-            })
-        elif (
-            len(messages) > 1
-            and "NO_RETRIEVED_EVIDENCE"
-            in str(messages[1].get("content", ""))
-        ):
-            content = (
-                "I do not have enough information in the provided NovaShop documents."
-            )
+        if "NO_RETRIEVED_EVIDENCE" in payload["messages"][1]["content"]:
+            content = "I do not have enough information in the provided NovaShop documents."
         else:
-            content = (
-                "Returns are accepted within 14 calendar days [FAQ-04]."
-            )
-
+            content = "Returns are accepted within 14 calendar days [FAQ-04]."
         return httpx.Response(
             200,
             json=_chat_completion_payload(content, payload["model"]),
@@ -1083,7 +1046,6 @@ def test_fastapi_rag_endpoint_similarity_threshold_override_and_health() -> None
         provider,
         http_client=_mock_http_client(llm_handler),
     )
-
     mock_retriever = HttpRetrieverClient(
         "http://localhost:8003/retrieve",
         http_client=_mock_http_client(low_sim_retrieval),
@@ -1097,34 +1059,24 @@ def test_fastapi_rag_endpoint_similarity_threshold_override_and_health() -> None
     try:
         with _dependency_overrides(overrides):
             client = TestClient(app)
-
             health = client.get("/health").json()
             assert health["min_similarity_threshold"] == pytest.approx(0.80)
 
-            # Le seuil par défaut filtre le document (similarity=0.79).
-            r_default = client.post(
-                "/rag",
-                json={"question": "Out of scope?"},
-            )
-
+            # Default threshold (0.80) filters out similarity=0.79 -> abstains.
+            r_default = client.post("/rag", json={"question": "Out of scope?"})
             assert r_default.status_code == 200
             assert r_default.json()["is_abstained"] is True
             assert r_default.json()["filtered_out_count"] == 1
 
-            # Le seuil personnalisé autorise le document.
+            # Explicit threshold override allows similarity=0.79.
             r_override = client.post(
                 "/rag",
-                json={
-                    "question": "Return policy?",
-                    "min_similarity": 0.75,
-                },
+                json={"question": "Return policy?", "min_similarity": 0.75},
             )
-
             assert r_override.status_code == 200
             assert r_override.json()["is_abstained"] is False
             assert r_override.json()["filtered_out_count"] == 0
             assert len(r_override.json()["sources"]) == 1
-
     finally:
         mock_retriever.close()
         mock_llm.close()

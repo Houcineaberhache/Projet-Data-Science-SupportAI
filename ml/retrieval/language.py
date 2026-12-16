@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import re
-from collections import Counter
 
 from .config import DEFAULT_LANGUAGE
 
@@ -17,8 +16,7 @@ ENGLISH_MARKERS = {
     "please", "with", "from", "long", "take",
     "delivery", "shipping", "return", "refund",
     "free", "cash", "payment", "order", "tracking",
-    "accept", "days", "much", "cost", "policy",
-    "arrive", "track", "will", "isn't", "don't",
+    "accept", "days", "much",
 }
 
 FRENCH_MARKERS = {
@@ -30,18 +28,16 @@ FRENCH_MARKERS = {
     "livraison", "retour", "remboursement",
     "commande", "paiement", "gratuit", "gratuite",
     "délais", "délai", "jours", "suivi",
-    "acceptez", "réception", "coûte", "coute",
-    "prix", "arriver", "recevoir", "où",
+    "acceptez", "réception",
 }
 
 
 def _lexical_language(text: str) -> str | None:
-    """Infer language using common French and English query vocabulary."""
-    words = re.findall(r"[^\W\d_]+", text.lower())
-    counts = Counter(words)
+    """Infer language using common query vocabulary."""
+    words = set(re.findall(r"[^\W\d_]+", text.lower()))
 
-    en_score = sum(counts[word] for word in ENGLISH_MARKERS)
-    fr_score = sum(counts[word] for word in FRENCH_MARKERS)
+    en_score = len(words & ENGLISH_MARKERS)
+    fr_score = len(words & FRENCH_MARKERS)
 
     if en_score > fr_score:
         return "en"
@@ -60,10 +56,10 @@ def detect_language(
     from langdetect import DetectorFactory, detect_langs
     from langdetect.lang_detect_exception import LangDetectException
 
-    if not text or not text.strip():
-        return default
-
     DetectorFactory.seed = 0
+
+    if not text.strip():
+        return default
 
     try:
         probs = {
@@ -76,15 +72,14 @@ def detect_language(
     fr = probs.get("fr", 0.0)
     en = probs.get("en", 0.0)
 
-    # Use a confident supported-language prediction only
-    # when it is clearly stronger than the other language.
+    # Preserve confident supported-language predictions.
     if fr > en and fr >= LANGUAGE_CONFIDENCE_THRESHOLD:
         return "fr"
 
     if en > fr and en >= LANGUAGE_CONFIDENCE_THRESHOLD:
         return "en"
 
-    # Resolve unsupported or uncertain predictions lexically.
+    # Handle unsupported or uncertain predictions.
     lexical = _lexical_language(text)
 
     if lexical is not None:
@@ -107,9 +102,6 @@ def detect_document_language(
     """Return 'fr' or 'en' for a document, otherwise None."""
     from langdetect import DetectorFactory, detect_langs
     from langdetect.lang_detect_exception import LangDetectException
-
-    if not text or not text.strip():
-        return None
 
     DetectorFactory.seed = 0
 
